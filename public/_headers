@@ -10,3 +10,6 @@
   Cache-Control: public, max-age=86400
 /lessons/atlas-v1.mind
   Cache-Control: public, max-age=86400
+
+/posters/Dentistry-3D.png
+  Content-Disposition: attachment; filename="Dentistry-3D.png"

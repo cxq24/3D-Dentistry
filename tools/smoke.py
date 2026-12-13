@@ -98,7 +98,7 @@ with sync_playwright() as p:
     t.context.set_offline(True)
     t.set_content(Path("artifacts/dentistry-offline.html").read_text())
     loaded()
-    assert t.locator("#gallery button").count()==60
+    assert t.locator("#gallery button").count()==31
     models=list(Path('public/models').glob('*.glb'))
     assert len(models)==43
     for file in models:

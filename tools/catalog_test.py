@@ -16,13 +16,24 @@ with sync_playwright() as p:
         assert t.evaluate('document.documentElement.scrollWidth<=innerWidth')
         assert not errors,errors
     loaded()
-    assert t.locator('#gallery button').count()==60
+    local='.sourceSwitch [data-source=local]'
+    online='.sourceSwitch [data-source=online]'
+    def tab_count(tab):
+        return int(t.inner_text(tab+' small'))
+    assert t.get_attribute(local,'aria-pressed')=='true'
+    assert tab_count(local)==31 and tab_count(online)==63
+    assert t.locator('#gallery button').count()==31
+    assert not any('/ref-' in r for r in requests)
+    assert t.locator('#gallery button[data-id^=ref-]').count()==0
+    t.locator('.library').scroll_into_view_if_needed()
+    t.evaluate('document.querySelector(".library").scrollIntoView()')
+    t.screenshot(path='/tmp/local-tabs.png')
     search=t.locator('#librarySearch')
     visible=t.locator('#gallery button:visible')
     def query(value):
         search.fill(value)
         return visible.all_inner_texts()
-    for q in ['上颌中切牙','左上颌中切牙','１１','21','FDI 21','maxillary central incisor','门牙','磨牙','智齿','tmj','颞下颌关节','乳牙','根管','犬牙','61']:
+    for q in ['上颌中切牙','左上颌中切牙','１１','21','FDI 21','maxillary central incisor','门牙','磨牙','犬牙']:
         count=len(query(q))
         print(q,count)
         assert count and (q not in ['左上颌中切牙','１１','21','FDI 21','61'] or count==1)
@@ -47,9 +58,9 @@ with sync_playwright() as p:
     t.tap('#libraryTools .clearFilters')
     assert not query('不存在')
     t.tap('.library .noModels button')
-    t.select_option('[data-field=access]','可分层')
+    t.tap('#types button:text-is("可分层")')
     assert visible.count()==24
-    t.select_option('[data-field=access]','本地模型')
+    t.tap('#types button:text-is("全部")')
     assert visible.count()==31
     t.tap('[data-id=fdi16]')
     loaded()
@@ -63,7 +74,25 @@ with sync_playwright() as p:
     loaded()
     assert '牙弓' in t.inner_text('#lesson')
     t.tap('#libraryTools .clearFilters')
-    query('21')
+    assert not query('tmj') and tab_count(online)==6
+    t.tap('.library .noModels button')
+    assert t.get_attribute(online,'aria-pressed')=='true'
+    assert search.input_value()=='tmj' and visible.count()==6
+    t.tap('#libraryTools .clearFilters')
+    assert visible.count()==63
+    assert set(visible.evaluate_all('items=>items.map(e=>e.dataset.id)'))=={'ref-'+r['uid'] for r in json.loads(Path('references.json').read_text())}
+    t.evaluate('document.querySelector(".library").scrollIntoView()')
+    t.screenshot(path='/tmp/online-tabs.png')
+    for q in ['智齿','tmj','颞下颌关节','乳牙','根管','61','FDI 41']:
+        assert len(query(q))>0
+    assert len(query('21'))==2 and tab_count(local)==1
+    t.select_option('[data-field=side]','左侧')
+    t.tap(local)
+    assert search.input_value()=='21' and visible.count()==1
+    assert t.input_value('[data-field=side]')=='左侧'
+    t.tap(online)
+    assert visible.count()==2 and search.input_value()=='21'
+    t.select_option('[data-field=side]','')
     t.tap('#types button:text-is("髓腔与根管")')
     assert visible.count()==1
     assert not any('sketchfab.com/' in r for r in requests)
@@ -74,12 +103,23 @@ with sync_playwright() as p:
     t.tap('#close')
     assert search.input_value()=='21' and visible.count()==1
     t.tap('#libraryTools .clearFilters')
-    assert len(query("智齿"))==2
+    assert len(query("智齿"))==4
     assert len(query("tmj"))==6
     visible.first.tap()
     assert '关节盘' in t.inner_text('#onlineView')
     t.tap('#close')
     t.set_viewport_size(dict(width=320,height=640))
     loaded()
+    t.tap('#libraryTools .clearFilters')
+    loaded()
+    t.set_viewport_size(dict(width=1440,height=940))
+    t.tap(local)
+    loaded()
+    t.evaluate('document.querySelector(".library").scrollIntoView()')
+    t.screenshot(path='/tmp/desktop-tabs.png')
+    for route, expected in [('#references',63),('#library',31)]:
+        t.goto(url+route, wait_until='domcontentloaded')
+        t.wait_for_function('n=>document.querySelectorAll("#gallery button").length===n',arg=expected)
+        loaded()
     print("Catalog test passed")
     b.close()

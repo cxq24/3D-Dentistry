@@ -272,7 +272,7 @@ button[aria-pressed="true"] {
   font-size: 14px;
   font-weight: 600;
 }
-em {
+.bar em {
   height: 20px;
   border-right: 1px solid #dbe4e7;
   margin: 0 8px;
@@ -1339,7 +1339,7 @@ footer a {
 }
 .catalogTools {
   display: grid;
-  grid-template-columns: minmax(240px, 1fr) auto;
+  grid-template-columns: minmax(240px, 1fr) minmax(360px, 34%);
   column-gap: 12px;
   row-gap: 10px;
   margin: 12px 0 14px;
@@ -1557,6 +1557,7 @@ footer a {
   margin: 0;
 }
 #gallery b {
+  text-wrap: balance;
   font-weight: 550;
 }
 #gallery button {
@@ -1662,7 +1663,7 @@ dialog.lessonCards {
 @media (max-width: 850px) {
   #libraryTools .facets {
     display: grid;
-    grid-template-columns: 1fr 1fr;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
   }
   #related button {
     font-size: 13px;
@@ -1708,5 +1709,68 @@ dialog.lessonCards {
   }
   .lessonCards .cardMenu {
     display: none;
+  }
+}
+.sourceSwitch {
+  grid-column: 1 / -1;
+  display: flex;
+  gap: 4px;
+  padding: 4px;
+  width: min(100%, 435px);
+  background: #edf3f5;
+  border-radius: 13px;
+}
+.sourceSwitch button {
+  transition: none;
+  flex: 1;
+  padding: 0 5px;
+  min-height: 42px;
+  font-size: 15px;
+  gap: 7px;
+  color: #456175;
+  white-space: nowrap;
+}
+.sourceSwitch small {
+  padding: 1px 7px;
+  background: white;
+  color: inherit;
+  font-variant-numeric: tabular-nums;
+}
+.sourceSwitch button[aria-pressed="true"] {
+  color: white;
+  background: var(--accent);
+  box-shadow: 0 2px 4px #00544e20;
+}
+.sourceSwitch button[aria-pressed="true"] small {
+  background: #ffffff30;
+}
+#libraryTools .resultCount {
+  white-space: normal;
+}
+#gallery[data-source="online"] img {
+  object-fit: contain;
+  aspect-ratio: 1;
+}
+#gallery[data-source="online"] svg {
+  width: 48px;
+  height: 48px;
+  padding: 11px;
+  border-radius: 12px;
+  background: #eef7f6;
+}
+@media (max-width: 380px) {
+  .sourceSwitch button {
+    gap: 4px;
+    font-size: 14px;
+  }
+  .sourceSwitch button svg {
+    width: 16px;
+  }
+  #libraryTools .facets {
+    gap: 4px;
+  }
+  #libraryTools select {
+    font-size: 12px;
+    padding: 0 2px;
   }
 }

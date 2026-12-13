@@ -2,6 +2,7 @@ import { createScanner } from "./scanner";
 import {
   createIcons,
   Search,
+  Globe,
   ScanLine,
   QrCode,
   Tags,
@@ -35,6 +36,7 @@ import { createCatalog, authorName, toothKind, buildSubjects } from "./catalog";
 
 const icons = {
   Search,
+  Globe,
   ScanLine,
   QrCode,
   Tags,
@@ -420,12 +422,13 @@ const cards = models.map(([id, title, english, fdi], i) => {
 });
 const refItems = references.map((r) => ({ ...r, kind: toothKind(r.fdi) }));
 const subjects = buildSubjects(cards, refItems);
-$(".library small").textContent = subjects.length + " 个主题";
 const library = createCatalog(
   $("#libraryTools"),
   $("#gallery"),
   subjects,
+  refItems,
   thumb,
+  refresh,
   (subject, resource) => {
     if (resource.kind === "ref") return openReference(subject, resource.entry);
     if (resource.kind === "diagram") setCut(true);
@@ -788,6 +791,10 @@ function openReference(subject, preferred) {
 function fromCard() {
   const selected = models.findIndex(([id]) => location.hash === "#tooth=" + id);
   select(Math.max(0, selected));
+  if (["#library", "#references"].includes(location.hash)) {
+    library.setSource(location.hash === "#references" ? "online" : "local");
+    $(".library").scrollIntoView();
+  }
   if (location.hash === "#cards") examples();
   if (location.hash === "#scan") scanner.start();
 }

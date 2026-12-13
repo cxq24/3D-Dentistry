@@ -1,6 +1,6 @@
 # 齿境 3D
 
-手机和桌面浏览器的口腔解剖教学图谱。需要 WebGL 2。无需账号。统一模型库把 31 个本地外形、12 个分层示意和 63 个联网参考归为 60 个学习主题。摄像头可实时匹配指定教材图并叠加已有模型。模型未经临床精度验证，仅供教学观察。
+手机和桌面浏览器的口腔解剖教学图谱。需要 WebGL 2。无需账号。模型库默认显示 31 个本地主题，包含 28 个单牙外形、3 组牙列及 12 个关联的分层示意。另有 63 份联网参考，可从同一入口切换。摄像头可实时匹配指定教材图并叠加已有模型。模型未经临床精度验证，仅供教学观察。
 
 [进入课堂](https://dentistry-atlas.pages.dev/) · [上颌左中切牙 FDI 21](https://dentistry-atlas.pages.dev/#tooth=fdi21) · [中切牙分层示意](https://dentistry-atlas.pages.dev/#tooth=incisor) · [上下颌恒牙列](https://dentistry-atlas.pages.dev/#tooth=bothArches)
 
@@ -10,13 +10,13 @@
 
 [课堂图卡](https://dentistry-atlas.pages.dev/#cards) · [A4 打印版](https://dentistry-atlas.pages.dev/lessons/classroom.pdf) · [手机直接扫描](https://dentistry-atlas.pages.dev/#scan) · [扫描入口二维码](https://dentistry-atlas.pages.dev/lessons/scan.png)
 
-资料按牙位或教学内容归组。学生从同一入口选择外形、剖面或联网参考。每个主题给出观察要点，单牙外形和示意都提供组织讲解。教学文字仍需授课教师核对。
+[本地模型](https://dentistry-atlas.pages.dev/#library) 和 [联网参考](https://dentistry-atlas.pages.dev/#references) 分页展示。搜索时两个按钮分别显示匹配数量。例如搜索 21，本地有 1 个牙位，联网有 2 份资料。切换分类保留搜索词、颌位、牙类、侧别及两边都有的专题。当前分类没有结果时可直接跳转查看另一类的命中项。每个主题给出观察要点，单牙外形和示意都提供组织讲解。教学文字仍需授课教师核对。
 
 | 教学目的 | 当前材料 | 适合的操作 |
 | --- | --- | --- |
 | 观察牙冠、牙根、左右侧或牙列位置 | 数据库外形，28 个单牙和 3 组牙列 | 旋转、缩放、整体着色，单牙可切换对侧 |
 | 讲解牙釉质、牙本质、牙髓、牙骨质 | 12 个分层示意 | 纵剖、组织标注、分层显隐和配色 |
-| 观察髓腔、变异、乳牙、颞下颌关节等 | 63 个联网拓展条目 | 查看原作者模型、来源与授权信息，需联网 |
+| 观察髓腔、变异、乳牙、颞下颌关节等 | 63 份联网参考 | 查看原作者模型、来源与授权信息，需联网 |
 
 单牙外形只有牙体表面，牙冠和牙根标注用于大致定位。可展开「组织讲解与来源」阅读釉质等组织的作用。牙髓位置和组织显隐仅在有分层的示意上展示。切换剖面会改变来源和方向，左右侧共用示意。16、17、26、27 没有本站分层示意。
 
@@ -70,7 +70,7 @@ BodyParts3D, © The Database Center for Life Science licensed under [CC Attribut
 
 用 python -m http.server 4176 --directory dist 提供本地构建，再运行 python tools/interaction.py 验证扫码不依赖模型、清屏、资源复用和联网参考入口。
 
-运行 python tools/catalog_test.py http://127.0.0.1:4176/ 验证模型查询、统一专题筛选、外形与分层切换、来源信息和弹窗返回状态。测试会拦截 Sketchfab 播放器请求。
+运行 python tools/catalog_test.py http://127.0.0.1:4176/ 验证分类切换、双分类计数、联网作品去重、专题筛选、外形与分层切换、来源信息和弹窗返回状态。测试会拦截 Sketchfab 播放器请求。
 
 实时匹配测试及素材重建需要 Python Playwright、系统 Chromium、支持 WebGL 2 的驱动和中文字体。在构建目录的服务运行时执行下列测试，覆盖模拟视频切换、相册、空白输入和本地登记删除。离线测试需先运行 `npm run package`。
 

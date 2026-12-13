@@ -35,7 +35,7 @@ with sync_playwright() as p:
         return cam
       }}})
     }""")
-    t.tap("#scan")
+    t.tap("#scan"); t.tap("#photoMode")
     t.wait_for_selector("#snap:enabled")
     assert not any('/depth/' in r for r in requests)
     t.screenshot(path="/tmp/scan-camera.png")
@@ -69,7 +69,7 @@ with sync_playwright() as p:
     t.wait_for_function('!cam.active')
     if url.startswith('http://127.'):
         t.route('**/depth/*.bin',lambda r:r.abort())
-        t.tap("#scan")
+        t.tap("#scan"); t.tap("#photoMode")
         t.locator('input[type=file]').set_input_files(dict(name='bad.jpg',mimeType='image/jpeg',buffer=b'bad'))
         t.wait_for_function('document.querySelector("#msg").textContent.includes("无法读取")')
         t.locator('input[type=file]').set_input_files('public/canine.webp')
@@ -81,7 +81,7 @@ with sync_playwright() as p:
         t.tap('#close')
     assert not any("sketchfab.com/" in r for r in requests)
     if url!="offline":
-        t.tap('#cards')
+        t.tap('#cards'); t.tap('#toCodes')
         t.wait_for_selector('#sheet img')
         code=t.locator("#sheet>div").nth(2).locator('img').nth(1).get_attribute("src")
         t.tap('#close')

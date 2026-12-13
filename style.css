@@ -738,53 +738,9 @@ dialog::backdrop {
     width: 32%;
   }
 }
-#extra {
-  width: 100%;
-  display: flex;
-  gap: 8px;
-  background: #e6f5f2;
-  color: #076e67;
-  padding: 8px;
-  font-weight: 600;
-  margin-bottom: 10px;
-}
-#extra small {
-  background: #fff;
-  color: inherit;
-}
-#extra:hover {
-  background: #d5efe9;
-}
 dialog.reference {
   width: min(880px, 96vw);
   max-height: 94dvh;
-}
-#refGrid {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 12px;
-}
-#refGrid button {
-  display: flex;
-  padding: 0;
-  flex-direction: column;
-  gap: 3px;
-  border: 1px solid var(--line);
-  overflow: hidden;
-  justify-content: flex-start;
-  padding-bottom: 8px;
-  font-size: 14px;
-}
-#refGrid img {
-  width: 100%;
-  aspect-ratio: 16/9;
-  object-fit: cover;
-}
-#refGrid small {
-  background: none;
-  font-weight: 400;
-  font-size: 12px;
-  padding: 0;
 }
 .reference iframe {
   border: 0;
@@ -1011,18 +967,8 @@ dialog.reference {
   #gallery {
     margin-top: 2px;
   }
-  #refGrid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 8px;
-  }
   dialog.reference {
     padding: 14px;
-  }
-  #refGrid button {
-    font-size: 13px;
-  }
-  #extra {
-    margin-top: 2px;
   }
 }
 @media (max-width: 365px) {
@@ -1099,16 +1045,14 @@ dialog.reference > .row {
     animation: none;
   }
 }
-#types,
-#refFilters {
+#types {
   display: flex;
   align-items: center;
   gap: 5px;
   margin: 8px 0 12px;
   flex-wrap: wrap;
 }
-#types button,
-#refFilters button {
+#types button {
   min-height: 32px;
   border-radius: 9px;
   font-size: 13px;
@@ -1116,16 +1060,11 @@ dialog.reference > .row {
   background: #f3f6f8;
   color: #516778;
 }
-#types [aria-pressed="true"],
-#refFilters [aria-pressed="true"] {
+#types [aria-pressed="true"] {
   background: var(--accent);
   color: white;
 }
-#refGrid img {
-  object-fit: contain;
-}
-#gallery button[hidden],
-#refGrid button[hidden] {
+#gallery button[hidden] {
   display: none;
 }
 .scanning {
@@ -1188,12 +1127,10 @@ dialog.reference > .row {
   #gallery span {
     font-size: 11px;
   }
-  #types,
-  #refFilters {
+  #types {
     gap: 4px;
   }
-  #types button,
-  #refFilters button {
+  #types button {
     padding: 0 8px;
   }
 }
@@ -1201,8 +1138,7 @@ dialog.reference > .row {
   #gallery {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
-  #types button,
-  #refFilters button {
+  #types button {
     padding: 0 6px;
     font-size: 12px;
   }
@@ -1492,42 +1428,8 @@ footer a {
   font-weight: 450;
   color: #08756e;
 }
-#gallery button[data-source="diagram"] em {
-  color: #976121;
-}
 #gallery img {
   filter: drop-shadow(0 2px 3px #062e3e26);
-}
-#refTools {
-  grid-template-columns: 1fr;
-  row-gap: 8px;
-}
-#refGrid .embedBadge {
-  display: flex;
-  gap: 8px;
-  width: 100%;
-  aspect-ratio: 16/9;
-  align-items: center;
-  justify-content: center;
-  color: #376978;
-  background: linear-gradient(130deg, #eaf6f5, #f2f6fa);
-  font-weight: 400;
-  font-size: 13px;
-}
-#refGrid .embedBadge svg {
-  width: 24px;
-  height: 24px;
-}
-#refGrid button {
-  gap: 6px;
-  line-height: 1.5;
-}
-#refGrid b,
-#refGrid small {
-  padding: 0 5px;
-}
-#refGrid small {
-  margin-top: auto;
 }
 @media (max-width: 1000px) {
   .catalogTools {
@@ -1562,10 +1464,6 @@ footer a {
   #related {
     margin: 6px 0 8px;
   }
-  #refTools .facets {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
   .facets {
     gap: 6px;
   }
@@ -1586,12 +1484,229 @@ footer a {
     padding: 0 7px;
   }
 }
-.crossLibrary {
-  font-size: 13px;
-  color: var(--accent);
-  min-height: 32px;
+/* One subject, several ways to observe it. */
+#related {
+  gap: 4px;
+  margin: 0 0 12px;
+  background: #edf4f6;
+  padding: 4px;
+  border-radius: 12px;
+}
+#related button {
+  background: none;
+  font-size: 14px;
   padding: 0 6px;
 }
-#gallery button[data-source="atlas"] img {
-  background: radial-gradient(#e6f2f6, transparent 72%);
+#related button[aria-pressed="true"] {
+  background: #087f78;
+  color: white;
+}
+#lesson,
+#lessonDetails {
+  width: 100%;
+  color: #355366;
+  font-size: 14px;
+  line-height: 1.65;
+}
+.lessonTitle,
+#matchTools,
+.cardMenu {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.lessonTitle b {
+  color: #125c59;
+}
+#lesson p {
+  margin: 4px 0 9px;
+}
+#lessonDetails {
+  margin-top: 6px;
+  border-top: 1px solid var(--line);
+  padding: 8px 0;
+}
+#lessonDetails summary {
+  cursor: pointer;
+  color: #066d65;
+  padding-block: 4px;
+  font-weight: 600;
+}
+#lessonDetails a,
+#opposite {
+  min-height: 28px;
+  color: #097f78;
+  padding: 0;
+  font-size: 13px;
+}
+#openLibrary {
+  background: #edf7f6;
+  color: #076c64;
+  width: 100%;
+}
+#atlasDetail {
+  font-size: 13px;
+  margin-bottom: 10px;
+}
+#libraryTools #types {
+  grid-column: 1/-1;
+  gap: 6px;
+}
+#libraryTools .resultCount {
+  grid-column: 1/-1;
+  margin: 0;
+}
+#gallery b {
+  font-weight: 550;
+}
+#gallery button {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+#gallery button svg {
+  color: #328580;
+  width: 28px;
+  height: 28px;
+}
+#gallery em {
+  font-size: 11px;
+  display: block;
+  line-height: 1.4;
+}
+#resourceChoices {
+  display: flex;
+  flex-wrap: wrap;
+  margin-top: 10px;
+  gap: 6px;
+}
+#resourceChoices button {
+  border: 1px solid #bdd8da;
+  font-size: 13px;
+}
+.onlineLesson {
+  text-align: left;
+}
+#capture .arOverlay {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  inset: 0;
+  pointer-events: none;
+}
+.scanModes button {
+  padding: 0 3px;
+}
+#matchTools {
+  margin-top: 8px;
+}
+#matchTools button {
+  font-size: 13px;
+  padding: 0 5px;
+  color: var(--accent);
+}
+.modelSelect {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  text-align: left;
+}
+.modelSelect select {
+  padding: 9px;
+  background: white;
+  color: #183947;
+  border-radius: 9px;
+  border: 1px solid #bed7da;
+  font-size: 16px;
+}
+#registered button {
+  color: #994530;
+}
+#registered .row {
+  border-bottom: 1px solid var(--line);
+}
+dialog.lessonCards {
+  width: min(840px, 96vw);
+  max-height: 94dvh;
+}
+.cardMenu {
+  margin-top: 12px;
+}
+#targetSheet {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+#targetSheet.zoomed {
+  grid-template-columns: 1fr;
+}
+#targetSheet button {
+  padding: 0;
+  overflow: hidden;
+  border: 1px solid #b2cdd1;
+  height: auto;
+}
+#targetSheet img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.credits {
+  font-size: 11px;
+}
+@media (max-width: 1130px) {
+  .catalogTools {
+    grid-template-columns: 1fr;
+  }
+}
+@media (max-width: 850px) {
+  #libraryTools .facets {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+  }
+  #related button {
+    font-size: 13px;
+  }
+  #lesson {
+    font-size: 13px;
+  }
+  #gallery button {
+    padding: 8px 3px;
+    min-height: 124px;
+  }
+  .library .row h2 {
+    gap: 6px;
+  }
+  .library .row button {
+    padding: 0 4px;
+    gap: 3px;
+  }
+  #libraryTools input {
+    font-size: 15px;
+  }
+  dialog.lessonCards {
+    padding: 14px;
+  }
+}
+@media (max-width: 420px) {
+  #targetSheet:not(.zoomed) {
+    grid-template-columns: 1fr;
+  }
+}
+@media print {
+  dialog.lessonCards[open] {
+    width: 100%;
+    max-width: none;
+    max-height: none;
+  }
+  #targetSheet:not(.zoomed) {
+    grid-template-columns: 1fr 1fr;
+  }
+  #targetSheet button:not([hidden]) {
+    display: block !important;
+    break-inside: avoid;
+  }
+  .lessonCards .cardMenu {
+    display: none;
+  }
 }

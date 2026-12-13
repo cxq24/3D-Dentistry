@@ -47,6 +47,10 @@ with sync_playwright() as p:
     t.screenshot(path="artifacts/mobile.png", full_page=True)
     assert t.evaluate("document.documentElement.scrollWidth<=390")
     t.click("#cards")
+    loaded()
+    assert t.locator("#targetSheet img").count()==6
+    t.pdf(path="artifacts/lesson-cards.pdf",format="A4",print_background=True)
+    t.click("#toCodes")
     t.wait_for_selector("#sheet")
     loaded()
     assert t.locator("#sheet>div").count()==12
@@ -94,11 +98,13 @@ with sync_playwright() as p:
     t.context.set_offline(True)
     t.set_content(Path("artifacts/dentistry-offline.html").read_text())
     loaded()
-    assert t.locator("#gallery button").count()==43
-    for btn in t.locator("#gallery button").all():
-        btn.click()
+    assert t.locator("#gallery button").count()==60
+    models=list(Path('public/models').glob('*.glb'))
+    assert len(models)==43
+    for file in models:
+        t.evaluate("id=>{history.replaceState(null,'','#tooth='+id);window.dispatchEvent(new Event('hashchange'))}", file.stem)
         loaded()
-        assert t.inner_text("h1") in btn.inner_text()
+        assert t.inner_text("h1") and not t.is_visible('#retry')
     assert not errors,errors
     print("All 43 offline models loaded")
     browser.close()

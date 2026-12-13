@@ -1,6 +1,6 @@
 # 齿境 3D
 
-手机和桌面浏览器的口腔解剖教学图谱。需要 WebGL 2。无需注册，不保存照片。主库有 31 项数据库外形、12 项分层示意，联网拓展库有 63 项。模型未经临床精度验证，仅供教学观察。
+手机和桌面浏览器的口腔解剖教学图谱。需要 WebGL 2。无需账号。统一模型库把 31 个本地外形、12 个分层示意和 63 个联网参考归为 60 个学习主题。摄像头可实时匹配指定教材图并叠加已有模型。模型未经临床精度验证，仅供教学观察。
 
 [进入课堂](https://dentistry-atlas.pages.dev/) · [上颌左中切牙 FDI 21](https://dentistry-atlas.pages.dev/#tooth=fdi21) · [中切牙分层示意](https://dentistry-atlas.pages.dev/#tooth=incisor) · [上下颌恒牙列](https://dentistry-atlas.pages.dev/#tooth=bothArches)
 
@@ -8,7 +8,9 @@
 
 这是一位口腔医学教师为课堂设计的中文 3D 图谱。老师把二维码放进课件，学生用手机扫码，在浏览器中观察牙体和牙列、旋转放大、对照内部组织。课堂的优先需求是快速找到正确牙位、看清形态、辨认材料来源，在中国大陆手机网络下也尽量减少首次加载和对外部服务的依赖。
 
-当前版本有两个检索入口。主库提供本地可加载的外形与分层模型，拓展库通过 Sketchfab 原站播放器补充院校资料。**“恒牙外形图谱”是数据库外形的说明标题**，没有额外一组模型。选择不同材料时，能操作的结构也不同。
+[课堂图卡](https://dentistry-atlas.pages.dev/#cards) · [A4 打印版](https://dentistry-atlas.pages.dev/lessons/classroom.pdf) · [手机直接扫描](https://dentistry-atlas.pages.dev/#scan) · [扫描入口二维码](https://dentistry-atlas.pages.dev/lessons/scan.png)
+
+资料按牙位或教学内容归组。学生从同一入口选择外形、剖面或联网参考。每个主题给出观察要点，单牙外形和示意都提供组织讲解。教学文字仍需授课教师核对。
 
 | 教学目的 | 当前材料 | 适合的操作 |
 | --- | --- | --- |
@@ -16,20 +18,26 @@
 | 讲解牙釉质、牙本质、牙髓、牙骨质 | 12 个分层示意 | 纵剖、组织标注、分层显隐和配色 |
 | 观察髓腔、变异、乳牙、颞下颌关节等 | 63 个联网拓展条目 | 查看原作者模型、来源与授权信息，需联网 |
 
-单牙外形没有可独立显示的内部组织。分层示意中的结构标签用于辨认组织，当前没有为所有条目编写逐项讲解。授课时可先展示 21 的外形，再切到中切牙分层示意，说明哪些内部结构经过简化。
+单牙外形只有牙体表面，牙冠和牙根标注用于大致定位。可展开「组织讲解与来源」阅读釉质等组织的作用。牙髓位置和组织显隐仅在有分层的示意上展示。切换剖面会改变来源和方向，左右侧共用示意。16、17、26、27 没有本站分层示意。
 
-**开发者和 AI 接手请先读 [AGENTS.md](AGENTS.md)**。其中记录了项目演进、数据对应关系、已验证范围和待讨论的统一模型库方案。统一入口和新增教学讲解尚未实施，照片转 3D 的优化也已暂停。
+开发者和 AI 接手请阅读 [AGENTS.md](AGENTS.md)，了解演进过程、已实现范围、资料对应关系和回归测试。
 
 ## 课堂使用
 
-1. 把部署包上传到 Cloudflare Pages，打开生产域名，点“课堂二维码”下载入口码。该二维码指向当前站点根路径，请避免用临时预览地址制作课件。
-2. 学生可用中文名、牙位（例如 FDI 21）、英文名或别名检索，两库间可以保留关键词跳转。主库可按外形或示意、上下颌、左右侧和牙类筛选。拓展库可按专题、颌位、牙类、来源筛选。点牙名旁箭头可跳回主库。拖动旋转，双指缩放和平移。外形图谱支持整体着色，分层示意支持组织颜色、显隐和纵剖面。切换风格会重新应用预设颜色。
-3. 右上角“清屏”可放大至整个窗口。轻触画面切换工具栏，可选择冠面、侧面和风格。分层示意还支持纵剖面。右上角退出。浏览器支持时使用原生全屏，否则使用视口铺满模式。
-4. 点“拍照转 3D”后允许相机权限，对准牙齿、牙列、口腔或颅骨插图，点“拍照生成 3D”。也可从相册选图。默认直接处理整张图，不查询或切换图库。明暗浮雕预览出现后可以先拖动，深度估计完成后画面自动更新。支持双指缩放和平移、“正面”“斜视”和立体感调节。“去远景”会按估计的深度和画面中心区域隐藏部分背景，可能误删结构，可点“全图”恢复。
-5. 单独点“扫图卡码”后才用 jsQR 打开配套二维码指定的模型，支持旧版 dentistry: 编号和新版网址。手机系统相机也能直接扫新版二维码。
-6. 拓展模型使用 Sketchfab 官方嵌入播放器，点选后联网打开。62 项由邓迪大学牙科学院账号 DundeeDental 发布，另有一项来自 In Between Studio 的个人印模。仅署名许可（CC BY 4.0）条目使用从 Sketchfab API 获取并转成 WebP 的预览图。其余条目只嵌入原站播放器。原名、来源及授权字段见 references.json，来源网址为 https://sketchfab.com/models/ 后接 uid。
+1. 投影打开「模型库 → 课堂图卡」，点一张图放大。也可以打印上面的 A4 版并剪开。学生用手机系统相机扫入口二维码，或从首页点「扫描 3D」。使用支持 WebGL 2 的 HTTPS 浏览器并允许相机权限。
+2. 在「实时匹配」中对准一张完整图卡，让独特图案居中，保持清晰、避免反光。内置 21、23、24、36、上颌恒牙列和上下颌恒牙列。识别时画面叠加外形，点「打开 3D 模型」进入可旋转的主视图。没有相机也可「选择图片」从相册匹配。未命中可手动选模型。
+3. 自有素材用「登记教材图」先选关联牙位或牙列，再选有权使用的脱敏图片。在当前浏览器登记后重扫同一张图。登记文件含灰度图及特征，保存在本站的 IndexedDB，可逐张删除。每个模型一张，最多 6 张。清除网站数据会移除登记内容。教师手机上的自定义登记不会自动同步给学生。普通扫描、相册匹配和照片浮雕不保存或上传照片。请勿使用含患者身份信息的图片。
+4. 模型库支持名称、别名、英文、FDI、专题及上下颌、牙类、左右侧、资源类型组合查询。试搜「上颌中切牙」对照 11 和 21，点 21 依次试「看外形」「看剖面」「院校参考」。清屏后轻触画面切换工具栏。拖动旋转，双指缩放或平移。可切换写实与教材风格，分层模型可分组织改色。
+5. 「扫图卡码」用 jsQR 识别原来的 12 张二维码图卡，兼容旧版 `dentistry:` 编号和生产网址。「照片浮雕」才运行下文的单图深度估计。没有自动判别疾病、分割陌生口内照片或从照片重建真实牙体的能力。
+6. 联网参考点选后才向 Sketchfab 请求播放器。62 项来自邓迪大学牙科学院账号 DundeeDental，1 项来自 In Between Studio 的个人印模。只有 CC BY 4.0 预览图通过 API 取得并转成 WebP。其他条目只嵌入原站。原名、来源及许可见 references.json，作品网址为 https://sketchfab.com/models/ 后接 uid。
 
-图卡默认指向 https://dentistry-atlas.pages.dev/ 。更换域名时请更新 main.js 的 classroomURL 并重新生成图卡。
+「课堂二维码」取当前站点根路径。已有纸质图卡使用 https://dentistry-atlas.pages.dev/ 。变更域名时请更新 main.js 的 classroomURL 和扫描入口二维码，保留旧链接的兼容性。
+
+## 实时匹配的范围与许可
+
+- [MindAR](https://github.com/hiukim/mind-ar-js) 使用 MIT 许可。项目固定 npm 的 mind-ar 1.2.5，在 public/mindar/ 保存图像跟踪所需的三个发行文件及原许可。按需从同域加载。每个登记图的特征对应一个本地模型 ID。相似教材图仍可能误匹配，教学前核对屏幕显示的牙名和 FDI。模型叠加位置用于演示，无法测量真实尺寸。
+- [SegmentAnyTooth](https://github.com/thangngoc89/SegmentAnyTooth) 代码为 MIT。[预训练权重协议](https://github.com/thangngoc89/SegmentAnyTooth/blob/main/SegmentAnyTooth_license_agreement.pdf) 要求签署申请且限定内部研究、测试和评估。本站未接入其权重，也未验证教材图逐牙识别。
+- [Teeth3DS](https://github.com/abenhamadou/3DTeethSeg_MICCAI_Challenges) 为带标注的三维颌扫描数据。项目列出的 CC BY-NC-ND 4.0 许可限制改编材料的再发布。本站未将扫描数据拆分发布，也未用它识别照片。
 
 ## 外形与分层的来源
 
@@ -37,7 +45,7 @@
 
 BodyParts3D, © The Database Center for Life Science licensed under [CC Attribution 4.0 International](https://creativecommons.org/licenses/by/4.0/).
 
-原有 12 种分层示意保留各自图卡和编号，左右同名牙共用一份剖面。上颌中切牙示意的外形取自 FJ1265（21），转为牙冠朝上的方向并经过体素化和平滑。全部内部组织和其他 11 个示意外形均为程序化近似。未将邓迪大学题名和描述不一致的两条记录（14f64de96c2b40bebaceb04ff582686f、b77dcbc5052e4740b87cdb1964649742）纳入拓展库。
+原有 12 种分层示意保留各自图卡和编号，左右同名牙共用一份剖面。上颌中切牙示意的外形取自 FJ1265（21），转为牙冠朝上的方向并经过体素化和平滑。全部内部组织和其他 11 个示意外形均为程序化近似。未将邓迪大学题名和描述不一致的两条记录（14f64de96c2b40bebaceb04ff582686f、b77dcbc5052e4740b87cdb1964649742）纳入参考资料。
 
 ## 开发与发布
 
@@ -60,9 +68,19 @@ BodyParts3D, © The Database Center for Life Science licensed under [CC Attribut
 
 安装 Python Playwright，并确保系统路径中有名为 `chromium` 的浏览器可执行文件，运行 `npm run smoke`。测试拦截本地测试域名的请求并使用构建目录响应，验证桌面和手机布局、组织图层、模拟相机、相册与离线资源。测试域名不可对外分享。
 
-用 python -m http.server 4176 --directory dist 提供本地构建，再运行 python tools/interaction.py 验证扫码不依赖模型、清屏、资源复用和拓展模型入口。
+用 python -m http.server 4176 --directory dist 提供本地构建，再运行 python tools/interaction.py 验证扫码不依赖模型、清屏、资源复用和联网参考入口。
 
-运行 python tools/catalog_test.py http://127.0.0.1:4176/ 验证模型查询、跨库检索、外形与分层切换、来源信息和弹窗返回状态。测试会拦截 Sketchfab 播放器请求。
+运行 python tools/catalog_test.py http://127.0.0.1:4176/ 验证模型查询、统一专题筛选、外形与分层切换、来源信息和弹窗返回状态。测试会拦截 Sketchfab 播放器请求。
+
+实时匹配测试及素材重建需要 Python Playwright、系统 Chromium、支持 WebGL 2 的驱动和中文字体。在构建目录的服务运行时执行下列测试，覆盖模拟视频切换、相册、空白输入和本地登记删除。离线测试需先运行 `npm run package`。
+
+    python tools/match_test.py http://127.0.0.1:4176/
+    python tools/match_test.py offline
+
+如需重建内置图卡，先更新 lessons.json，再单独从 public 目录提供服务。在另一个终端执行第二条命令。工具会重新绘制 WebP 并将中间图案编译到 atlas-v1.mind。目标顺序必须与清单一致。更换目标集请同时更新版本路径、缓存规则、打包脚本和测试。重新构建并运行 smoke 后可将 artifacts/lesson-cards.pdf 复制到 public/lessons/classroom.pdf，再次构建发布。
+
+    python -m http.server 4360 --bind 127.0.0.1 --directory public
+    python tools/lesson_cards.py http://127.0.0.1:4360/
 
 仅重新建模时需另装 numpy、scipy、scikit-image、trimesh、fast-simplification。从上述 DBCLS 下载 isa_BP3D_4.0_obj_99.zip 后执行 python tools/import_atlas.py 文件路径。然后运行 python tools/teeth.py 和 sh tools/compress.sh 重建示意。运行 Vite 开发服务器后，用 python tools/atlas_thumbs.py http://127.0.0.1:5173/ 重新渲染外形缩略图。请使用实际 Vite 地址。
 

@@ -28,8 +28,10 @@ import {
 } from "lucide";
 import { tissues } from "./tissues";
 import references from "./references.json";
+import { lesson, functionFor, tissueNotes } from "./teaching";
+import lessons from "./lessons.json";
 import atlas from "./atlas.json";
-import { createCatalog, authorName, toothKind } from "./catalog";
+import { createCatalog, authorName, toothKind, buildSubjects } from "./catalog";
 
 const icons = {
   Search,
@@ -105,11 +107,9 @@ const models = [
   ...atlas.map((a) => [a.id, a.title, a.english, a.fdi]),
 ];
 const surfaces = new Map(atlas.map((item) => [item.id, item]));
-const isAtlas = () => surfaces.has(models[index][0]);
 const databaseURL =
   "https://dbarchive.biosciencedbc.jp/data/bodyparts3d/LATEST/README_e.html";
-$(".library small").textContent = models.length;
-$("#extra small").textContent = references.length;
+
 const thumb = (id) =>
   globalThis.dentalFiles?.[id + ".webp"] ||
   "/" + id + ".webp" + (id === "incisor" ? "?v=bp21" : "");
@@ -126,7 +126,7 @@ const tags = $("#tags"),
 let moving = false;
 function annotate() {
   if (
-    isAtlas() ||
+    surfaces.get(models[index][0])?.parts ||
     !labels ||
     !ready ||
     moving ||
@@ -168,12 +168,23 @@ function annotate() {
     ],
   };
   let svg = "";
-  keys.forEach((key, i) => {
-    const node = tags.children[i];
+  const outer = surfaces.get(models[index][0]);
+  const sign = outer?.jaw === "上颌" ? -1 : 1;
+  const markers = outer ? ["crown", "root"] : keys;
+  Array.from(tags.children).forEach((n) => (n.hidden = true));
+  markers.forEach((key, i) => {
+    const node = tags.children[i + (outer ? keys.length : 0)];
     node.hidden = true;
     if (!labels || !ready || state.hidden.has(key) || spinning) return;
     let pos;
-    for (const xyz of positions[key]) {
+    const points = outer
+      ? [0, -0.2, 0.2, -0.36, 0.36].map((x) => [
+          x,
+          sign * (i === 0 ? 1.19 : -0.95),
+          0,
+        ])
+      : positions[key];
+    for (const xyz of points) {
       pos = viewer.locate(key, xyz);
       if (pos) break;
     }
@@ -183,7 +194,9 @@ function annotate() {
     const pad = width < 480 ? 37 : 66;
     const spacing = Math.min(width / 2 - pad, height * 0.46);
     const tx = width / 2 + (left ? -spacing : spacing),
-      ty = height * [0.245, 0.345, 0.536, 0.657][i];
+      ty = outer
+        ? Math.max(116, Math.min(height - 110, y - 25))
+        : height * [0.245, 0.345, 0.536, 0.657][i];
     if (
       x < 0 ||
       x > width ||
@@ -291,7 +304,8 @@ function getViewer() {
       });
   return engine;
 }
-async function select(i) {
+let selectedSubject;
+async function select(i, subject) {
   const token = ++requestId;
   const current = () => token === requestId;
   activeFetch?.abort();
@@ -302,10 +316,16 @@ async function select(i) {
   index = i;
   spin(false);
   const [id, name, en] = models[i];
-  $("h1").textContent = name;
-  $("#english").textContent = en;
+  selectedSubject =
+    subject ||
+    subjects.find((s) => s.local?.id === id) ||
+    subjects.find(
+      (s) => s.diagram?.id === id && (id !== "incisor" || s.fdi === "21"),
+    );
+  $("h1").textContent = subject?.title || name;
+  $("#english").textContent = subject?.english || en;
   Array.from($("#gallery").children).forEach((b) =>
-    press(b, b.dataset.id === id),
+    press(b, b.dataset.id === selectedSubject.id),
   );
   showDetails(id);
   $("#poster").src = thumb(id);
@@ -340,7 +360,7 @@ async function select(i) {
     clearTimeout(pending);
   }
 }
-$("#retry").onclick = () => select(index);
+$("#retry").onclick = () => select(index, selectedSubject);
 for (const key of keys) {
   const [name, en] = tissues[key];
   const div = document.createElement("div");
@@ -371,6 +391,17 @@ for (const key of keys) {
   tag.onclick = () => $("#" + key).click();
   tags.append(tag);
 }
+for (const name of ["牙冠", "牙根"]) {
+  const btn = document.createElement("button");
+  btn.textContent = name;
+  btn.hidden = true;
+  btn.onclick = () => {
+    $("#lessonDetails").open = true;
+    if (!stage.classList.contains("big"))
+      $("#lessonDetails").scrollIntoView({ block: "center" });
+  };
+  tags.append(btn);
+}
 const cards = models.map(([id, title, english, fdi], i) => {
   const item = surfaces.get(id);
   return {
@@ -387,112 +418,112 @@ const cards = models.map(([id, title, english, fdi], i) => {
     ...item,
   };
 });
-// Keep legacy QR indices stable while ordering the library by source and FDI.
-const ordered = [
-  ...cards.slice(diagrams.length),
-  ...cards.slice(0, diagrams.length),
-];
-for (const item of ordered) {
-  const { id, title, fdi, i } = item;
-  const btn = document.createElement("button");
-  btn.dataset.id = id;
-  btn.dataset.source = item.file || item.parts ? "atlas" : "diagram";
-  const note = item.parts
-    ? item.parts.length + " 颗恒牙"
-    : item.file
-      ? "FDI " + fdi
-      : fdi;
-  btn.innerHTML =
-    '<img alt="" src="' +
-    thumb(id) +
-    '"><div>' +
-    title +
-    "<span>" +
-    note +
-    "</span><em>" +
-    (item.file || item.parts ? "数据库外形" : "分层示意") +
-    "</em></div>";
-  btn.onclick = () => {
-    select(i);
-    window.scrollTo({ top: 0, behavior: "instant" });
-  };
-  $("#gallery").append(btn);
-}
+const refItems = references.map((r) => ({ ...r, kind: toothKind(r.fdi) }));
+const subjects = buildSubjects(cards, refItems);
+$(".library small").textContent = subjects.length + " 个主题";
 const library = createCatalog(
   $("#libraryTools"),
   $("#gallery"),
-  ordered,
-  false,
-  (query) => openReferences(query),
+  subjects,
+  thumb,
+  (subject, resource) => {
+    if (resource.kind === "ref") return openReference(subject, resource.entry);
+    if (resource.kind === "diagram") setCut(true);
+    select(resource.entry.i, subject);
+    window.scrollTo({ top: 0, behavior: "instant" });
+  },
 );
-$("#browse").onclick = () => {
+$("#browse").onclick = $("#openLibrary").onclick = () =>
   $(".library").scrollIntoView({ behavior: "smooth" });
-};
 $("#surfaceColor").oninput = (e) => {
   state.surfaceColor = e.target.value;
   paint();
 };
+function setCut(value) {
+  state.cut = value;
+  $("#cut").checked = value;
+}
 function showDetails(id) {
   const item = surfaces.get(id),
-    card = cards[index];
-  $("#origin").textContent = item
-    ? "BodyParts3D" + (item.fdi ? " · FDI " + item.fdi : "")
-    : id === "incisor"
-      ? "分层示意 · 参考 21 外形"
-      : "本站分层示意 · " + card.fdi;
+    s = selectedSubject,
+    diagram = !item;
+  const source = diagram
+    ? "分层示意 · " + cards[index].fdi
+    : "外形观察" + (item.fdi ? " · FDI " + item.fdi : "");
+  $("#origin").textContent = source;
   $("aside").classList.toggle("surfaceMode", !!item);
-  $("#atlasInfo").hidden = !item;
-  for (const key of ["#labels", "#focusCut"]) $(key).hidden = !!item;
+  $("#atlasInfo").hidden = diagram;
+  $("#labels").hidden = !!item?.parts;
+  $("#focusCut").hidden = !diagram;
   const related = $("#related");
   related.replaceChildren();
-  function link(label, action) {
-    const btn = document.createElement("button");
-    btn.textContent = label;
-    btn.onclick = action;
-    related.append(btn);
+  function viewTab(label, action, active) {
+    const b = document.createElement("button");
+    b.textContent = label;
+    b.onclick = action;
+    press(b, active);
+    related.append(b);
   }
-  if (item) {
-    const note = item.parts
-      ? item.parts.length + " 颗恒牙，保留数据库中的相对位置，不含第三磨牙。"
-      : "牙位 " + item.fdi + " · " + item.fma + " · " + item.file;
-    $("#atlasDetail").innerHTML =
-      "<b>恒牙外形图谱</b><p>" +
-      note +
-      '</p>日本生命科学数据库中心（DBCLS）<br><a href="' +
-      databaseURL +
-      '" target="_blank" rel="noopener">BodyParts3D 4.0 ↗</a><p>仅显示牙体表面。网格已简化，不能用于精细形态测量。</p>';
-    const diagram = cards.find(
-      (c) => !c.file && !c.parts && item.fdi && c.fdi.includes(item.fdi),
+  if (s.local) viewTab("看外形", () => select(s.local.i, s), !!item);
+  if (s.diagram)
+    viewTab(
+      "看剖面",
+      () => {
+        setCut(true);
+        select(s.diagram.i, s);
+      },
+      diagram,
     );
-    if (diagram) link("查看分层示意", () => select(diagram.i));
-    if (item.fdi) {
-      const pair = cards.find(
-        (c) =>
-          c.file &&
-          c.fdi !== item.fdi &&
-          c.jaw === item.jaw &&
-          c.fdi[1] === item.fdi[1],
-      );
-      if (pair) link("对侧牙 " + pair.fdi, () => select(pair.i));
-    }
-  } else {
-    for (const c of cards.filter((c) => c.file && card.fdi.includes(c.fdi))) {
-      link((c.title.includes("左") ? "左" : "右") + "侧外形 " + c.fdi, () =>
-        select(c.i),
-      );
-    }
-  }
-  const match = references.find(
-    (r) =>
-      r.fdi &&
-      r.group === "恒牙" &&
-      card.fdi.split(" / ").some((n) => r.fdi.split(" / ").includes(n)),
+  if (s.refs.length)
+    viewTab("院校参考 " + s.refs.length, () => openReference(s), false);
+  const paired = subjects.find(
+    (o) =>
+      o.file &&
+      s.file &&
+      o.id !== s.id &&
+      o.jaw === s.jaw &&
+      o.fdi[1] === s.fdi[1],
   );
-  if (match)
-    link("院校参考", () => {
-      openReferences(match.fdi.split(" / ")[0]);
-      showReference(match);
-    });
+  $("#lesson").innerHTML =
+    '<div class="lessonTitle"><b>观察要点</b>' +
+    (paired
+      ? '<button id="opposite">对侧牙 ' + paired.fdi + " ›</button>"
+      : "") +
+    "</div><p>" +
+    lesson(s) +
+    "</p>";
+  if (paired) $("#opposite").onclick = () => select(paired.i, paired);
+  const note = diagram
+    ? id === "incisor"
+      ? "外形参考 21，内部组织为本站示意，左右共用。"
+      : "本站分层示意，左右共用。牙根和根管形态经过简化。"
+    : '<a target="_blank" rel="noopener" href="' +
+      databaseURL +
+      '">BodyParts3D 4.0 ↗</a> · ' +
+      (item.parts
+        ? item.parts.length + " 颗恒牙，不含第三磨牙。"
+        : item.fma + " · " + item.file + "。表面网格已简化。");
+  $("#atlasDetail").textContent = item?.file
+    ? "牙冠负责切咬或咀嚼，牙根通过牙周组织获得支持。"
+    : "";
+  $("#explanation").innerHTML =
+    "<p>" +
+    functionFor(s.kind) +
+    "</p>" +
+    (item?.parts
+      ? ""
+      : Object.entries(tissueNotes)
+          .map(
+            ([key, text]) =>
+              "<p><b>" + tissues[key][0] + "</b>　" + text + "</p>",
+          )
+          .join("")) +
+    "<p>" +
+    note +
+    "</p>";
+  $("#lessonDetails summary").textContent = item?.parts
+    ? "牙列讲解与来源"
+    : "组织讲解与来源";
 }
 $("#cut").onchange = (e) => {
   state.cut = e.target.checked;
@@ -592,9 +623,9 @@ $("#close").onclick = () => dialog.close();
 dialog.onclose = () => {
   session++;
   scanner.stop();
-  refBrowser = refFocus = null;
+
   content.replaceChildren();
-  dialog.classList.remove("reference", "scanning");
+  dialog.classList.remove("reference", "scanning", "lessonCards");
 };
 const qr = async (value, width) =>
   (await import("qrcode")).default.toDataURL(value, {
@@ -630,7 +661,35 @@ $("#share").onclick = async () => {
       '">下载二维码</a>',
   );
 };
-$("#cards").onclick = async () => {
+function examples() {
+  dialog.classList.add("lessonCards");
+  open(
+    "课堂图卡",
+    `<div class="cardMenu"><button id="toCodes">二维码图卡</button><button id="scanCards" class="primary">开始扫描</button></div>
+ <p>将下图投影或打印。学生打开「扫描 3D → 实时匹配」，对准一张完整图卡。点击图片可以单独放大。</p>
+ <div id="targetSheet">${lessons.map((l) => '<button title="' + l.name + '"><img src="' + (globalThis.dentalFiles?.["lessons/" + l.id + ".webp"] || "/lessons/" + l.id + ".webp") + '" alt="' + l.name + '"></button>').join("")}</div>
+ <p class="credits">BodyParts3D, © The Database Center for Life Science · CC BY 4.0 · 模型经调整方向、缩放及渲染</p>
+ <button id="print" class="primary">打印或存为 PDF</button>`,
+  );
+  dialog.scrollTop = 0;
+  $("#targetSheet").onclick = (e) => {
+    const cell = e.target.closest("button");
+    if (!cell) return;
+    const active = cell.classList.toggle("single");
+    for (const other of $("#targetSheet").children)
+      other.hidden = active && cell !== other;
+    $("#targetSheet").classList.toggle("zoomed", active);
+  };
+  $("#print").onclick = () => window.print();
+  $("#toCodes").onclick = printCodes;
+  $("#scanCards").onclick = () => {
+    dialog.classList.remove("lessonCards");
+    scanner.start();
+  };
+}
+$("#cards").onclick = examples;
+async function printCodes() {
+  dialog.classList.remove("lessonCards");
   open("配套图卡", "<p>正在生成图卡…</p>");
   const ticket = session;
   const cells = await Promise.all(
@@ -652,14 +711,18 @@ $("#cards").onclick = async () => {
   }
   open(
     "配套图卡",
-    '<p>下列图卡对应本站 12 个分层示意模型。也可在本站使用「拍照转 3D → 扫图卡码」。</p><div id="sheet">' +
+    '<p>下列图卡对应本站 12 个分层示意模型。也可在本站使用「扫描 3D → 扫图卡码」。</p><div id="sheet">' +
       cells.join("") +
       '</div><button class="primary" id="print">打印或存为 PDF</button>',
   );
   $("#print").onclick = () => window.print();
-};
+}
 const scanner = createScanner({
   models,
+  atlas,
+  read: readModel,
+  examples,
+  browse: () => $("#browse").click(),
   cardURL,
   open,
   dialog,
@@ -674,100 +737,59 @@ $("#scan").onclick = () => {
   scanner.start();
 };
 
-// Third-party viewers are created only after a deliberate selection.
-const refItems = references.map((r) => ({
-  ...r,
-  kind: toothKind(r.fdi),
-  source: r.profile.endsWith("/DundeeDental") ? "邓迪大学牙科学院" : "其他作者",
-}));
-let refBrowser, refScroll, refFocus;
-$("#extra").onclick = () => openReferences();
-function openReferences(query = "") {
+// The same subject owns the local views and its opt-in external resources.
+function openReference(subject, preferred) {
+  spin(false);
   dialog.classList.add("reference");
   open(
-    "拓展模型 · Sketchfab",
-    '<section id="refBrowser"><div class="catalogTools" id="refTools"></div><div id="refGrid"></div></section>',
+    subject.title + " · 联网参考",
+    '<div id="resourceChoices"></div><div id="onlineView"></div>',
   );
-  refBrowser = $("#refBrowser");
-  for (const ref of refItems) {
-    const button = document.createElement("button");
-    button.dataset.uid = ref.uid;
-    const thumbSrc = ref.license === "by" ? thumb("ref-" + ref.uid) : "";
-    const preview = thumbSrc
-      ? '<img loading="lazy" src="' + thumbSrc + '" alt="">'
-      : '<span class="embedBadge"><i data-lucide="box"></i>' +
-        ref.group +
-        "</span>";
-    button.innerHTML =
-      preview +
-      "<b>" +
+  const choices = $("#resourceChoices");
+  function show(ref) {
+    const page = "https://sketchfab.com/models/" + ref.uid;
+    const license = ref.license
+      ? '<a href="https://creativecommons.org/licenses/' +
+        ref.license +
+        '/4.0/" target="_blank" rel="noopener">CC ' +
+        ref.license.toUpperCase() +
+        " 4.0</a>"
+      : "仅在线嵌入，版权归原作者";
+    for (const btn of choices.children) press(btn, btn.dataset.uid === ref.uid);
+    $("#onlineView").innerHTML =
+      '<p class="onlineLesson"><b>观察要点　</b>' +
+      lesson(ref) +
+      '</p><iframe title="' +
       ref.title +
-      "</b><small>" +
-      (ref.fdi ? "FDI " + ref.fdi + " · " : "") +
+      '" src="' +
+      page +
+      '/embed?autostart=1" allow="autoplay; fullscreen; xr-spatial-tracking" allowfullscreen></iframe><p><a target="_blank" rel="noopener" href="' +
+      page +
+      '">' +
+      ref.original +
+      ' ↗</a><br><a href="' +
+      ref.profile +
+      '" target="_blank" rel="noopener">' +
       authorName(ref) +
-      "</small>";
-    button.onclick = () => showReference(ref);
-    $("#refGrid").append(button);
+      "</a> · " +
+      license +
+      "</p>";
   }
-  const search = createCatalog(
-    $("#refTools"),
-    $("#refGrid"),
-    refItems,
-    true,
-    (query) => {
-      dialog.close();
-      library.search(query);
-      $(".library").scrollIntoView();
-    },
-  );
-  if (query) search.search(query);
-  refBrowser.insertAdjacentHTML(
-    "beforeend",
-    "<p>点选后联网打开 Sketchfab 原版模型。配色、剖面仅适用于本站相应模型。</p>",
-  );
-  refresh();
+  for (const ref of subject.refs) {
+    const btn = document.createElement("button");
+    btn.textContent = ref.title;
+    btn.dataset.uid = ref.uid;
+    btn.onclick = () => show(ref);
+    choices.append(btn);
+  }
+  show(preferred || subject.refs[0]);
   dialog.scrollTop = 0;
 }
-function showReference(ref) {
-  refScroll = dialog.scrollTop;
-  refFocus = refBrowser.querySelector('[data-uid="' + ref.uid + '"]');
-  const page = "https://sketchfab.com/models/" + ref.uid;
-  const license = ref.license
-    ? '<a href="https://creativecommons.org/licenses/' +
-      ref.license +
-      '/4.0/" target="_blank" rel="noopener">CC ' +
-      ref.license.toUpperCase() +
-      " 4.0</a>"
-    : "仅在线嵌入，版权归原作者";
-  content.innerHTML =
-    '<div class="row"><button id="back">‹ 返回列表</button><a href="' +
-    page +
-    '" target="_blank" rel="noopener noreferrer">打开原站 ↗</a></div><iframe title="' +
-    ref.title +
-    '" src="' +
-    page +
-    '/embed?autostart=1" allow="autoplay; fullscreen; xr-spatial-tracking" allowfullscreen></iframe><p><b>' +
-    ref.title +
-    "</b> · " +
-    ref.original +
-    '<br><a href="' +
-    ref.profile +
-    '" target="_blank" rel="noopener">' +
-    ref.author +
-    "</a> · " +
-    license +
-    "</p>";
-  $("#back").onclick = () => {
-    content.replaceChildren(refBrowser);
-    dialog.scrollTop = refScroll;
-    refFocus?.focus({ preventScroll: true });
-  };
-  dialog.scrollTop = 0;
-}
-
 function fromCard() {
   const selected = models.findIndex(([id]) => location.hash === "#tooth=" + id);
   select(Math.max(0, selected));
+  if (location.hash === "#cards") examples();
+  if (location.hash === "#scan") scanner.start();
 }
 window.addEventListener("hashchange", fromCard);
 fromCard();

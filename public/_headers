@@ -6,3 +6,7 @@
   Cache-Control: public, max-age=86400
 /depth/*
   Cache-Control: public, max-age=31536000, immutable
+/mindar/*
+  Cache-Control: public, max-age=86400
+/lessons/atlas-v1.mind
+  Cache-Control: public, max-age=86400

@@ -23,7 +23,6 @@ function keywords(item) {
   const tags = [
     title,
     title.replace(/[左右]/g, ""),
-    title.replace(/[左右乳]/g, ""),
     item.original,
     item.english,
     item.author,
@@ -46,7 +45,6 @@ function keywords(item) {
   if (fdi) {
     tags.push(+fdi[0] > 4 ? "乳牙 primary deciduous" : "恒牙 permanent");
     const tooth = title.replace(/^.*?颌[左右]?/, "").split(" · ")[0];
-    const base = tooth.replace("乳", "");
     for (const code of digits(fdi)) {
       const side = "1458".includes(code[0]) ? "右" : "左";
       tags.push(
@@ -54,107 +52,185 @@ function keywords(item) {
         "FDI" + code,
         side + jaw + tooth,
         jaw + side + tooth,
-        jaw + base,
-        jaw + side + base,
-        side + jaw + base,
+        jaw + tooth,
       );
     }
   }
   return tags.filter(Boolean).map(normalize);
 }
-export function createCatalog(host, grid, items, isReference, otherLibrary) {
-  const prefix = isReference ? "ref" : "library";
-  const fields = isReference
-    ? [
-        ["group", "全部专题", [...new Set(items.map((m) => m.group))]],
-        ["jaw", "上下颌", ["上颌", "下颌"]],
-        ["kind", "全部牙类", ["切牙", "尖牙", "前磨牙", "磨牙"]],
-        ["source", "全部来源", ["邓迪大学牙科学院", "其他作者"]],
-      ]
-    : [
-        ["group", "全部类型", ["数据库外形", "分层示意"]],
-        ["jaw", "上下颌", ["上颌", "下颌"]],
-        ["side", "左右侧", ["左侧", "右侧"]],
-      ];
-  host.innerHTML = `<div class="searchRow"><label class="queryBar"><i data-lucide="search"></i><input type="search" id="${prefix}Search" autocomplete="off" aria-label="搜索${isReference ? "拓展模型" : "模型库"}" placeholder="搜索名称、FDI 牙位或英文名"></label><button class="clearFilters" type="button">重置</button></div>
- <div class="facets"></div><div class="listTools"><span class="resultCount" role="status"></span></div>`;
-  const cross = document.createElement("button");
-  cross.className = "crossLibrary";
-  cross.textContent = isReference ? "在模型库中搜索" : "在拓展模型中搜索";
-  cross.onclick = () => otherLibrary(input.value.trim());
-  host.querySelector(".listTools").prepend(cross);
+// Resources share a subject when they refer to the same tooth. Third molars
+// and primary teeth can have online-only entries. Non-dental topics stand alone.
+export function buildSubjects(cards, references) {
+  const subjects = cards
+    .filter((c) => c.file || c.parts)
+    .map((card) => ({
+      ...card,
+      local: card,
+      topic: card.file ? "恒牙" : "牙列与印模",
+      diagram: card.file
+        ? cards.find(
+            (d) => !d.file && !d.parts && digits(d.fdi).includes(card.fdi),
+          )
+        : null,
+      refs: [],
+    }));
+  for (const ref of references) {
+    const codes = digits(ref.fdi);
+    let matches = subjects.filter((s) => codes.includes(s.fdi));
+    if (ref.original === "Permanent Dentition")
+      matches = subjects.filter((s) => s.id === "bothArches");
+    if (!matches.length) {
+      const item = {
+        ...ref,
+        id: "ref-" + ref.uid,
+        topic: ref.group,
+        side:
+          codes.length === 1
+            ? "1458".includes(ref.fdi[0])
+              ? "右侧"
+              : "左侧"
+            : "",
+        refs: [],
+      };
+      subjects.push(item);
+      matches = [item];
+    }
+    for (const subject of matches) subject.refs.push(ref);
+  }
+  return subjects;
+}
+
+export function createCatalog(host, grid, subjects, thumb, choose) {
+  const topics = [
+    "恒牙",
+    "乳牙",
+    "牙列与印模",
+    "髓腔与根管",
+    "形态变异",
+    "颌面骨与口腔",
+    "颞下颌关节",
+    "肌肉",
+  ];
+  const fields = [
+    ["jaw", "上下颌", ["上颌", "下颌"]],
+    ["kind", "全部牙类", ["切牙", "尖牙", "前磨牙", "磨牙", "牙列"]],
+    ["side", "左右侧", ["左侧", "右侧"]],
+    ["access", "全部资源", ["本地模型", "可分层", "联网参考"]],
+  ];
+  host.innerHTML =
+    '<div class="searchRow"><label class="queryBar"><i data-lucide="search"></i><input id="librarySearch" type="search" autocomplete="off" aria-label="搜索模型库" placeholder="搜牙位、名称或专题，如 21、牙髓、TMJ"></label><button class="clearFilters">重置</button></div><div class="facets"></div><div id="types" aria-label="教学专题"></div><div class="resultCount" role="status"></div>';
   const input = host.querySelector("input"),
-    facets = host.querySelector(".facets"),
     counts = host.querySelector(".resultCount");
   const empty = document.createElement("div");
   empty.className = "noModels";
-  empty.innerHTML = "没有符合条件的模型 <button>清除筛选</button>";
+  empty.innerHTML = "没有符合条件的内容 <button>清除筛选</button>";
   grid.after(empty);
-  const controls = fields.map(([key, label, values]) => {
+  const filters = fields.map(([key, label, values]) => {
     const el = document.createElement("select");
     el.setAttribute("aria-label", label);
     el.dataset.field = key;
     el.add(new Option(label, ""));
-    values.forEach((value) => el.add(new Option(value, value)));
+    values.forEach((v) => el.add(new Option(v, v)));
     el.onchange = update;
-    facets.append(el);
+    host.querySelector(".facets").append(el);
     return el;
   });
-  let kind = "";
-  const buttons = [];
-  if (!isReference) {
-    const kinds = document.createElement("div");
-    kinds.id = "types";
-    host.querySelector(".listTools").prepend(kinds);
-    for (const k of ["", "切牙", "尖牙", "前磨牙", "磨牙", "牙列"]) {
-      const b = document.createElement("button");
-      b.textContent = k || "全部";
-      b.onclick = () => {
-        kind = k;
-        update();
-      };
-      b.value = k;
-      kinds.append(b);
-      buttons.push(b);
-    }
-  }
-  const records = items.map((item, i) => ({
-    item,
-    tags: keywords(item),
-    button: grid.children[i],
-  }));
+  let topic = "";
+  const tabs = ["", ...topics].map((k) => {
+    const b = document.createElement("button");
+    b.textContent = k || "全部";
+    b.value = k;
+    b.onclick = () => {
+      topic = k;
+      update();
+    };
+    host.querySelector("#types").append(b);
+    return b;
+  });
+  const records = subjects.map((item) => {
+    const button = document.createElement("button");
+    button.dataset.id = item.id;
+    const image = item.local ? item.id : item.license === "by" ? item.id : null;
+    const icon = image
+      ? '<img src="' + thumb(image) + '" alt="">'
+      : '<i data-lucide="box"></i>';
+    const label = item.fdi ? "FDI " + item.fdi : item.topic;
+    button.innerHTML =
+      icon +
+      "<div><b>" +
+      item.title +
+      "</b><span>" +
+      label +
+      "</span><em></em></div>";
+    grid.append(button);
+    const tags = keywords(item).concat(normalize(item.topic));
+    const resources = [
+      ...(item.local ? [{ kind: "outer", entry: item.local }] : []),
+      ...(item.diagram ? [{ kind: "diagram", entry: item.diagram }] : []),
+      ...item.refs.map((entry) => ({ kind: "ref", entry })),
+    ].map((r) => ({ ...r, tags: keywords(r.entry) }));
+    return { item, button, tags, resources };
+  });
   function update() {
     const terms = input.value
       .trim()
       .split(/\s+/)
       .map(normalize)
       .filter(Boolean);
-    cross.hidden = !terms.length;
+    const filter = Object.fromEntries(
+      filters.map((el) => [el.dataset.field, el.value]),
+    );
     let count = 0;
-    for (const { item, tags, button } of records) {
-      const show =
-        (!kind || item.kind === kind) &&
-        controls.every(
-          (el) => !el.value || item[el.dataset.field] === el.value,
-        ) &&
-        terms.every((q) => {
+    for (const { item, button, tags, resources } of records) {
+      const list = resources.filter((r) => {
+        if (topic && item.topic !== topic && r.entry.group !== topic)
+          return false;
+        if (
+          filter.access &&
+          { outer: "本地模型", diagram: "可分层", ref: "联网参考" }[r.kind] !==
+            filter.access
+        )
+          return false;
+        return terms.every((q) => {
           if (/^(fdi)?[0-9]{2}$/.test(q))
             return digits(item.fdi).includes(q.slice(-2));
           if (q === "磨牙" || q === "molar") return item.kind === "磨牙";
-          return tags.some((tag) => tag.includes(q));
+          if (q.includes("右") || q.includes("左"))
+            return tags.some((tag) => tag.includes(q));
+          return (
+            tags.some((tag) => tag.includes(q)) ||
+            r.tags.some((tag) => tag.includes(q))
+          );
         });
+      });
+      const show =
+        list.length &&
+        ["jaw", "kind", "side"].every(
+          (k) => !filter[k] || item[k] === filter[k],
+        );
       button.hidden = !show;
-      if (show) count++;
+      if (show) {
+        count++;
+        const first = list[0];
+        button.querySelector("em").textContent =
+          first.kind === "ref"
+            ? "联网·" + first.entry.group
+            : first.kind === "diagram"
+              ? "分层示意"
+              : (item.diagram ? "外形·剖面" : "外形") +
+                (item.refs.length ? "·参考" : "");
+        button.onclick = () => choose(item, first);
+      }
     }
-    counts.textContent = count + " / " + items.length + " 项";
+    counts.textContent = count + " / " + subjects.length + " 个学习主题";
     empty.hidden = count > 0;
-    buttons.forEach((b) =>
-      b.setAttribute("aria-pressed", String(kind === b.value)),
+    tabs.forEach((b) =>
+      b.setAttribute("aria-pressed", String(topic === b.value)),
     );
   }
   function reset() {
-    controls.forEach((el) => (el.value = ""));
-    kind = "";
+    filters.forEach((el) => (el.value = ""));
+    topic = "";
     input.value = "";
     update();
   }
@@ -163,12 +239,5 @@ export function createCatalog(host, grid, items, isReference, otherLibrary) {
     "button",
   ).onclick = reset;
   update();
-  return {
-    reset,
-    search(value) {
-      reset();
-      input.value = value;
-      update();
-    },
-  };
+  return { reset };
 }

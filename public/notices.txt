@@ -349,3 +349,10 @@ The CC BY 4.0 images linked to entries with license "by" in references.json
 are Sketchfab preview images converted to WebP. Attribution and original
 titles are shown in the viewer. Source URLs are https://sketchfab.com/models/
 followed by the entry uid. Other entries embed the original viewer only.
+
+== MindAR image tracking ==
+MindAR 1.2.5 by hiukim, MIT. See mindar/LICENSE.txt.
+https://github.com/hiukim/mind-ar-js
+The image-only distribution uses TensorFlow.js (Apache License 2.0).
+The six printable image targets are original compositions using rendered
+BodyParts3D geometry. Source attribution and changes are recorded above.

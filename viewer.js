@@ -192,11 +192,15 @@ export function createViewer(host, onChange) {
   function locate(key, xyz) {
     const v = new T.Vector3(...xyz).project(camera);
     ray.setFromCamera(v, camera);
-    const obj = ray.intersectObjects(
+    const hit = ray.intersectObjects(
       group.children.filter((m) => m.visible),
       true,
-    )[0]?.object;
-    if (!obj?.name.startsWith(key)) return null;
+    )[0];
+    if (!hit) return null;
+    if (surface) {
+      // Hide a marker if another part occludes the selected crown or root region.
+      if (Math.abs(hit.point.y - xyz[1]) > 0.32) return null;
+    } else if (!hit.object.name.startsWith(key)) return null;
     return [
       ((v.x + 1) * host.clientWidth) / 2,
       ((1 - v.y) * host.clientHeight) / 2,

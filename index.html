@@ -23,7 +23,7 @@
           >齿境 <b>3D</b>
         </div>
         <div class="sub">口腔解剖交互图谱</div>
-        <button id="scan"><i data-lucide="scan-line"></i>拍照转 3D</button>
+        <button id="scan"><i data-lucide="scan-line"></i>扫描 3D</button>
         <button id="share" class="primary">
           <i data-lucide="qr-code"></i>课堂二维码
         </button>
@@ -83,7 +83,8 @@
         </div>
       </section>
       <aside>
-        <h2><i data-lucide="sliders-horizontal"></i>显示设置</h2>
+        <div id="related" aria-label="观察方式"></div>
+        <div id="lesson"></div>
         <div class="modes">
           <button id="real"><i data-lucide="box"></i>写实风格</button
           ><button id="study"><i data-lucide="book-open"></i>教材风格</button>
@@ -103,17 +104,19 @@
           <button id="restore"><i data-lucide="rotate-ccw"></i>恢复默认</button>
         </div>
         <div id="layers"></div>
-        <div id="related"></div>
-        <button id="extra">
-          <i data-lucide="boxes"></i>拓展模型 · Sketchfab <small>63</small
-          ><i data-lucide="chevron-right"></i>
+        <details id="lessonDetails">
+          <summary>组织讲解与来源</summary>
+          <div id="explanation"></div>
+        </details>
+        <button id="openLibrary">
+          <i data-lucide="search"></i>查找其他模型
         </button>
       </aside>
       <section class="library">
         <div class="row">
-          <h2><i data-lucide="layout-grid"></i>模型库 <small>43</small></h2>
+          <h2><i data-lucide="layout-grid"></i>模型库 <small></small></h2>
           <button id="cards">
-            <i data-lucide="images"></i>配套图卡<i
+            <i data-lucide="images"></i>课堂图卡<i
               data-lucide="chevron-right"
             ></i>
           </button>

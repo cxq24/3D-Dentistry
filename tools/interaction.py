@@ -41,18 +41,17 @@ with sync_playwright() as p:
     print('Direct link, full screen and tools passed')
     t.locator('#gallery button').first.tap()
     t.wait_for_selector('#status[hidden]',state='attached')
-    t.locator('#gallery [data-id=canine]').tap()
+    t.locator('#gallery [data-id=fdi13]').tap()
+    t.wait_for_selector('#status[hidden]',state='attached')
+    t.tap('#related button:text("看剖面")')
     t.wait_for_selector('#status[hidden]',state='attached')
     assert len([p for p in requests if 'canine.glb' in p])==1
-    t.tap('#extra')
-    assert t.locator('#refGrid button').count()==63
+    t.locator('#gallery [data-id=fdi21]').tap()
     assert not any('sketchfab.com' in path for path in requests)
     t.route('https://sketchfab.com/**',lambda route:route.fulfill(status=200,body='test viewer'))
-    t.locator('#refGrid button').first.tap()
+    t.tap('#related button:text("院校参考")')
     t.wait_for_selector("iframe")
     assert t.locator('iframe').get_attribute('src').startswith('https://sketchfab.com/models/')
-    t.tap('#back')
-    t.wait_for_selector('#refGrid')
     t.tap('#close')
     assert not errors,errors
     print('Cache reuse and opt-in embeds passed')

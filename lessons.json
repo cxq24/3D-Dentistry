@@ -1,0 +1,44 @@
+[
+  {
+    "id": "fdi21",
+    "name": "上颌左中切牙",
+    "code": "21",
+    "hint": "切缘与牙冠",
+    "en": "CENTRAL INCISOR"
+  },
+  {
+    "id": "fdi23",
+    "name": "上颌左尖牙",
+    "code": "23",
+    "hint": "牙尖与长牙根",
+    "en": "CANINE"
+  },
+  {
+    "id": "fdi24",
+    "name": "上颌左第一前磨牙",
+    "code": "24",
+    "hint": "颊尖与舌尖",
+    "en": "FIRST PREMOLAR"
+  },
+  {
+    "id": "fdi36",
+    "name": "下颌左第一磨牙",
+    "code": "36",
+    "hint": "咬合面与根分叉",
+    "en": "FIRST MOLAR"
+  },
+  {
+    "id": "upperArch",
+    "name": "上颌恒牙列",
+    "code": "U",
+    "hint": "上颌牙弓",
+    "en": "MAXILLARY ARCH"
+  },
+  {
+    "id": "bothArches",
+    "name": "上下颌恒牙列",
+    "code": "UL",
+    "hint": "上下牙列关系",
+    "en": "DENTITION"
+  }
+]

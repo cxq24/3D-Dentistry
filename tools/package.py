@@ -30,6 +30,9 @@ for file in dist.rglob("*"):
 dist = Path(".offline-build")
 html = (dist/"index.html").read_text()
 html = html.replace("/molar.webp", files["molar.webp"])
+for icon, mime in [("chijing.svg", "image/svg+xml"), ("chijing.png", "image/png")]:
+    data = base64.b64encode((Path("public") / icon).read_bytes()).decode()
+    html = html.replace("/" + icon, f"data:{mime};base64,{data}")
 css, = (dist/"assets").glob("*.css")
 js, = (dist/"assets").glob("*.js")
 html = re.sub(r'<link [^>]+stylesheet[^>]*>', lambda _: "<style>"+css.read_text()+"</style>", html)

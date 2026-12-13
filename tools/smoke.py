@@ -26,6 +26,7 @@ with sync_playwright() as p:
         t.wait_for_function('Array.from(document.images).every(img=>img.complete&&img.naturalWidth>0)')
     loaded()
     assert t.title().startswith("齿镜 3D") and "".join(t.inner_text(".brand").split())=="齿镜3D"
+    assert t.get_attribute('link[rel="icon"][sizes="any"]', "href") == t.get_attribute(".brand img", "src")
     assert t.locator("#tags button:visible").count()>=3
     t.screenshot(path="artifacts/desktop.png")
     print("Loaded desktop")

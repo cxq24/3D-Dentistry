@@ -121,7 +121,13 @@ export function createViewer(host, onChange) {
       data.traverse((part) => {
         if (!part.isMesh) return;
         part.material.dispose();
-        const key = part.name.startsWith("FJ") ? "support" : "surface";
+        const key = !part.name.startsWith("FJ")
+          ? "surface"
+          : atlas.muscles?.includes(part.name)
+            ? "muscle"
+            : atlas.highlight && !atlas.highlight.includes(part.name)
+              ? "bone"
+              : "support";
         mats[key] ??= new T.MeshStandardMaterial({ side: T.DoubleSide });
         part.material = mats[key];
       });
@@ -190,10 +196,12 @@ export function createViewer(host, onChange) {
       );
       for (const mat of Object.values(materials))
         mat.clippingPlanes = section && surface.parts ? [plane] : null;
+      if (materials.bone) materials.bone.color.set("#d8c7ac");
+      if (materials.muscle) materials.muscle.color.set("#b75b60");
       if (materials.support) {
         const gum = surface.topic === "牙龈";
         materials.support.color.set(
-          supportColor || (gum ? "#d17178" : "#cfbc9d"),
+          supportColor || surface.tint || (gum ? "#d17178" : "#cfbc9d"),
         );
         materials.support.roughness = study ? 0.92 : 0.65;
       }

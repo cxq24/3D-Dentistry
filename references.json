@@ -8,7 +8,25 @@
     "group": "牙列与印模",
     "fdi": "",
     "jaw": "",
-    "license": "by"
+    "license": "by",
+    "related": [
+      "bothArches",
+      "upperArch",
+      "lowerArch",
+      "frontArchPair",
+      "leftArchPair",
+      "rightArchPair",
+      "bothArchGum",
+      "upperArchGum",
+      "lowerArchGum",
+      "bothArchBone",
+      "upperArchFront",
+      "lowerArchFront",
+      "upperArchLeft",
+      "upperArchRight",
+      "lowerArchLeft",
+      "lowerArchRight"
+    ]
   },
   {
     "uid": "1cc71711c50d4d0bb89f3380bafe2d8c",
@@ -19,7 +37,10 @@
     "group": "牙列与印模",
     "fdi": "",
     "jaw": "下颌",
-    "license": "by"
+    "license": "by",
+    "related": [
+      "lowerArch"
+    ]
   },
   {
     "uid": "9117c7a9bf0848f29bc4e85931697e7b",
@@ -316,7 +337,10 @@
     "group": "颞下颌关节",
     "fdi": "",
     "jaw": "",
-    "license": "by"
+    "license": "by",
+    "related": [
+      "tmjArch"
+    ]
   },
   {
     "uid": "b240c9decbc9424e848a1eccb7ea0e90",
@@ -327,7 +351,11 @@
     "group": "肌肉",
     "fdi": "",
     "jaw": "",
-    "license": "by"
+    "license": "by",
+    "related": [
+      "tmjArch",
+      "skullBaseArch"
+    ]
   },
   {
     "uid": "15695c339e1743ae982879462280687b",
@@ -338,7 +366,11 @@
     "group": "颌面骨与口腔",
     "fdi": "",
     "jaw": "上颌",
-    "license": "by"
+    "license": "by",
+    "related": [
+      "palateArch",
+      "upperArchBone"
+    ]
   },
   {
     "uid": "99a7eaceeb9448488901b2fb2af3a0c7",
@@ -547,7 +579,11 @@
     "group": "肌肉",
     "fdi": "",
     "jaw": "",
-    "license": ""
+    "license": "",
+    "related": [
+      "skullBaseArch",
+      "tmjArch"
+    ]
   },
   {
     "uid": "6608f6a82eae49c18e4b1ce852557fb2",
@@ -558,7 +594,11 @@
     "group": "肌肉",
     "fdi": "",
     "jaw": "",
-    "license": ""
+    "license": "",
+    "related": [
+      "zygomaArch",
+      "lowerArchBone"
+    ]
   },
   {
     "uid": "6d3a87bb585141f6910c0e1a8313c6e5",
@@ -569,7 +609,11 @@
     "group": "肌肉",
     "fdi": "",
     "jaw": "",
-    "license": ""
+    "license": "",
+    "related": [
+      "tmjArch",
+      "lowerArchBone"
+    ]
   },
   {
     "uid": "d8f27cdaecd4404e90c1b797c3dbf917",
@@ -580,7 +624,11 @@
     "group": "肌肉",
     "fdi": "",
     "jaw": "",
-    "license": ""
+    "license": "",
+    "related": [
+      "skullBaseArch",
+      "lowerArchBone"
+    ]
   },
   {
     "uid": "c00e50a370954573ae33d309b8c5e724",
@@ -591,7 +639,11 @@
     "group": "肌肉",
     "fdi": "",
     "jaw": "",
-    "license": ""
+    "license": "",
+    "related": [
+      "digastricArch",
+      "suprahyoidArch"
+    ]
   },
   {
     "uid": "116fa6ecf72649a7ba2715a9a2c0edbd",
@@ -602,7 +654,10 @@
     "group": "颞下颌关节",
     "fdi": "",
     "jaw": "",
-    "license": ""
+    "license": "",
+    "related": [
+      "tmjArch"
+    ]
   },
   {
     "uid": "52c141708fdd4cbfb8817fb094be5ed2",
@@ -613,7 +668,10 @@
     "group": "颞下颌关节",
     "fdi": "",
     "jaw": "",
-    "license": ""
+    "license": "",
+    "related": [
+      "tmjArch"
+    ]
   },
   {
     "uid": "3456d42d5c8a478cb6fbf87b85e587ae",
@@ -624,7 +682,10 @@
     "group": "颞下颌关节",
     "fdi": "",
     "jaw": "",
-    "license": ""
+    "license": "",
+    "related": [
+      "tmjArch"
+    ]
   },
   {
     "uid": "6715a094e266404b8c57d2515a7a12ff",
@@ -635,7 +696,10 @@
     "group": "颞下颌关节",
     "fdi": "",
     "jaw": "",
-    "license": ""
+    "license": "",
+    "related": [
+      "tmjArch"
+    ]
   },
   {
     "uid": "44d4e03529c144b6906f292cdeea76d5",
@@ -646,7 +710,10 @@
     "group": "颞下颌关节",
     "fdi": "",
     "jaw": "",
-    "license": ""
+    "license": "",
+    "related": [
+      "tmjArch"
+    ]
   },
   {
     "uid": "2277712fe86c4993a66cff01ef9b0d11",
@@ -657,7 +724,13 @@
     "group": "颌面骨与口腔",
     "fdi": "",
     "jaw": "上颌",
-    "license": ""
+    "license": "",
+    "related": [
+      "upperArchBone",
+      "bothArchBone",
+      "palateArch",
+      "zygomaArch"
+    ]
   },
   {
     "uid": "7a3c3b99916e481197e6f18fda107c15",
@@ -668,7 +741,12 @@
     "group": "颌面骨与口腔",
     "fdi": "",
     "jaw": "下颌",
-    "license": "by-nc"
+    "license": "by-nc",
+    "related": [
+      "lowerArchBone",
+      "bothArchBone",
+      "tmjArch"
+    ]
   },
   {
     "uid": "e108e4628521427f90e59d640824fb6b",
@@ -679,7 +757,12 @@
     "group": "颌面骨与口腔",
     "fdi": "",
     "jaw": "",
-    "license": ""
+    "license": "",
+    "related": [
+      "tmjArch",
+      "skullBaseArch",
+      "stylohyoidArch"
+    ]
   },
   {
     "uid": "64d4e31440ba48ee9e1ecccf6fe0ac17",
@@ -690,6 +773,1583 @@
     "group": "颌面骨与口腔",
     "fdi": "",
     "jaw": "",
+    "license": "",
+    "related": [
+      "tongueArch",
+      "upperArchGum",
+      "lowerArchGum",
+      "bothArchGum",
+      "palateArch",
+      "salivaryArch",
+      "sublingualArch",
+      "submandibularArch"
+    ]
+  },
+  {
+    "uid": "63be208b66214c5d9afb647bdaa8a81e",
+    "title": "上颌右中切牙 · Open Dentistry",
+    "original": "Dente 11 - Upper Right Central Incisor (ID 11a)",
+    "author": "Ricardo Armini Caldas",
+    "profile": "https://sketchfab.com/opendentistry",
+    "group": "恒牙",
+    "fdi": "11",
+    "jaw": "上颌",
+    "license": "by-nc-sa"
+  },
+  {
+    "uid": "77bbbf07b9614799bf056a67eabd9872",
+    "title": "上颌右侧切牙 · Open Dentistry",
+    "original": "Dente 12 - Upper Right Lateral Incisor (ID 12a)",
+    "author": "Ricardo Armini Caldas",
+    "profile": "https://sketchfab.com/opendentistry",
+    "group": "恒牙",
+    "fdi": "12",
+    "jaw": "上颌",
+    "license": "by-nc-sa"
+  },
+  {
+    "uid": "cdfddea4021c4ad6b9099df52035b8fd",
+    "title": "上颌右第二前磨牙 · Open Dentistry",
+    "original": "Dente 15 - Upper Right Second Premolar (ID 15a)",
+    "author": "Ricardo Armini Caldas",
+    "profile": "https://sketchfab.com/opendentistry",
+    "group": "恒牙",
+    "fdi": "15",
+    "jaw": "上颌",
+    "license": "by-nc-sa"
+  },
+  {
+    "uid": "31a5122c067a4db6823d4568feb0c90e",
+    "title": "上颌右第一磨牙 · Open Dentistry",
+    "original": "Dente 16 - Upper Right First Molar (ID 16a)",
+    "author": "Ricardo Armini Caldas",
+    "profile": "https://sketchfab.com/opendentistry",
+    "group": "恒牙",
+    "fdi": "16",
+    "jaw": "上颌",
+    "license": "by-nc-sa"
+  },
+  {
+    "uid": "6eb5d2dbc27c403d8badee545bc7d8bb",
+    "title": "上颌右第二磨牙 · Open Dentistry",
+    "original": "Dente 17 - Upper Right Second Molar (ID 17b)",
+    "author": "Ricardo Armini Caldas",
+    "profile": "https://sketchfab.com/opendentistry",
+    "group": "恒牙",
+    "fdi": "17",
+    "jaw": "上颌",
+    "license": "by-nc-sa"
+  },
+  {
+    "uid": "4076a1647c1a4c16bef8ad626209b60f",
+    "title": "上颌右第三磨牙 · Open Dentistry",
+    "original": "Dente 18 - Upper Right Third Molar (ID 18a)",
+    "author": "Ricardo Armini Caldas",
+    "profile": "https://sketchfab.com/opendentistry",
+    "group": "恒牙",
+    "fdi": "18",
+    "jaw": "上颌",
+    "license": "by-nc-sa"
+  },
+  {
+    "uid": "d3e679468c3240f8bd2fd43620af51f9",
+    "title": "上颌左中切牙 · Open Dentistry",
+    "original": "Dente 21 - Upper Left Central Incisor (ID 21)",
+    "author": "Ricardo Armini Caldas",
+    "profile": "https://sketchfab.com/opendentistry",
+    "group": "恒牙",
+    "fdi": "21",
+    "jaw": "上颌",
+    "license": "by-nc-sa"
+  },
+  {
+    "uid": "4e820ed5bf9b43a1bc0bbcc36bfe4c20",
+    "title": "上颌左侧切牙 · Open Dentistry",
+    "original": "Dente 22 - Upper Left Lateral Incisor (ID 22a)",
+    "author": "Ricardo Armini Caldas",
+    "profile": "https://sketchfab.com/opendentistry",
+    "group": "恒牙",
+    "fdi": "22",
+    "jaw": "上颌",
+    "license": "by-nc-sa"
+  },
+  {
+    "uid": "a2a40fcbe4f54be6b0ec147a74ebb895",
+    "title": "上颌左尖牙 · Open Dentistry",
+    "original": "Dente 23 - Upper Left Canine (ID 23b)",
+    "author": "Ricardo Armini Caldas",
+    "profile": "https://sketchfab.com/opendentistry",
+    "group": "恒牙",
+    "fdi": "23",
+    "jaw": "上颌",
+    "license": "by-nc-sa"
+  },
+  {
+    "uid": "026eb9d797e34cc9a838f579b812cf7b",
+    "title": "上颌左第一前磨牙 · Open Dentistry",
+    "original": "Dente 24 - Upper Left First Premolar (ID 24a)",
+    "author": "Ricardo Armini Caldas",
+    "profile": "https://sketchfab.com/opendentistry",
+    "group": "恒牙",
+    "fdi": "24",
+    "jaw": "上颌",
+    "license": "by-nc-sa"
+  },
+  {
+    "uid": "c2337a6bb1004b93a566ce5236b977d6",
+    "title": "上颌左第二前磨牙 · Open Dentistry",
+    "original": "Dente 25 - Upper Left Second Premolar (ID 25a)",
+    "author": "Ricardo Armini Caldas",
+    "profile": "https://sketchfab.com/opendentistry",
+    "group": "恒牙",
+    "fdi": "25",
+    "jaw": "上颌",
+    "license": "by-nc-sa"
+  },
+  {
+    "uid": "a12cba63edb945aeb40903f431c4951c",
+    "title": "上颌左第三磨牙 · Open Dentistry",
+    "original": "Dente 28 - Upper Left Third Molar (ID 28a)",
+    "author": "Ricardo Armini Caldas",
+    "profile": "https://sketchfab.com/opendentistry",
+    "group": "恒牙",
+    "fdi": "28",
+    "jaw": "上颌",
+    "license": "by-nc-sa"
+  },
+  {
+    "uid": "df317708efc94d8094c62c886e2b6ada",
+    "title": "下颌左中切牙 · Open Dentistry",
+    "original": "Dente 31 - Lower Left Central Incisor (ID 31a)",
+    "author": "Ricardo Armini Caldas",
+    "profile": "https://sketchfab.com/opendentistry",
+    "group": "恒牙",
+    "fdi": "31",
+    "jaw": "下颌",
+    "license": "by-nc-sa"
+  },
+  {
+    "uid": "7d7dd80860914c1792ac46f2b89e16ea",
+    "title": "下颌左侧切牙 · Open Dentistry",
+    "original": "Dente 32 - Lower Left Lateral Incisor (ID 32a)",
+    "author": "Ricardo Armini Caldas",
+    "profile": "https://sketchfab.com/opendentistry",
+    "group": "恒牙",
+    "fdi": "32",
+    "jaw": "下颌",
+    "license": "by-nc-sa"
+  },
+  {
+    "uid": "31715afe8243419aa484e8623a581860",
+    "title": "下颌左第一前磨牙 · Open Dentistry",
+    "original": "Dente 34 - Lower Left First Premolar (ID 34a)",
+    "author": "Ricardo Armini Caldas",
+    "profile": "https://sketchfab.com/opendentistry",
+    "group": "恒牙",
+    "fdi": "34",
+    "jaw": "下颌",
+    "license": "by-nc-sa"
+  },
+  {
+    "uid": "da1099893ab7492c9f8257cb882a5887",
+    "title": "下颌左第一磨牙 · Open Dentistry",
+    "original": "Dente 36 - Lower Left First Molar (ID 36a)",
+    "author": "Ricardo Armini Caldas",
+    "profile": "https://sketchfab.com/opendentistry",
+    "group": "恒牙",
+    "fdi": "36",
+    "jaw": "下颌",
+    "license": "by-nc-sa"
+  },
+  {
+    "uid": "85a242d1f63b4c2785647ecd043f8ebe",
+    "title": "下颌左第二磨牙 · Open Dentistry",
+    "original": "Dente 37 - Lower Left Second Molar (ID 37a)",
+    "author": "Ricardo Armini Caldas",
+    "profile": "https://sketchfab.com/opendentistry",
+    "group": "恒牙",
+    "fdi": "37",
+    "jaw": "下颌",
+    "license": "by-nc-sa"
+  },
+  {
+    "uid": "35f412aacaba46d5a169144144d54cb7",
+    "title": "下颌左第三磨牙 · Open Dentistry",
+    "original": "Dente 38 - Lower Left Third Molar (ID 38a)",
+    "author": "Ricardo Armini Caldas",
+    "profile": "https://sketchfab.com/opendentistry",
+    "group": "恒牙",
+    "fdi": "38",
+    "jaw": "下颌",
+    "license": "by-nc-sa"
+  },
+  {
+    "uid": "1e5721c3ac684b108573d6dff97c9b2a",
+    "title": "下颌右侧切牙 · Open Dentistry",
+    "original": "Dente 42 - Lower Right Lateral Incisor (ID 42a)",
+    "author": "Ricardo Armini Caldas",
+    "profile": "https://sketchfab.com/opendentistry",
+    "group": "恒牙",
+    "fdi": "42",
+    "jaw": "下颌",
+    "license": "by-nc-sa"
+  },
+  {
+    "uid": "a74048f57ee343478b43288084718064",
+    "title": "下颌右尖牙 · Open Dentistry",
+    "original": "Dente 43 - Lower Right Canine (ID 43a)",
+    "author": "Ricardo Armini Caldas",
+    "profile": "https://sketchfab.com/opendentistry",
+    "group": "恒牙",
+    "fdi": "43",
+    "jaw": "下颌",
+    "license": "by-nc-sa"
+  },
+  {
+    "uid": "f510b5e6f64d490a8e8349cd58974582",
+    "title": "下颌右第一前磨牙 · Open Dentistry",
+    "original": "Dente 44 - Lower Right First Premolar (ID 44a)",
+    "author": "Ricardo Armini Caldas",
+    "profile": "https://sketchfab.com/opendentistry",
+    "group": "恒牙",
+    "fdi": "44",
+    "jaw": "下颌",
+    "license": "by-nc-sa"
+  },
+  {
+    "uid": "79757ad2ef354483ade6d11eb5947dd0",
+    "title": "下颌右第一磨牙 · Open Dentistry",
+    "original": "Dente 46 - Lower Right First Molar (ID 46a)",
+    "author": "Ricardo Armini Caldas",
+    "profile": "https://sketchfab.com/opendentistry",
+    "group": "恒牙",
+    "fdi": "46",
+    "jaw": "下颌",
+    "license": "by-nc-sa"
+  },
+  {
+    "uid": "6ab34e265b73467a94be29b3887a1c64",
+    "title": "下颌右第三磨牙 · Open Dentistry",
+    "original": "Dente 48 - Lower Right Third Molar (ID 48a)",
+    "author": "Ricardo Armini Caldas",
+    "profile": "https://sketchfab.com/opendentistry",
+    "group": "恒牙",
+    "fdi": "48",
+    "jaw": "下颌",
+    "license": "by-nc-sa"
+  },
+  {
+    "uid": "9af06a1f6c864987946198ae5152143f",
+    "title": "上颌右第一乳磨牙 · Open Dentistry",
+    "original": "Dente 54- Upper Right First Molar (ID 54a)",
+    "author": "Ricardo Armini Caldas",
+    "profile": "https://sketchfab.com/opendentistry",
+    "group": "乳牙",
+    "fdi": "54",
+    "jaw": "上颌",
+    "license": "by-nc-sa"
+  },
+  {
+    "uid": "87c6083d4753417389b0162cae1e3784",
+    "title": "上颌左第一乳磨牙 · Open Dentistry",
+    "original": "Dente 64- Upper Left First Molar (ID 64a)",
+    "author": "Ricardo Armini Caldas",
+    "profile": "https://sketchfab.com/opendentistry",
+    "group": "乳牙",
+    "fdi": "64",
+    "jaw": "上颌",
+    "license": "by"
+  },
+  {
+    "uid": "b949cb209115423d8ef85036b3f2f00d",
+    "title": "下颌右第二乳磨牙 · Open Dentistry",
+    "original": "Dente 85- Lower Right Second Molar (ID 85a)",
+    "author": "Ricardo Armini Caldas",
+    "profile": "https://sketchfab.com/opendentistry",
+    "group": "乳牙",
+    "fdi": "85",
+    "jaw": "下颌",
+    "license": "by-nc-sa"
+  },
+  {
+    "uid": "275b1c512ceb41c48bc24f30e82a90fc",
+    "title": "上颌右中切牙 · 理想形态",
+    "original": "#8 Anatomy",
+    "author": "Virtual Dental Library",
+    "profile": "https://sketchfab.com/bermanh",
+    "group": "恒牙",
+    "fdi": "11",
+    "jaw": "上颌",
     "license": ""
+  },
+  {
+    "uid": "abea6daa62524d379cc4842b6f1d725c",
+    "title": "上颌右侧切牙 · 理想形态",
+    "original": "#7 Anatomy",
+    "author": "Virtual Dental Library",
+    "profile": "https://sketchfab.com/bermanh",
+    "group": "恒牙",
+    "fdi": "12",
+    "jaw": "上颌",
+    "license": ""
+  },
+  {
+    "uid": "803333494caa434fb06da662356d0bd0",
+    "title": "上颌右尖牙 · 理想形态",
+    "original": "#6 Anatomy",
+    "author": "Virtual Dental Library",
+    "profile": "https://sketchfab.com/bermanh",
+    "group": "恒牙",
+    "fdi": "13",
+    "jaw": "上颌",
+    "license": ""
+  },
+  {
+    "uid": "8876a8495c2c4e208f92027054d65b7c",
+    "title": "上颌右第一前磨牙 · 理想形态",
+    "original": "#5 Anatomy",
+    "author": "Virtual Dental Library",
+    "profile": "https://sketchfab.com/bermanh",
+    "group": "恒牙",
+    "fdi": "14",
+    "jaw": "上颌",
+    "license": ""
+  },
+  {
+    "uid": "e13212bcf85c41ee96839305acc51d69",
+    "title": "上颌右第二前磨牙 · 理想形态",
+    "original": "#4 Anatomy",
+    "author": "Virtual Dental Library",
+    "profile": "https://sketchfab.com/bermanh",
+    "group": "恒牙",
+    "fdi": "15",
+    "jaw": "上颌",
+    "license": ""
+  },
+  {
+    "uid": "f9a26e43f96e4798a63763ed326cb6ee",
+    "title": "上颌右第二磨牙 · 理想形态",
+    "original": "#2 Anatomy",
+    "author": "Virtual Dental Library",
+    "profile": "https://sketchfab.com/bermanh",
+    "group": "恒牙",
+    "fdi": "17",
+    "jaw": "上颌",
+    "license": ""
+  },
+  {
+    "uid": "f2727135ffc74dfea198b02651139b19",
+    "title": "上颌左侧切牙 · 理想形态",
+    "original": "#10 Anatomy",
+    "author": "Virtual Dental Library",
+    "profile": "https://sketchfab.com/bermanh",
+    "group": "恒牙",
+    "fdi": "22",
+    "jaw": "上颌",
+    "license": ""
+  },
+  {
+    "uid": "2e17266af40e4ab09fb78361d1d9e2e6",
+    "title": "上颌左尖牙 · 理想形态",
+    "original": "#11 Anatomy",
+    "author": "Virtual Dental Library",
+    "profile": "https://sketchfab.com/bermanh",
+    "group": "恒牙",
+    "fdi": "23",
+    "jaw": "上颌",
+    "license": ""
+  },
+  {
+    "uid": "3fb934f3b21d4a14b42895fbb515458a",
+    "title": "上颌左第一前磨牙 · 理想形态",
+    "original": "#12 Anatomy",
+    "author": "Virtual Dental Library",
+    "profile": "https://sketchfab.com/bermanh",
+    "group": "恒牙",
+    "fdi": "24",
+    "jaw": "上颌",
+    "license": ""
+  },
+  {
+    "uid": "53c983edd612483c9af7873ef0076a99",
+    "title": "上颌左第一磨牙 · 理想形态",
+    "original": "#14 Anatomy",
+    "author": "Virtual Dental Library",
+    "profile": "https://sketchfab.com/bermanh",
+    "group": "恒牙",
+    "fdi": "26",
+    "jaw": "上颌",
+    "license": ""
+  },
+  {
+    "uid": "b2603507b12145f59f9f09110d207c98",
+    "title": "上颌左第二磨牙 · 理想形态",
+    "original": "#15 Anatomy",
+    "author": "Virtual Dental Library",
+    "profile": "https://sketchfab.com/bermanh",
+    "group": "恒牙",
+    "fdi": "27",
+    "jaw": "上颌",
+    "license": ""
+  },
+  {
+    "uid": "b2b21b751c074001befc29b08dfc4366",
+    "title": "下颌左中切牙 · 理想形态",
+    "original": "#24 Anatomy",
+    "author": "Virtual Dental Library",
+    "profile": "https://sketchfab.com/bermanh",
+    "group": "恒牙",
+    "fdi": "31",
+    "jaw": "下颌",
+    "license": ""
+  },
+  {
+    "uid": "8feec8ceaf2243b3add1a9281ceb1b56",
+    "title": "下颌左侧切牙 · 理想形态",
+    "original": "#23 Anatomy",
+    "author": "Virtual Dental Library",
+    "profile": "https://sketchfab.com/bermanh",
+    "group": "恒牙",
+    "fdi": "32",
+    "jaw": "下颌",
+    "license": ""
+  },
+  {
+    "uid": "707e83f19df8411c90dd3ec59aaba56e",
+    "title": "下颌左尖牙 · 理想形态",
+    "original": "#22 Anatomy",
+    "author": "Virtual Dental Library",
+    "profile": "https://sketchfab.com/bermanh",
+    "group": "恒牙",
+    "fdi": "33",
+    "jaw": "下颌",
+    "license": ""
+  },
+  {
+    "uid": "67a56cfc0a634e459542f72e38e2fbdd",
+    "title": "下颌左第一前磨牙 · 理想形态",
+    "original": "#21 Anatomy",
+    "author": "Virtual Dental Library",
+    "profile": "https://sketchfab.com/bermanh",
+    "group": "恒牙",
+    "fdi": "34",
+    "jaw": "下颌",
+    "license": ""
+  },
+  {
+    "uid": "37ce5b7f2e2b45258cc9ac3fe94db7d7",
+    "title": "下颌左第二前磨牙 · 理想形态",
+    "original": "#20 Anatomy",
+    "author": "Virtual Dental Library",
+    "profile": "https://sketchfab.com/bermanh",
+    "group": "恒牙",
+    "fdi": "35",
+    "jaw": "下颌",
+    "license": ""
+  },
+  {
+    "uid": "386e5b5e106048fca0c506644f9f40c3",
+    "title": "下颌左第一磨牙 · 理想形态",
+    "original": "#19 Anatomy",
+    "author": "Virtual Dental Library",
+    "profile": "https://sketchfab.com/bermanh",
+    "group": "恒牙",
+    "fdi": "36",
+    "jaw": "下颌",
+    "license": ""
+  },
+  {
+    "uid": "a135a48addef4bccbf3bea392e9c73f5",
+    "title": "下颌右中切牙 · 理想形态",
+    "original": "#25 Anatomy",
+    "author": "Virtual Dental Library",
+    "profile": "https://sketchfab.com/bermanh",
+    "group": "恒牙",
+    "fdi": "41",
+    "jaw": "下颌",
+    "license": ""
+  },
+  {
+    "uid": "c3f5ed5b353640649da45c2a7496c6b6",
+    "title": "下颌右侧切牙 · 理想形态",
+    "original": "#26 Anatomy",
+    "author": "Virtual Dental Library",
+    "profile": "https://sketchfab.com/bermanh",
+    "group": "恒牙",
+    "fdi": "42",
+    "jaw": "下颌",
+    "license": ""
+  },
+  {
+    "uid": "b8ea41820ac74e59b2e77dbc57bf210a",
+    "title": "下颌右尖牙 · 理想形态",
+    "original": "#27 Anatomy",
+    "author": "Virtual Dental Library",
+    "profile": "https://sketchfab.com/bermanh",
+    "group": "恒牙",
+    "fdi": "43",
+    "jaw": "下颌",
+    "license": ""
+  },
+  {
+    "uid": "daaa4cf0788748598c307436dbd29a12",
+    "title": "下颌右第一前磨牙 · 理想形态",
+    "original": "#28 Anatomy",
+    "author": "Virtual Dental Library",
+    "profile": "https://sketchfab.com/bermanh",
+    "group": "恒牙",
+    "fdi": "44",
+    "jaw": "下颌",
+    "license": ""
+  },
+  {
+    "uid": "61f86db6fd134a88b1ca9479631376ac",
+    "title": "下颌右第一磨牙 · 理想形态",
+    "original": "#30 Anatomy",
+    "author": "Virtual Dental Library",
+    "profile": "https://sketchfab.com/bermanh",
+    "group": "恒牙",
+    "fdi": "46",
+    "jaw": "下颌",
+    "license": ""
+  },
+  {
+    "uid": "7300a420bc4d4ef397bfff72acd31073",
+    "title": "下颌右第二磨牙 · 理想形态",
+    "original": "#31 Anatomy",
+    "author": "Virtual Dental Library",
+    "profile": "https://sketchfab.com/bermanh",
+    "group": "恒牙",
+    "fdi": "47",
+    "jaw": "下颌",
+    "license": ""
+  },
+  {
+    "uid": "8e8b1efe1c1042e184c9d4f47eb7550f",
+    "title": "上颌右乳中切牙 · 理想形态",
+    "original": "#E Anatomy",
+    "author": "Virtual Dental Library",
+    "profile": "https://sketchfab.com/bermanh",
+    "group": "乳牙",
+    "fdi": "51",
+    "jaw": "上颌",
+    "license": ""
+  },
+  {
+    "uid": "d06ca4701d77440aa9a3909758d87ed6",
+    "title": "上颌右乳侧切牙 · 理想形态",
+    "original": "#D Anatomy",
+    "author": "Virtual Dental Library",
+    "profile": "https://sketchfab.com/bermanh",
+    "group": "乳牙",
+    "fdi": "52",
+    "jaw": "上颌",
+    "license": ""
+  },
+  {
+    "uid": "0870fea605eb4830979f1511c9523bd8",
+    "title": "上颌右乳尖牙 · 理想形态",
+    "original": "#C Anatomy",
+    "author": "Virtual Dental Library",
+    "profile": "https://sketchfab.com/bermanh",
+    "group": "乳牙",
+    "fdi": "53",
+    "jaw": "上颌",
+    "license": ""
+  },
+  {
+    "uid": "13a845b99852468a82e6c8b3b1bbd606",
+    "title": "上颌右第二乳磨牙 · 理想形态",
+    "original": "#A Anatomy",
+    "author": "Virtual Dental Library",
+    "profile": "https://sketchfab.com/bermanh",
+    "group": "乳牙",
+    "fdi": "55",
+    "jaw": "上颌",
+    "license": ""
+  },
+  {
+    "uid": "968e21909a584485b8fa801358538662",
+    "title": "上颌左乳中切牙 · 理想形态",
+    "original": "#F Anatomy",
+    "author": "Virtual Dental Library",
+    "profile": "https://sketchfab.com/bermanh",
+    "group": "乳牙",
+    "fdi": "61",
+    "jaw": "上颌",
+    "license": ""
+  },
+  {
+    "uid": "2357a3068cd2478d90b22d69cb1592a2",
+    "title": "上颌左乳侧切牙 · 理想形态",
+    "original": "#G Anatomy",
+    "author": "Virtual Dental Library",
+    "profile": "https://sketchfab.com/bermanh",
+    "group": "乳牙",
+    "fdi": "62",
+    "jaw": "上颌",
+    "license": ""
+  },
+  {
+    "uid": "94d21c600c234e25b0fc36a9a428e9b2",
+    "title": "上颌左乳尖牙 · 理想形态",
+    "original": "#H Anatomy",
+    "author": "Virtual Dental Library",
+    "profile": "https://sketchfab.com/bermanh",
+    "group": "乳牙",
+    "fdi": "63",
+    "jaw": "上颌",
+    "license": ""
+  },
+  {
+    "uid": "5fca3027076a4323a207ddedc4c6170b",
+    "title": "上颌左第一乳磨牙 · 理想形态",
+    "original": "#I Anatomy",
+    "author": "Virtual Dental Library",
+    "profile": "https://sketchfab.com/bermanh",
+    "group": "乳牙",
+    "fdi": "64",
+    "jaw": "上颌",
+    "license": ""
+  },
+  {
+    "uid": "e7efd02d620642608896fd890c3d28e5",
+    "title": "上颌左第二乳磨牙 · 理想形态",
+    "original": "#J Anatomy",
+    "author": "Virtual Dental Library",
+    "profile": "https://sketchfab.com/bermanh",
+    "group": "乳牙",
+    "fdi": "65",
+    "jaw": "上颌",
+    "license": ""
+  },
+  {
+    "uid": "c0aa1781fcc54c72a1ecd0971c2a69ba",
+    "title": "下颌左乳中切牙 · 理想形态",
+    "original": "#O Anatomy",
+    "author": "Virtual Dental Library",
+    "profile": "https://sketchfab.com/bermanh",
+    "group": "乳牙",
+    "fdi": "71",
+    "jaw": "下颌",
+    "license": ""
+  },
+  {
+    "uid": "bb80c999e41c4e919dd09774e3f9c4e7",
+    "title": "下颌左乳侧切牙 · 理想形态",
+    "original": "#N Anatomy",
+    "author": "Virtual Dental Library",
+    "profile": "https://sketchfab.com/bermanh",
+    "group": "乳牙",
+    "fdi": "72",
+    "jaw": "下颌",
+    "license": ""
+  },
+  {
+    "uid": "ebe2705336004c6e8241ee1f6aec45b0",
+    "title": "下颌左乳尖牙 · 理想形态",
+    "original": "#M Anatomy",
+    "author": "Virtual Dental Library",
+    "profile": "https://sketchfab.com/bermanh",
+    "group": "乳牙",
+    "fdi": "73",
+    "jaw": "下颌",
+    "license": ""
+  },
+  {
+    "uid": "a29f83c2744e406c90fab884ee782743",
+    "title": "下颌左第一乳磨牙 · 理想形态",
+    "original": "#L Anatomy",
+    "author": "Virtual Dental Library",
+    "profile": "https://sketchfab.com/bermanh",
+    "group": "乳牙",
+    "fdi": "74",
+    "jaw": "下颌",
+    "license": ""
+  },
+  {
+    "uid": "3da359ca795b41a681d76f43ae1dc4fb",
+    "title": "下颌左第二乳磨牙 · 理想形态",
+    "original": "#K Anatomy",
+    "author": "Virtual Dental Library",
+    "profile": "https://sketchfab.com/bermanh",
+    "group": "乳牙",
+    "fdi": "75",
+    "jaw": "下颌",
+    "license": ""
+  },
+  {
+    "uid": "0b18dee5b6454eb7a138e1c41a9ad72e",
+    "title": "下颌右乳中切牙 · 理想形态",
+    "original": "#P Anatomy",
+    "author": "Virtual Dental Library",
+    "profile": "https://sketchfab.com/bermanh",
+    "group": "乳牙",
+    "fdi": "81",
+    "jaw": "下颌",
+    "license": ""
+  },
+  {
+    "uid": "2ec14017c55548f99ac5e7a6a1ad2bbe",
+    "title": "下颌右乳尖牙 · 理想形态",
+    "original": "#R Anatomy",
+    "author": "Virtual Dental Library",
+    "profile": "https://sketchfab.com/bermanh",
+    "group": "乳牙",
+    "fdi": "83",
+    "jaw": "下颌",
+    "license": ""
+  },
+  {
+    "uid": "8c17abe84ff34721be1f4734de5d92f6",
+    "title": "下颌右第一乳磨牙 · 理想形态",
+    "original": "#S Anatomy",
+    "author": "Virtual Dental Library",
+    "profile": "https://sketchfab.com/bermanh",
+    "group": "乳牙",
+    "fdi": "84",
+    "jaw": "下颌",
+    "license": ""
+  },
+  {
+    "uid": "a2eaea5440f64df5bdee24e17312efc1",
+    "title": "下颌右第二前磨牙 · 作者模型",
+    "original": "Mandibular Second Premolar Right",
+    "author": "Ahmed Mahrous",
+    "profile": "https://sketchfab.com/drahedmahrous",
+    "group": "恒牙",
+    "fdi": "45",
+    "jaw": "下颌",
+    "license": ""
+  },
+  {
+    "uid": "bc021ebb51724735a032775fee2ff999",
+    "title": "下颌右乳侧切牙 · 由 72 镜像",
+    "original": "Primary lower right lateral incisor (FDI 82)",
+    "author": "AdjacentMoth8215",
+    "profile": "https://sketchfab.com/AdjacentMoth8215",
+    "group": "乳牙",
+    "fdi": "82",
+    "jaw": "下颌",
+    "license": "by",
+    "mirror": true,
+    "note": "作者将邓迪大学 FDI 72 的模型水平翻转，用于演示 82 的方向。没有独立的右侧标本。"
+  },
+  {
+    "uid": "9fbc08810128428ea42bc861e0a00512",
+    "title": "上颌右第一磨牙 · 微型 CT",
+    "original": "Maxillary right first molar (16)",
+    "author": "Melbourne Dental School",
+    "profile": "https://sketchfab.com/Ritasodontology",
+    "group": "恒牙",
+    "fdi": "16",
+    "jaw": "上颌",
+    "license": ""
+  },
+  {
+    "uid": "7e325316ef424bc6b71ee680528b6eeb",
+    "title": "下颌左第一前磨牙 · 微型 CT",
+    "original": "Human lower left first premolar (FDI 34)",
+    "author": "Melbourne Dental School",
+    "profile": "https://sketchfab.com/Ritasodontology",
+    "group": "恒牙",
+    "fdi": "34",
+    "jaw": "下颌",
+    "license": "by"
+  },
+  {
+    "uid": "510a9bc3597b4a9296efa0ad7b29b248",
+    "title": "上颌左乳尖牙 · 微型 CT",
+    "original": "Maxillary left deciduous canine tooth",
+    "author": "Melbourne Dental School",
+    "profile": "https://sketchfab.com/Ritasodontology",
+    "group": "乳牙",
+    "fdi": "63",
+    "jaw": "上颌",
+    "license": ""
+  },
+  {
+    "uid": "d7bb9a833d62474cb539cfd3b884f02f",
+    "title": "上颌左第一磨牙 · 微型 CT",
+    "original": "Left maxillary first permanent molar (FDI 26)",
+    "author": "Melbourne Dental School",
+    "profile": "https://sketchfab.com/Ritasodontology",
+    "group": "恒牙",
+    "fdi": "26",
+    "jaw": "上颌",
+    "license": ""
+  },
+  {
+    "uid": "c9a960f1c79240d19f3b5693052157d5",
+    "title": "下颌左侧切牙 · 微型 CT",
+    "original": "Mandibular left lateral incisor (FDI 32)",
+    "author": "Melbourne Dental School",
+    "profile": "https://sketchfab.com/Ritasodontology",
+    "group": "恒牙",
+    "fdi": "32",
+    "jaw": "下颌",
+    "license": ""
+  },
+  {
+    "uid": "f49a6d2574fe472b9e1a16dbda6f8cc1",
+    "title": "上颌右中切牙 · 微型 CT",
+    "original": "Permanent right max. central incisor (FDI 11)",
+    "author": "Melbourne Dental School",
+    "profile": "https://sketchfab.com/Ritasodontology",
+    "group": "恒牙",
+    "fdi": "11",
+    "jaw": "上颌",
+    "license": ""
+  },
+  {
+    "uid": "297c4ad67fe649dfa23a5cd6d4395498",
+    "title": "上颌左乳尖牙 · 纵剖标本",
+    "original": "Deciduous Canine (FDI 63) Longitudinal Section",
+    "author": "Melbourne Dental School",
+    "profile": "https://sketchfab.com/Ritasodontology",
+    "group": "乳牙",
+    "fdi": "63",
+    "jaw": "上颌",
+    "license": "",
+    "note": "对照同一乳尖牙的外形与纵剖，辨认牙冠内的髓室和根管。"
+  },
+  {
+    "uid": "5a9f92d649404e9a847727e6666bad99",
+    "title": "上颌右中切牙 · 切缘磨耗",
+    "original": "Worn Incisor",
+    "author": "Melbourne Dental School",
+    "profile": "https://sketchfab.com/Ritasodontology",
+    "group": "恒牙",
+    "fdi": "11",
+    "jaw": "上颌",
+    "license": "",
+    "note": "沿切缘观察磨耗后的轮廓，与未磨耗的中切牙外形对照。"
+  },
+  {
+    "uid": "32f50bc35ec542d6a4d848d4311332ac",
+    "title": "下颌第一乳磨牙 · 未分侧",
+    "original": "Primary Mandibular First Molar",
+    "author": "University of Dundee, School of Dentistry",
+    "profile": "https://sketchfab.com/DundeeDental",
+    "group": "乳牙",
+    "fdi": "74 / 84",
+    "jaw": "下颌",
+    "license": ""
+  },
+  {
+    "uid": "cb5f3a27ba924a26b86a073178179fa8",
+    "title": "混合牙列与下颌骨",
+    "original": "Human mandible, mixed dentition",
+    "author": "Melbourne Dental School",
+    "profile": "https://sketchfab.com/Ritasodontology",
+    "group": "牙列与印模",
+    "fdi": "",
+    "jaw": "下颌",
+    "license": "by",
+    "related": [
+      "lowerArch",
+      "lowerArchBone",
+      "fdi71",
+      "fdi81"
+    ],
+    "note": "观察替牙期乳牙、恒牙与下颌骨的空间关系。"
+  },
+  {
+    "uid": "7dfb4f91f2174e129444f1cad7406e2f",
+    "title": "下牙弓 · CT 分割",
+    "original": "2859lowerarchteeth",
+    "author": "Melbourne Dental School",
+    "profile": "https://sketchfab.com/Ritasodontology",
+    "group": "牙列与印模",
+    "fdi": "",
+    "jaw": "下颌",
+    "license": "",
+    "related": [
+      "lowerArch",
+      "lowerArchFront",
+      "lowerArchLeft",
+      "lowerArchRight"
+    ],
+    "note": "从上方观察牙弓曲线和牙齿邻接关系，注意 CT 分割边界。"
+  },
+  {
+    "uid": "1da967cc96284edfb26dba59b9e1a1a3",
+    "title": "上颌中切牙 · 铲形",
+    "original": "Shovel Incisor",
+    "author": "Melbourne Dental School",
+    "profile": "https://sketchfab.com/Ritasodontology",
+    "group": "形态变异",
+    "fdi": "",
+    "jaw": "上颌",
+    "license": "",
+    "related": [
+      "fdi11",
+      "fdi21"
+    ],
+    "note": "从舌侧观察边缘嵴与舌窝深度。原资料未注明侧别。"
+  },
+  {
+    "uid": "348f5c0721d848379eacb560ebf88169",
+    "title": "上颌中切牙 · 纵剖",
+    "original": "Bisected upper central incisor",
+    "author": "Melbourne Dental School",
+    "profile": "https://sketchfab.com/Ritasodontology",
+    "group": "髓腔与根管",
+    "fdi": "",
+    "jaw": "上颌",
+    "license": "by",
+    "related": [
+      "fdi11",
+      "fdi21"
+    ],
+    "note": "沿纵剖面观察髓室向根管的过渡。原题名未注明侧别。"
+  },
+  {
+    "uid": "30d05c80954540409b8d27a7af4b39b1",
+    "title": "第三磨牙 · 发育期",
+    "original": "developing third molar (wisdom tooth)",
+    "author": "Melbourne Dental School",
+    "profile": "https://sketchfab.com/Ritasodontology",
+    "group": "发育与磨耗",
+    "fdi": "",
+    "jaw": "",
+    "license": "",
+    "related": [
+      "fdi18",
+      "fdi28",
+      "fdi38",
+      "fdi48"
+    ],
+    "note": "观察发育中的第三磨牙根部，原题名未区分上下颌和侧别。"
+  },
+  {
+    "uid": "daa374b3d2bd4a8ab18336267816b1df",
+    "title": "乳磨牙 · 牙根吸收",
+    "original": "Human deciduous molar",
+    "author": "Melbourne Dental School",
+    "profile": "https://sketchfab.com/Ritasodontology",
+    "group": "发育与磨耗",
+    "fdi": "",
+    "jaw": "",
+    "license": "by",
+    "related": [
+      "fdi54",
+      "fdi55",
+      "fdi64",
+      "fdi65",
+      "fdi74",
+      "fdi75",
+      "fdi84",
+      "fdi85"
+    ],
+    "note": "观察乳磨牙牙根吸收的形态。原题名未指定具体牙位。"
+  },
+  {
+    "uid": "256df768ee9c4b06b9e8b2edde403fcb",
+    "title": "下颌恒磨牙 · 磨耗",
+    "original": "Permanent mandibular molar with wear.",
+    "author": "Melbourne Dental School",
+    "profile": "https://sketchfab.com/Ritasodontology",
+    "group": "发育与磨耗",
+    "fdi": "",
+    "jaw": "下颌",
+    "license": "",
+    "related": [
+      "fdi36",
+      "fdi37",
+      "fdi46",
+      "fdi47"
+    ],
+    "note": "观察牙尖磨耗和咬合面轮廓的变化，未指定具体牙位。"
+  },
+  {
+    "uid": "9bc7fc66ef834ad5827beb29be83cc20",
+    "title": "磨牙与牙槽骨",
+    "original": "human molar with alveolar bone attached",
+    "author": "Melbourne Dental School",
+    "profile": "https://sketchfab.com/Ritasodontology",
+    "group": "颌面骨与口腔",
+    "fdi": "",
+    "jaw": "",
+    "license": "",
+    "related": [
+      "upperArchBone",
+      "lowerArchBone",
+      "bothArchBone"
+    ],
+    "note": "观察残留牙槽骨与牙根表面的相对位置。原题名未指定颌位。"
+  },
+  {
+    "uid": "86568ac08ba1416f9517476dd6000e17",
+    "title": "上颌前磨牙 · 微型 CT",
+    "original": "Maxillary Premolar",
+    "author": "Melbourne Dental School",
+    "profile": "https://sketchfab.com/Ritasodontology",
+    "group": "恒牙",
+    "fdi": "",
+    "jaw": "上颌",
+    "license": "",
+    "related": [
+      "fdi14",
+      "fdi15",
+      "fdi24",
+      "fdi25"
+    ],
+    "note": "比较两牙尖的高度，观察根部轮廓。未指定具体牙位。"
+  },
+  {
+    "uid": "defa5a2dbfad4435bcadfbd249bc3fa6",
+    "title": "上牙弓 · 牙尖",
+    "original": "Arcada Superior - Cúspides",
+    "author": "Ricardo Armini Caldas",
+    "profile": "https://sketchfab.com/opendentistry",
+    "group": "牙列与印模",
+    "fdi": "",
+    "jaw": "上颌",
+    "license": "by-nc-sa",
+    "related": [
+      "upperArch",
+      "upperArchLeft",
+      "upperArchRight"
+    ],
+    "note": "从咬合面寻找上颌后牙的颊尖和舌尖。"
+  },
+  {
+    "uid": "6fe7c13acfed445da6a9df380e28d62c",
+    "title": "下牙弓 · 牙尖",
+    "original": "Arcada Inferior - Cúspides",
+    "author": "Ricardo Armini Caldas",
+    "profile": "https://sketchfab.com/opendentistry",
+    "group": "牙列与印模",
+    "fdi": "",
+    "jaw": "下颌",
+    "license": "by-nc-sa",
+    "related": [
+      "lowerArch",
+      "lowerArchLeft",
+      "lowerArchRight"
+    ],
+    "note": "沿牙弓观察下颌后牙牙尖的排列。"
+  },
+  {
+    "uid": "ed93852d0c6447c5aba3ff35c91ab575",
+    "title": "上牙弓 · Wilson 曲线",
+    "original": "Modelo Superior com curva de Wilson",
+    "author": "Ricardo Armini Caldas",
+    "profile": "https://sketchfab.com/opendentistry",
+    "group": "牙列与印模",
+    "fdi": "",
+    "jaw": "上颌",
+    "license": "by-nc-sa",
+    "related": [
+      "upperArch"
+    ],
+    "note": "从前方对照左右后牙牙尖的横向曲线。"
+  },
+  {
+    "uid": "39da14a0057045bd96bd2bcbc430ac52",
+    "title": "上牙弓 · Spee 曲线",
+    "original": "Modelo Superior com curva de Spee",
+    "author": "Ricardo Armini Caldas",
+    "profile": "https://sketchfab.com/opendentistry",
+    "group": "牙列与印模",
+    "fdi": "",
+    "jaw": "上颌",
+    "license": "by-nc-sa",
+    "related": [
+      "upperArch"
+    ],
+    "note": "转到侧方，沿后牙观察矢状方向的咬合曲线。"
+  },
+  {
+    "uid": "542298aa6b9646c9a9d10a3d1e5286cf",
+    "title": "上牙弓 · 纵横曲线",
+    "original": "Modelo Superior Com Curva De Spee E Wilson",
+    "author": "Ricardo Armini Caldas",
+    "profile": "https://sketchfab.com/opendentistry",
+    "group": "牙列与印模",
+    "fdi": "",
+    "jaw": "上颌",
+    "license": "by-nc-sa",
+    "related": [
+      "upperArch"
+    ],
+    "note": "切换正面和侧面，比较横向和矢状向咬合曲线。"
+  },
+  {
+    "uid": "516ccbc7ea1840f7bc89dd63ec263654",
+    "title": "上下牙列 · 咬合示例",
+    "original": "Oclusão normal",
+    "author": "Ricardo Armini Caldas",
+    "profile": "https://sketchfab.com/opendentistry",
+    "group": "牙列与印模",
+    "fdi": "",
+    "jaw": "",
+    "license": "by-nc-sa",
+    "related": [
+      "bothArches",
+      "frontArchPair",
+      "leftArchPair",
+      "rightArchPair"
+    ],
+    "note": "比较前牙覆盖、覆合与两侧后牙的对应关系。"
+  },
+  {
+    "uid": "198c1f1aaba649faaab56b71f9c010f8",
+    "title": "颞下颌关节 · 外侧韧带",
+    "original": "Lateral Ligament of TMJ",
+    "author": "John A Burns School of Medicine",
+    "profile": "https://sketchfab.com/jabsom",
+    "group": "颞下颌关节",
+    "fdi": "",
+    "jaw": "",
+    "license": "",
+    "related": [
+      "tmjArch"
+    ],
+    "note": "辨认外侧韧带与髁突颈的关系。"
+  },
+  {
+    "uid": "debe776ffe514b1fa1ff4b9d3590bfdf",
+    "title": "翼外肌与关节盘",
+    "original": "Lateral Pterygoid muscle and TMJ articular disc",
+    "author": "John A Burns School of Medicine",
+    "profile": "https://sketchfab.com/jabsom",
+    "group": "颞下颌关节",
+    "fdi": "",
+    "jaw": "",
+    "license": "",
+    "related": [
+      "tmjArch",
+      "skullBaseArch"
+    ],
+    "note": "对照翼外肌走向和关节盘位置。"
+  },
+  {
+    "uid": "e61415c1269045b1ae97ac21d649dcc6",
+    "title": "咀嚼肌 · 附着区域",
+    "original": "Muscles of Mastication",
+    "author": "John A Burns School of Medicine",
+    "profile": "https://sketchfab.com/jabsom",
+    "group": "肌肉",
+    "fdi": "",
+    "jaw": "",
+    "license": "",
+    "related": [
+      "skullBaseArch",
+      "zygomaArch"
+    ],
+    "note": "沿颧弓和下颌支观察咀嚼肌附着区。"
+  },
+  {
+    "uid": "f51d7472bb8f44b285b1d30cbd9b7bdc",
+    "title": "舌骨、甲状软骨与环状软骨",
+    "original": "Hyoid, Thyroid and Cricoid in situ",
+    "author": "John A Burns School of Medicine",
+    "profile": "https://sketchfab.com/jabsom",
+    "group": "口底与舌",
+    "fdi": "",
+    "jaw": "",
+    "license": "",
+    "related": [
+      "suprahyoidArch",
+      "mylohyoidArch",
+      "geniohyoidArch",
+      "digastricArch",
+      "stylohyoidArch",
+      "hyoglossusArch",
+      "genioglossusArch"
+    ],
+    "note": "由上向下辨认舌骨和两块喉软骨。"
+  },
+  {
+    "uid": "751916e2dcdc4617a1f410a4c2f315e2",
+    "title": "舌骨 · 骨性标志",
+    "original": "Hyoid Bone",
+    "author": "John A Burns School of Medicine",
+    "profile": "https://sketchfab.com/jabsom",
+    "group": "口底与舌",
+    "fdi": "",
+    "jaw": "",
+    "license": "",
+    "related": [
+      "suprahyoidArch",
+      "mylohyoidArch",
+      "geniohyoidArch",
+      "digastricArch",
+      "stylohyoidArch",
+      "hyoglossusArch",
+      "genioglossusArch"
+    ],
+    "note": "沿舌骨体向后外侧寻找舌骨大角。"
+  },
+  {
+    "uid": "fe4319f93f884787a7a32ef063201fce",
+    "title": "牙类与牙面",
+    "original": "Tooth types and surfaces",
+    "author": "John A Burns School of Medicine",
+    "profile": "https://sketchfab.com/jabsom",
+    "group": "牙列与印模",
+    "fdi": "",
+    "jaw": "",
+    "license": "",
+    "related": [
+      "upperArch",
+      "lowerArch",
+      "upperArchFront",
+      "lowerArchFront",
+      "fdi71",
+      "fdi81"
+    ],
+    "note": "辨别切牙、尖牙和后牙，练习指出近中面与远中面。"
+  },
+  {
+    "uid": "de0508f5163243a69447ff2cab76569a",
+    "title": "舌后部",
+    "original": "2790_Posterior Tongue",
+    "author": "John A Burns School of Medicine",
+    "profile": "https://sketchfab.com/jabsom",
+    "group": "口底与舌",
+    "fdi": "",
+    "jaw": "",
+    "license": "",
+    "related": [
+      "tongueArch",
+      "genioglossusArch",
+      "hyoglossusArch"
+    ],
+    "note": "观察舌后部轮廓及其朝向咽部的区域。"
+  },
+  {
+    "uid": "4dc37755ec614631aa7018dd5acdd718",
+    "title": "恒牙萌出",
+    "original": "Permanent Dentition Eruption",
+    "author": "John A Burns School of Medicine",
+    "profile": "https://sketchfab.com/jabsom",
+    "group": "牙列与印模",
+    "fdi": "",
+    "jaw": "",
+    "license": "",
+    "related": [
+      "bothArches",
+      "upperArchGum",
+      "lowerArchGum",
+      "bothArchGum"
+    ],
+    "note": "观察恒牙萌出次序，个体萌出时间可能不同。"
+  },
+  {
+    "uid": "dd0f9074292d4f5a9137d5eeb35c3619",
+    "title": "颞肌与颊肌",
+    "original": "Temporalis and Buccinator Muscles",
+    "author": "John A Burns School of Medicine",
+    "profile": "https://sketchfab.com/jabsom",
+    "group": "肌肉",
+    "fdi": "",
+    "jaw": "",
+    "license": "",
+    "related": [
+      "tmjArch",
+      "lowerArchBone"
+    ],
+    "note": "对照颞肌和颊肌的走行与邻近骨性标志。"
+  },
+  {
+    "uid": "dfc752c0deb34428a3355d9e9a696bff",
+    "title": "颅骨 · 整体观察",
+    "original": "Skull",
+    "author": "University of Dundee, CAHID",
+    "profile": "https://sketchfab.com/anatomy_dundee",
+    "group": "颌面骨与口腔",
+    "fdi": "",
+    "jaw": "",
+    "license": "",
+    "related": [
+      "skullBaseArch",
+      "zygomaArch"
+    ],
+    "note": "比较颅底和面颅的骨性标志。"
+  },
+  {
+    "uid": "8b880f8b2d1a4c03aa15c7eaf66487c0",
+    "title": "舌骨 · 形态观察",
+    "original": "Hyoid",
+    "author": "University of Dundee, CAHID",
+    "profile": "https://sketchfab.com/anatomy_dundee",
+    "group": "口底与舌",
+    "fdi": "",
+    "jaw": "",
+    "license": "",
+    "related": [
+      "suprahyoidArch",
+      "mylohyoidArch",
+      "geniohyoidArch",
+      "digastricArch",
+      "stylohyoidArch",
+      "hyoglossusArch",
+      "genioglossusArch"
+    ],
+    "note": "观察舌骨体、大角与小角的相对位置。"
+  },
+  {
+    "uid": "70872950047d400dbd9ccc1bd1c04a60",
+    "title": "口腔与牙列",
+    "original": "Teeth Model",
+    "author": "University of Dundee, CAHID",
+    "profile": "https://sketchfab.com/anatomy_dundee",
+    "group": "牙列与印模",
+    "fdi": "",
+    "jaw": "",
+    "license": "",
+    "related": [
+      "bothArches",
+      "bothArchGum",
+      "upperArchGum",
+      "lowerArchGum"
+    ],
+    "note": "沿上下牙弓对照牙冠和周围软组织。"
+  },
+  {
+    "uid": "8b92d0c61a6341029c4edb13edb8c8ea",
+    "title": "颞下颌关节与翼外肌",
+    "original": "TMJ with Lateral Pterygoid Muscles",
+    "author": "University of Dundee, CAHID",
+    "profile": "https://sketchfab.com/anatomy_dundee",
+    "group": "颞下颌关节",
+    "fdi": "",
+    "jaw": "",
+    "license": "",
+    "related": [
+      "tmjArch",
+      "skullBaseArch"
+    ],
+    "note": "沿翼外肌辨认其与下颌髁突的相对位置。"
+  },
+  {
+    "uid": "7d5ce1a1fffe489d867d15319ac40dbe",
+    "title": "下颌骨 · 表面标志",
+    "original": "Mandible",
+    "author": "University of Dundee, CAHID",
+    "profile": "https://sketchfab.com/anatomy_dundee",
+    "group": "颌面骨与口腔",
+    "fdi": "",
+    "jaw": "",
+    "license": "",
+    "related": [
+      "lowerArchBone",
+      "bothArchBone",
+      "tmjArch"
+    ],
+    "note": "辨认下颌角、下颌支和髁突。"
+  },
+  {
+    "uid": "b362acea258f4bc6af6d2e46d37d30fc",
+    "title": "咀嚼肌 · 空间关系",
+    "original": "Muscles of Mastication",
+    "author": "University of Dundee, CAHID",
+    "profile": "https://sketchfab.com/anatomy_dundee",
+    "group": "肌肉",
+    "fdi": "",
+    "jaw": "",
+    "license": "",
+    "related": [
+      "skullBaseArch",
+      "lowerArchBone"
+    ],
+    "note": "比较咀嚼肌与下颌支内外侧的关系。"
+  },
+  {
+    "uid": "490c5112b04447e6a2ad67b1d2bdd060",
+    "title": "下颌侧方运动",
+    "original": "Lateral movement of the mandible.",
+    "author": "University of Dundee, CAHID",
+    "profile": "https://sketchfab.com/anatomy_dundee",
+    "group": "颞下颌关节",
+    "fdi": "",
+    "jaw": "",
+    "license": "",
+    "related": [
+      "tmjArch",
+      "leftArchPair",
+      "rightArchPair"
+    ],
+    "note": "比较下颌侧方运动时两侧髁突的方向。"
+  },
+  {
+    "uid": "3abc43a3ba81402aab33980d29aaa41c",
+    "title": "人颅骨",
+    "original": "Human Skull",
+    "author": "UBC Faculty of Medicine",
+    "profile": "https://sketchfab.com/ubcmedvid",
+    "group": "颌面骨与口腔",
+    "fdi": "",
+    "jaw": "",
+    "license": "",
+    "related": [
+      "skullBaseArch",
+      "zygomaArch",
+      "palateArch"
+    ],
+    "note": "以眶缘、颧弓和硬腭为定位标志观察面颅。"
+  },
+  {
+    "uid": "4b649056b2814efbb0cb1a73dac7f8a0",
+    "title": "颅骨 · 分解视图",
+    "original": "Expanded Skull",
+    "author": "UBC Faculty of Medicine",
+    "profile": "https://sketchfab.com/ubcmedvid",
+    "group": "颌面骨与口腔",
+    "fdi": "",
+    "jaw": "",
+    "license": "",
+    "related": [
+      "skullBaseArch",
+      "zygomaArch",
+      "palateArch",
+      "upperArchBone"
+    ],
+    "note": "分辨蝶骨、颧骨和上颌骨的相邻骨面。"
+  },
+  {
+    "uid": "93addd284d044c8cbf403ae1b5624a77",
+    "title": "浅层咀嚼肌",
+    "original": "Muscles Of Mastication Superficial",
+    "author": "UBC Faculty of Medicine",
+    "profile": "https://sketchfab.com/ubcmedvid",
+    "group": "肌肉",
+    "fdi": "",
+    "jaw": "",
+    "license": "",
+    "related": [
+      "zygomaArch",
+      "lowerArchBone"
+    ],
+    "note": "观察浅层肌束如何跨过下颌支外侧。"
+  },
+  {
+    "uid": "3eef1a64945a4fb19e693cd412dcf76e",
+    "title": "人下颌骨",
+    "original": "Human Mandible",
+    "author": "UBC Faculty of Medicine",
+    "profile": "https://sketchfab.com/ubcmedvid",
+    "group": "颌面骨与口腔",
+    "fdi": "",
+    "jaw": "",
+    "license": "",
+    "related": [
+      "lowerArchBone",
+      "bothArchBone"
+    ],
+    "note": "对照下颌体、下颌支、冠突和髁突。"
+  },
+  {
+    "uid": "a35af5103fac4f568d862cb3e2fa4cdc",
+    "title": "深层咀嚼肌",
+    "original": "Muscles Of Mastication Deep",
+    "author": "UBC Faculty of Medicine",
+    "profile": "https://sketchfab.com/ubcmedvid",
+    "group": "肌肉",
+    "fdi": "",
+    "jaw": "",
+    "license": "",
+    "related": [
+      "skullBaseArch",
+      "tmjArch"
+    ],
+    "note": "辨认深层咀嚼肌与翼突和髁突的位置。"
+  },
+  {
+    "uid": "b262c70bf9bd49c2a5428581b754f24b",
+    "title": "咽与口底",
+    "original": "Pharynx and Floor of Mouth",
+    "author": "University of Dundee School of Medicine",
+    "profile": "https://sketchfab.com/tilt",
+    "group": "口底与舌",
+    "fdi": "",
+    "jaw": "",
+    "license": "by-nc-sa",
+    "related": [
+      "suprahyoidArch",
+      "mylohyoidArch",
+      "geniohyoidArch",
+      "digastricArch",
+      "stylohyoidArch",
+      "hyoglossusArch",
+      "genioglossusArch",
+      "salivaryArch",
+      "sublingualArch",
+      "submandibularArch",
+      "tongueArch"
+    ],
+    "note": "对照口底肌性支架与咽部的层次。"
+  },
+  {
+    "uid": "477ba73911564f98a20bbb5a4d41da6f",
+    "title": "舌骨与口底肌",
+    "original": "Hyoid & Floor of mouth muscles",
+    "author": "ArticulateInstruments",
+    "profile": "https://sketchfab.com/ArticulateInstruments",
+    "group": "口底与舌",
+    "fdi": "",
+    "jaw": "",
+    "license": "",
+    "related": [
+      "suprahyoidArch",
+      "mylohyoidArch",
+      "geniohyoidArch",
+      "digastricArch",
+      "stylohyoidArch",
+      "hyoglossusArch",
+      "genioglossusArch"
+    ],
+    "note": "从下方观察肌束与舌骨、下颌骨的关系。"
+  },
+  {
+    "uid": "db89d78913c24c68b808c3cfd35d118b",
+    "title": "颏舌肌分区",
+    "original": "Genioglossus",
+    "author": "ArticulateInstruments",
+    "profile": "https://sketchfab.com/ArticulateInstruments",
+    "group": "口底与舌",
+    "fdi": "",
+    "jaw": "",
+    "license": "",
+    "related": [
+      "genioglossusArch"
+    ],
+    "note": "沿肌束观察颏舌肌的扇形分布。"
+  },
+  {
+    "uid": "b202882e87da465bbf4e4971d5d7461b",
+    "title": "唾液腺 · 三大腺体",
+    "original": "Facial Salivary Glands",
+    "author": "OrJames Labs",
+    "profile": "https://sketchfab.com/orjameslabs",
+    "group": "唾液腺",
+    "fdi": "",
+    "jaw": "",
+    "license": "",
+    "related": [
+      "salivaryArch",
+      "sublingualArch",
+      "submandibularArch"
+    ],
+    "note": "比较腮腺、舌下腺与下颌下腺的位置。本地对照只含口底区域。"
+  },
+  {
+    "uid": "89fdb8ea300d48f5b756543a06e3f950",
+    "title": "颈深筋膜与下颌下腺",
+    "original": "Deep cervical investing fascia",
+    "author": "John A Burns School of Medicine",
+    "profile": "https://sketchfab.com/jabsom",
+    "group": "唾液腺",
+    "fdi": "",
+    "jaw": "",
+    "license": "",
+    "related": [
+      "salivaryArch",
+      "submandibularArch"
+    ],
+    "note": "对照颈深筋膜与下颌下腺周围组织的位置。"
   }
 ]

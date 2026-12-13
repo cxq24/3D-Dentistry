@@ -339,16 +339,20 @@ https://creativecommons.org/licenses/by/4.0/
 https://dbarchive.biosciencedbc.jp/data/bodyparts3d/LATEST/README_e.html
 IS-A 4.0 (99% polygon reduction). Teeth FJ1254–FJ1281, gingiva FJ1252
 and FJ1253, maxillae FJ3269 and FJ3375, mandible FJ3289. GLBs were
-rotated, centred and uniformly scaled. The 18 composite views group subsets
+rotated, centred and uniformly scaled. The 33 composite views group subsets
 in their source arrangement, with custom materials and optional clipping.
-Thumbnails are renderings. The two upper molar tissue diagrams are original
+Additional meshes: FJ3273/3379 (palatine), FJ3281/3386 (temporal),
+FJ3287/3392 (zygomatic), FJ3394 (sphenoid), FJ2761 (tongue), FJ2765–2768
+(salivary glands), FJ3201 (hyoid), FJ1555/1556/1559/1560/1562/1576/1578/
+1579/1580/1583/1598/2738/2739/2750/2751 (oral and suprahyoid muscles).
+Thumbnails are renderings. The molar and deciduous tissue diagrams are original
 schematics, not measurements or internal anatomy supplied by DBCLS.
 The incisor teaching diagram adapts FJ1265 by voxelisation and smoothing.
 Internal structures in that diagram are schematic and are not from DBCLS.
 See atlas.json for per-tooth FMA and source mesh identifiers.
 
 == Sketchfab reference previews ==
-The CC BY 4.0 images linked to entries with license "by" in references.json
+The cached CC BY 4.0 images linked to entries with license "by" in references.json
 are Sketchfab preview images converted to WebP. Attribution and original
 titles are shown in the viewer. Source URLs are https://sketchfab.com/models/
 followed by the entry uid. Other entries embed the original viewer only.
@@ -359,3 +363,18 @@ https://github.com/hiukim/mind-ar-js
 The image-only distribution uses TensorFlow.js (Apache License 2.0).
 The six printable image targets are original compositions using rendered
 BodyParts3D geometry. Source attribution and changes are recorded above.
+
+Dente 64- Upper Left First Molar (ID 64a) — Ricardo Armini Caldas (CC BY 4.0, converted to WebP)
+https://sketchfab.com/models/87c6083d4753417389b0162cae1e3784
+
+Human lower left first premolar (FDI 34) — Melbourne Dental School (CC BY 4.0, converted to WebP)
+https://sketchfab.com/models/7e325316ef424bc6b71ee680528b6eeb
+
+Human mandible, mixed dentition — Melbourne Dental School (CC BY 4.0, converted to WebP)
+https://sketchfab.com/models/cb5f3a27ba924a26b86a073178179fa8
+
+Bisected upper central incisor — Melbourne Dental School (CC BY 4.0, converted to WebP)
+https://sketchfab.com/models/348f5c0721d848379eacb560ebf88169
+
+Human deciduous molar — Melbourne Dental School (CC BY 4.0, converted to WebP)
+https://sketchfab.com/models/daa374b3d2bd4a8ab18336267816b1df

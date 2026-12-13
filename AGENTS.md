@@ -21,21 +21,23 @@
 7. 教师反馈原先 60 个主题中混排了本地和联网资源。保留一个模型库，改用显式一级分类。入口为 `#library` 和 `#references`。本地列表不加载参考缩略图，联网列表只显示已授权的预览图，其余用书本图标。点开作品才加载第三方播放器。
 8. 教师反馈本地分类少、部分单牙缺剖面，要求点击搜索才查询。现已补齐四颗上颌磨牙，增加牙龈、颌骨、分区及咬合主题。搜索框中的草稿与已提交关键词分开保存，表单提交或回车时才应用。分类和筛选可立即切换，重置时清空两者。
 
+9. 新增乳牙、第三磨牙和 15 个区域解剖主题。院校资料与其他作者分开展示，联网作品可反向打开本地模型。二维码海报在 [public/posters/Dentistry-3D.png](public/posters/Dentistry-3D.png)，下载响应头在 public/_headers。
+
 ## 当前数据与可用功能
 
-共 123 份资料。默认「本地模型」按牙位或组合视图呈现 46 个主题，另含 14 个关联分层示意。「联网参考」按作品 UID 呈现 63 份参考，每条只出现一次。一份参考可能关联多个本地牙位，两个分类的数字不可当作独立牙位数相加。
+模型库有 85 个本地主题（52 个牙位、33 个组合），87 个本地 GLB 文件（28 个数据库单牙、33 个组合、26 个教学示意）及 181 份联网作品。每个主题有外形、剖面及院校参考入口。页首牙位标签只显示当前选择的 FDI，未指定侧别的通用图卡保留双编号。教师要求分清参考份数和院校数量，院校账号按白名单认定，其他上传者的作品单列。参阅 [COVERAGE.md](COVERAGE.md)。
 
 | 材料 | 真实数据与代码 | 操作边界 |
 | --- | --- | --- |
-| 数据库外形 | [atlas.json](atlas.json) 中 28 颗恒牙、18 组组合视图。来自 BodyParts3D 4.0 的 IS-A 简化网格 | 单牙有独立 FDI、FMA 和 FJ 文件编号。18 个组合按原始相对位置组合牙列、牙龈或颌骨。组合可移动切面观察表面截断边界，可单独给牙龈或颌骨着色。没有独立釉质、牙髓网格或可量测的内部解剖 |
-| 分层示意 | [main.js](main.js) 的 `diagrams`、[tissues.js](tissues.js) 和 [tools/teeth.py](tools/teeth.py) | 14 种示意覆盖 28 个牙位，每种左右共享。牙釉质、牙本质、牙髓、牙骨质可单独显隐或改色。剖面为预生成示意，标签只指向可见组织 |
-| 联网拓展 | [references.json](references.json) 中 62 项邓迪大学牙科学院资料和 1 项个人印模 | 点击后嵌入 Sketchfab 原站播放器。包括乳牙、智齿、解剖变异、髓腔与根管、关节、肌肉等。可用性依赖网络和原作者，不能套用本地组织图层 |
+| 数据库外形 | [atlas.json](atlas.json) 中 28 颗恒牙、33 组组合视图。来自 BodyParts3D 4.0 的 IS-A 简化网格 | 单牙有独立 FDI、FMA 和 FJ 文件编号。33 个组合按原始相对位置组合牙列、牙龈、颌面骨、口底肌或腺体。组合可移动切面观察表面截断边界，可单独给牙龈或颌骨着色。没有独立釉质、牙髓网格或可量测的内部解剖 |
+| 分层示意 | [diagrams.json](diagrams.json)、[tissues.js](tissues.js) 和 [tools/teeth.py](tools/teeth.py) | 26 种示意覆盖 52 个牙位，每种左右共享。牙釉质、牙本质、牙髓、牙骨质可单独显隐或改色。剖面为预生成示意，标签只指向可见组织 |
+| 联网拓展 | [references.json](references.json) 中 103 份院校资料及 78 份其他作品 | 点击后嵌入 Sketchfab 原站播放器。包括乳牙、智齿、解剖变异、髓腔与根管、关节、肌肉等。可用性依赖网络和原作者，不能套用本地组织图层 |
 | 照片立体视图 | [scanner.js](scanner.js)、[photo.js](photo.js)、[工作线程](public/depth-worker-v1.js) | 使用照片纹理和相对深度生成可见表面，限制观察角度。无法凭单图恢复背面、牙髓、骨骼或真实比例。没有自动过滤非口腔物体的分类器 |
 
 ### 核对牙位时从这三个例子入手
 
 - [11](https://dentistry-atlas.pages.dev/#tooth=fdi11) 是患者上颌右中切牙，[21](https://dentistry-atlas.pages.dev/#tooth=fdi21) 是上颌左中切牙。两者独立。21 对应 FMA55682、FJ1265，保留原始外形的几何比例。分层视图 [incisor](https://dentistry-atlas.pages.dev/#tooth=incisor) 以 21 的表面为参考，转为牙冠朝上，经过体素化和平滑，再程序化构建组织。它供 11 和 21 共用。外形切到示意时会发生来源、方向和几何变化。
-- [16](https://dentistry-atlas.pages.dev/#tooth=fdi16)、17、26、27 已匹配上颌磨牙示意。16/26 对应 upperMolar，17/27 对应 upperMolar2。三根示意的颊侧两根位于剖切面，腭根在后方。第三磨牙和乳牙在本地外形库也没有对应模型。
+- [16](https://dentistry-atlas.pages.dev/#tooth=fdi16)、17、26、27 已匹配上颌磨牙示意。16/26 对应 upperMolar，17/27 对应 upperMolar2。三根示意的颊侧两根位于剖切面，腭根在后方。第三磨牙与乳牙有程序化外形和剖面，未声称为数据库扫描件。
 - [上下颌恒牙列](https://dentistry-atlas.pages.dev/#tooth=bothArches) 包含 28 颗牙，未包含第三磨牙。牙列、颞下颌关节、咀嚼肌等主题不应硬套单个 FDI 编号。拓展库中部分记录仅标明牙类，双编号表示检索适用范围，不等于已经确认原作品的左右侧。
 
 ### 对应关系与授权
@@ -58,7 +60,7 @@
 | --- | --- |
 | 页面、搜索、模型切换 | [index.html](index.html)、[style.css](style.css)、[main.js](main.js)、[catalog.js](catalog.js)。原生 JS、Vite、Three.js。统一检索框和专题筛选，授课讲解由 teaching.js 提供 |
 | 3D 视图 | [viewer.js](viewer.js) 加载 GLB，控制旋转、视角、缩放、材质与图层。主视图依赖 WebGL 2。模型加载与相机入口解耦，快速切换时需防止旧请求覆盖新选择 |
-| 课堂二维码与图卡 | 课堂码取当前 HTTPS 域名。14 张配套二维码图卡取 `main.js` 中的 `classroomURL` 和分层 ID。兼容旧 `dentistry:` 码。保留现有 `#tooth=` 链接和纸质图卡，调整模型顺序时要回归测试 |
+| 课堂二维码与图卡 | 课堂码取当前 HTTPS 域名。26 张配套二维码图卡取 `main.js` 中的 `classroomURL` 和分层 ID。兼容旧 `dentistry:` 码。保留现有 `#tooth=` 链接和纸质图卡，调整模型顺序时要回归测试 |
 | 数据重建 | 预生成的 GLB 和 WebP 已入库。常规构建直接使用它们。重建时先准备数据库表面，再生成引用 21 的分层示意。修改模型后重新渲染缩略图，检查缓存与 `public/_headers` |
 | 拍照与离线包 | 深度资源约 39 MB，首次生成时按需加载。先显示明暗浮雕预览，推理完成后再显示估计表面。失败可重试。分段权重及运行库在 `public/depth/`，不要漏提交。打包逻辑在 [tools/package.py](tools/package.py) 和 [vite.config.js](vite.config.js) |
 | 版本与上线 | [GitHub 仓库](https://github.com/cxq24/3D-Dentistry) 默认分支 `main`。[生产站](https://dentistry-atlas.pages.dev/) 使用 Cloudflare Pages 直接上传 `dist/`，不依赖 Git 自动发布。前端运行无需部署令牌。不要提交授权文件、个人照片、构建缓存或会话内容 |
@@ -67,8 +69,9 @@
 
 在项目根目录使用 Node.js 22.12+、Python 3、Playwright 和系统 Chromium。完整命令与打包说明见 README。先执行 `npm ci`，再按任务选择检查范围。
 
+- `node tools/coverage.mjs` 检查 52 个 FDI、文件、关联、院校作品及重复项，并重建对照表。references.json 的 related 字段表示主题对照，不能等同于同牙位。无直接院校来源时可能关联对侧。82 的镜像来源是 72，不能当作独立标本。非单牙的观察要点可在 note 中指定。
 - `npm run build` 构建静态站。只做文档整理时可对照发布产物，确认没有引入页面变化。
-- `npm run smoke` 重建在线和离线包，检查图层、配色、图卡、模拟摄像头、相册及 60 个离线模型文件。产物在被忽略的 `artifacts/`。
+- `npm run smoke` 重建在线和离线包，检查图层、配色、图卡、模拟摄像头、相册及 87 个离线模型文件。产物在被忽略的 `artifacts/`。
 - 在一个终端运行 `python -m http.server 4176 --bind 127.0.0.1 --directory dist`。另一终端分别运行 `python tools/catalog_test.py http://127.0.0.1:4176/` 和 `python tools/interaction.py http://127.0.0.1:4176/`。前者检查搜索、专题、来源、视图和返回状态，后者检查直达、清屏、缓存与按需嵌入。新增条目或改分类时同步核对计数和测试断言。
 - 实时匹配运行 `python tools/match_test.py http://127.0.0.1:4176/` 和 `python tools/match_test.py offline`。图卡与特征库生成方式见 README。
 - 拍照路径的独立测试为 `python tools/scan_test.py http://127.0.0.1:4176/` 和 `python tools/scan_test.py offline`。这些测试使用模拟摄像头。目录测试拦截外站播放器请求，不能据此声称全部外站作品都在真实手机上可播放。

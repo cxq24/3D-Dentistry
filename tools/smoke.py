@@ -53,7 +53,7 @@ with sync_playwright() as p:
     t.click("#toCodes")
     t.wait_for_selector("#sheet")
     loaded()
-    assert t.locator("#sheet>div").count()==14
+    assert t.locator("#sheet>div").count()==26
     code = t.locator("#sheet>div").nth(2).locator("img").nth(1).get_attribute("src")
     t.pdf(path="artifacts/cards.pdf",format="A4",print_background=True)
     t.click("#close")
@@ -98,9 +98,9 @@ with sync_playwright() as p:
     t.context.set_offline(True)
     t.set_content(Path("artifacts/dentistry-offline.html").read_text())
     loaded()
-    assert t.locator("#gallery button").count()==46
+    assert t.locator("#gallery button").count()==85
     models=list(Path('public/models').glob('*.glb'))
-    assert len(models)==60
+    assert len(models)==87
     for file in models:
         t.evaluate("id=>{history.replaceState(null,'','#tooth='+id);window.dispatchEvent(new Event('hashchange'))}", file.stem)
         loaded()
@@ -108,5 +108,5 @@ with sync_playwright() as p:
         if file.stem.startswith('fdi') or 'Arch' in file.stem:
             assert t.is_visible('#related button:text("看剖面")'),file.stem
     assert not errors,errors
-    print("All 60 offline models loaded")
+    print("All 87 offline models loaded")
     browser.close()

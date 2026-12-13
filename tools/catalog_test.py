@@ -21,8 +21,8 @@ with sync_playwright() as p:
     def tab_count(tab):
         return int(t.inner_text(tab+' small'))
     assert t.get_attribute(local,'aria-pressed')=='true'
-    assert tab_count(local)==46 and tab_count(online)==63
-    assert t.locator('#gallery button').count()==46
+    assert tab_count(local)==85 and tab_count(online)==181
+    assert t.locator('#gallery button').count()==85
     assert not any('/ref-' in r for r in requests)
     assert t.locator('#gallery button[data-id^=ref-]').count()==0
     t.locator('.library').scroll_into_view_if_needed()
@@ -37,7 +37,7 @@ with sync_playwright() as p:
         t.tap('#searchButton')
         return visible.all_inner_texts()
     search.fill("17")
-    assert visible.count()==46
+    assert visible.count()==85
     search.press("Enter")
     assert visible.count()==1 and visible.first.get_attribute('data-id')=='fdi17'
     search.fill("牙龈")
@@ -65,7 +65,7 @@ with sync_playwright() as p:
     assert '右中切牙' in t.inner_text('h1')
     t.tap('#related button:text("看剖面")')
     loaded()
-    assert t.is_visible('#cut') and '分层示意' in t.inner_text('#origin')
+    assert t.is_visible('#cut') and t.inner_text('#origin')=='牙位 · FDI 11'
     t.tap('#related button:text("看外形")')
     loaded()
     assert '11' in t.inner_text('#origin')
@@ -73,10 +73,10 @@ with sync_playwright() as p:
     assert not query('不存在')
     t.tap('.library .noModels button')
     t.tap('#types button:text-is("可分层")')
-    assert visible.count()==28
+    assert visible.count()==52
     t.tap('#types button:text-is("全部")')
-    assert visible.count()==46
-    for topic, size in [('恒牙',28),('切牙',8),('尖牙',4),('前磨牙',8),('磨牙',8),('全牙列',3),('分区观察',6),('咬合关系',3),('牙龈',3),('颌骨',3)]:
+    assert visible.count()==85
+    for topic, size in [('恒牙',32),('乳牙',20),('切牙',16),('尖牙',8),('前磨牙',8),('磨牙',20),('颌面骨',3),('颞下颌关节',1),('口底与舌',3),('舌骨上肌',5),('唾液腺',3),('全牙列',3),('分区观察',6),('咬合关系',3),('牙龈',3),('颌骨',3)]:
         t.tap(f'#types button:text-is("{topic}")')
         assert visible.count()==size,(topic,visible.count())
     t.tap('#types button:text-is("全部")')
@@ -117,24 +117,25 @@ with sync_playwright() as p:
     loaded()
     assert '牙弓' in t.inner_text('#lesson')
     t.tap('#libraryTools .clearFilters')
-    assert not query('tmj') and tab_count(online)==6
+    assert len(query('tmj'))==1 and tab_count(online)>=10
+    assert not query('关节盘') and tab_count(online)>0
     t.tap('.library .noModels button')
     assert t.get_attribute(online,'aria-pressed')=='true'
-    assert search.input_value()=='tmj' and visible.count()==6
+    assert search.input_value()=='关节盘' and visible.count()>=1
     t.tap('#libraryTools .clearFilters')
-    assert visible.count()==63
+    assert visible.count()==181
     assert set(visible.evaluate_all('items=>items.map(e=>e.dataset.id)'))=={'ref-'+r['uid'] for r in json.loads(Path('references.json').read_text())}
     t.evaluate('document.querySelector(".library").scrollIntoView()')
     t.screenshot(path='/tmp/online-tabs.png')
     for q in ['智齿','tmj','颞下颌关节','乳牙','根管','61','FDI 41']:
         assert len(query(q))>0
-    assert len(query('21'))==2 and tab_count(local)==1
+    assert len(query('21'))==3 and tab_count(local)==1
     t.select_option('[data-field=side]','左侧')
     t.tap(local)
     assert search.input_value()=='21' and visible.count()==1
     assert t.input_value('[data-field=side]')=='左侧'
     t.tap(online)
-    assert visible.count()==2 and search.input_value()=='21'
+    assert visible.count()==3 and search.input_value()=='21'
     t.select_option('[data-field=side]','')
     t.tap('#types button:text-is("髓腔与根管")')
     assert visible.count()==1
@@ -146,11 +147,36 @@ with sync_playwright() as p:
     t.tap('#close')
     assert search.input_value()=='21' and visible.count()==1
     t.tap('#libraryTools .clearFilters')
-    assert len(query("智齿"))==4
-    assert len(query("tmj"))==6
+    assert len(query("智齿"))>=8
+    assert len(query("tmj"))>=10
     visible.first.tap()
     assert '关节盘' in t.inner_text('#onlineView')
     t.tap('#close')
+    t.tap('#libraryTools .clearFilters')
+    query('82')
+    visible.first.tap()
+    assert '镜像' in t.inner_text('#compareLocal')
+    t.tap('#compareLocal button:text("看剖面")')
+    loaded()
+    assert t.is_checked('#cut') and t.inner_text('#origin')=='牙位 · FDI 82'
+    t.tap('#related button:text("看外形")')
+    loaded()
+    assert not t.is_checked('#cut')
+    t.tap('#related button:text("院校参考")')
+    assert '对侧同名牙' in t.inner_text('#resourceChoices')
+    t.tap('#close')
+    for code in ('33','43','18','55','71','81','85'):
+        assert len(query(code))==1
+        visible.first.tap()
+        loaded()
+        for text in ['看剖面','看外形']:
+            t.tap(f'#related button:text("{text}")')
+            loaded()
+            assert t.inner_text('#origin')=='牙位 · FDI '+code
+        label=t.inner_text('#related button:text("院校参考")')
+        t.tap('#related button:text("院校参考")')
+        assert label=='院校参考（'+str(t.locator('#resourceChoices button').count())+' 份）'
+        t.tap('#close')
     t.set_viewport_size(dict(width=320,height=640))
     loaded()
     t.tap('#libraryTools .clearFilters')
@@ -160,7 +186,7 @@ with sync_playwright() as p:
     loaded()
     t.evaluate('document.querySelector(".library").scrollIntoView()')
     t.screenshot(path='/tmp/desktop-tabs.png')
-    for route, expected in [('#references',63),('#library',46)]:
+    for route, expected in [('#references',181),('#library',85)]:
         t.goto(url+route, wait_until='domcontentloaded')
         t.wait_for_function('n=>document.querySelectorAll("#gallery button").length===n',arg=expected)
         loaded()

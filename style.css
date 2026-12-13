@@ -1856,3 +1856,52 @@ dialog.lessonCards {
     padding: 0 3px;
   }
 }
+
+#sourceTypes,
+#compareLocal {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+  align-items: center;
+}
+#resourceChoices {
+  max-height: min(24vh, 200px);
+  overflow-y: auto;
+}
+#resourceChoices button {
+  text-align: left;
+  flex: 1 1 230px;
+  white-space: normal;
+  height: auto;
+  padding: 8px 12px;
+}
+#resourceChoices small {
+  display: block;
+  margin-top: 4px;
+}
+#resourceChoices button[aria-pressed="true"],
+#sourceTypes button[aria-pressed="true"] {
+  background: #087f78;
+  color: white;
+}
+#compareLocal {
+  margin: 12px 0;
+  background: #eef5f6;
+  padding: 10px;
+  border-radius: 12px;
+}
+#compareLocal small {
+  width: 100%;
+  color: #2c5561;
+  text-align: left;
+}
+#compareLocal select {
+  min-width: 0;
+  max-width: 100%;
+  flex: 1 1 180px;
+}
+#compareLocal button {
+  flex: 1 0 auto;
+  color: #087f78;
+  background: white;
+}

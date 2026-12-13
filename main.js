@@ -31,8 +31,16 @@ import { tissues } from "./tissues";
 import references from "./references.json";
 import { lesson, functionFor, tissueNotes } from "./teaching";
 import lessons from "./lessons.json";
+import diagrams from "./diagrams.json";
 import atlas from "./atlas.json";
-import { createCatalog, authorName, toothKind, buildSubjects } from "./catalog";
+import {
+  createCatalog,
+  authorName,
+  scope,
+  isAcademic,
+  toothKind,
+  buildSubjects,
+} from "./catalog";
 
 const icons = {
   Search,
@@ -66,46 +74,6 @@ const $ = (s) => document.querySelector(s);
 const press = (el, state) => el.setAttribute("aria-pressed", state);
 const classroomURL = "https://dentistry-atlas.pages.dev/";
 const cardURL = (id) => classroomURL + "#tooth=" + id;
-const diagrams = [
-  ["molar", "下颌第一磨牙", "Mandibular first molar", "36 / 46", 1.12],
-  ["incisor", "上颌中切牙", "Maxillary central incisor", "11 / 21", 0.78],
-  ["canine", "上颌尖牙", "Maxillary canine", "13 / 23", 0.62],
-  ["premolar", "上颌第一前磨牙", "Maxillary first premolar", "14 / 24", 0.85],
-  [
-    "premolar2",
-    "下颌第二前磨牙",
-    "Mandibular second premolar",
-    "35 / 45",
-    0.79,
-  ],
-  ["molar2", "下颌第二磨牙", "Mandibular second molar", "37 / 47", 1.03],
-  ["upperLateral", "上颌侧切牙", "Maxillary lateral incisor", "12 / 22", 0.63],
-  [
-    "lowerCentral",
-    "下颌中切牙",
-    "Mandibular central incisor",
-    "31 / 41",
-    0.465,
-  ],
-  ["lowerLateral", "下颌侧切牙", "Mandibular lateral incisor", "32 / 42", 0.52],
-  ["lowerCanine", "下颌尖牙", "Mandibular canine", "33 / 43", 0.56],
-  [
-    "lowerFirst",
-    "下颌第一前磨牙",
-    "Mandibular first premolar",
-    "34 / 44",
-    0.72,
-  ],
-  [
-    "upperSecond",
-    "上颌第二前磨牙",
-    "Maxillary second premolar",
-    "15 / 25",
-    0.84,
-  ],
-  ["upperMolar", "上颌第一磨牙", "Maxillary first molar", "16 / 26", 0.97],
-  ["upperMolar2", "上颌第二磨牙", "Maxillary second molar", "17 / 27", 0.89],
-];
 const models = [
   ...diagrams,
   ...atlas.map((a) => [a.id, a.title, a.english, a.fdi]),
@@ -151,6 +119,12 @@ function annotate() {
       "molar2",
       "upperMolar",
       "upperMolar2",
+      "primaryUpperMolar1",
+      "primaryUpperMolar2",
+      "primaryLowerMolar1",
+      "primaryLowerMolar2",
+      "lowerThird",
+      "upperThird",
     ].includes(models[index][0]);
   const positions = {
     enamel: [
@@ -316,8 +290,8 @@ function getViewer() {
       });
   return engine;
 }
-let selectedSubject;
-async function select(i, subject) {
+let selectedSubject, sharedDiagram;
+async function select(i, subject, section = false) {
   const token = ++requestId;
   const current = () => token === requestId;
   activeFetch?.abort();
@@ -334,12 +308,14 @@ async function select(i, subject) {
     subjects.find(
       (s) => s.diagram?.id === id && (id !== "incisor" || s.fdi === "21"),
     );
+  sharedDiagram = !subject && !surfaces.has(id);
+  if (sharedDiagram) setCut(true);
   $("h1").textContent = subject?.title || name;
   $("#english").textContent = subject?.english || en;
   Array.from($("#gallery").children).forEach((b) =>
     press(b, b.dataset.id === selectedSubject.id),
   );
-  state.section = false;
+  state.section = section;
   state.depth = 0;
   $("#depthPlane").value = 0;
   state.supportColor = supportDefault();
@@ -377,7 +353,8 @@ async function select(i, subject) {
     clearTimeout(pending);
   }
 }
-$("#retry").onclick = () => select(index, selectedSubject);
+$("#retry").onclick = () =>
+  select(index, sharedDiagram ? undefined : selectedSubject, state.section);
 for (const key of keys) {
   const [name, en] = tissues[key];
   const div = document.createElement("div");
@@ -446,7 +423,8 @@ const library = createCatalog(
   refresh,
   (subject, resource) => {
     if (resource.kind === "ref") return openReference(subject, resource.entry);
-    if (resource.kind === "diagram") setCut(true);
+    if (resource.kind === "diagram" || subject.schematic)
+      setCut(resource.kind === "diagram");
     select(resource.entry.i, subject);
     window.scrollTo({ top: 0, behavior: "instant" });
   },
@@ -458,6 +436,7 @@ $("#surfaceColor").oninput = (e) => {
   paint();
 };
 function supportDefault() {
+  if (selectedSubject?.tint) return selectedSubject.tint;
   const gum = selectedSubject?.topic === "牙龈";
   return gum
     ? state.study
@@ -483,19 +462,22 @@ function showDetails(id) {
   const item = surfaces.get(id),
     s = selectedSubject,
     diagram = !item;
-  const source = diagram
-    ? "分层示意 · " + cards[index].fdi
+  const source = s.fdi
+    ? "牙位 · FDI " + (sharedDiagram ? cards[index].fdi : s.fdi)
     : state.section
       ? "几何剖切 · 表面模型"
-      : "外形观察" + (item.fdi ? " · FDI " + item.fdi : "");
+      : "外形观察";
   $("#origin").textContent = source;
   $("aside").classList.toggle("surfaceMode", !!item);
   $("#atlasInfo").hidden = diagram;
   $("#sectionTools").hidden = !state.section;
   $("#supportPicker").hidden =
     !item?.extras || !Object.keys(item.extras).length;
-  $("#supportPicker span").textContent =
-    s.topic === "牙龈" ? "牙龈颜色" : "颌骨颜色";
+  $("#supportPicker span").textContent = s.focus
+    ? s.focus + "颜色"
+    : s.topic === "牙龈"
+      ? "牙龈颜色"
+      : "颌骨颜色";
   $("#partPicker").hidden = !item?.parts;
   if (item?.parts) {
     const choice = $("#partChoice");
@@ -533,7 +515,15 @@ function showDetails(id) {
     };
     viewTab("看外形", () => toggleSection(false), !state.section);
     viewTab("看剖面", () => toggleSection(true), state.section);
-  } else if (s.local) viewTab("看外形", () => select(s.local.i, s), !!item);
+  } else if (s.local)
+    viewTab(
+      "看外形",
+      () => {
+        if (s.schematic) setCut(false);
+        select(s.local.i, s);
+      },
+      !!item || (s.schematic && !state.cut),
+    );
   if (s.diagram)
     viewTab(
       "看剖面",
@@ -541,14 +531,18 @@ function showDetails(id) {
         setCut(true);
         select(s.diagram.i, s);
       },
-      diagram,
+      diagram && state.cut,
     );
-  if (s.refs.length)
-    viewTab("院校参考 " + s.refs.length, () => openReference(s), false);
+  if (s.academic.length)
+    viewTab(
+      "院校参考（" + s.academic.length + " 份）",
+      () => openReference(s),
+      false,
+    );
   const paired = subjects.find(
     (o) =>
-      o.file &&
-      s.file &&
+      o.fdi &&
+      s.fdi &&
       o.id !== s.id &&
       o.jaw === s.jaw &&
       o.fdi[1] === s.fdi[1],
@@ -559,16 +553,19 @@ function showDetails(id) {
       ? '<button id="opposite">对侧牙 ' + paired.fdi + " ›</button>"
       : "") +
     "</div><p>" +
+    (s.schematic ? "本站教学示意，左右共用。 " : "") +
     lesson(s) +
     (diagram && (id === "upperMolar" || id === "upperMolar2")
       ? " 此剖面经过两条颊根，腭根位于后方。旋转模型观察三根，根管数量仅作示意。"
       : "") +
     "</p>";
-  if (paired) $("#opposite").onclick = () => select(paired.i, paired);
+  if (paired) $("#opposite").onclick = () => select(paired.local.i, paired);
   const note = diagram
     ? id === "incisor"
       ? "外形参考 21，内部组织为本站示意，左右共用。"
-      : "本站分层示意，左右共用。牙根和根管形态经过简化。"
+      : "本站分层示意，" +
+        cards[index].fdi +
+        " 左右共用。牙根和根管形态经过简化。"
     : '<a target="_blank" rel="noopener" href="' +
       databaseURL +
       '">BodyParts3D 4.0 ↗</a> · ' +
@@ -600,11 +597,14 @@ function showDetails(id) {
     note +
     "</p>";
   $("#lessonDetails summary").textContent = item?.parts
-    ? "牙列讲解与来源"
+    ? s.focus
+      ? "区域解剖与来源"
+      : "牙列讲解与来源"
     : "组织讲解与来源";
 }
 $("#cut").onchange = (e) => {
   state.cut = e.target.checked;
+  showDetails(models[index][0]);
   paint();
 };
 $("#real").onclick = () => palette(false);
@@ -823,10 +823,43 @@ function openReference(subject, preferred) {
   dialog.classList.add("reference");
   open(
     subject.title + " · 联网参考",
-    '<div id="resourceChoices"></div><div id="onlineView"></div>',
+    '<div id="sourceTypes"></div><div id="resourceChoices"></div><div id="compareLocal"></div><div id="onlineView"></div>',
   );
   const choices = $("#resourceChoices");
   function show(ref) {
+    const matches = preferred
+      ? subjects.filter((s) => s.refs.includes(ref))
+      : [subject];
+    // Direct matches come first when the online record also illustrates another side.
+    matches.sort(
+      (a, b) =>
+        Number(!ref.fdi.includes(a.fdi)) - Number(!ref.fdi.includes(b.fdi)),
+    );
+    const compare = $("#compareLocal");
+    const choice = document.createElement("select");
+    choice.setAttribute("aria-label", "本地对照模型");
+    for (const s of matches)
+      choice.add(new Option(s.title + (s.fdi ? " · " + s.fdi : ""), s.id));
+    const current = () => matches[choice.selectedIndex];
+    const label = document.createElement("small");
+    choice.onchange = () => {
+      label.textContent = scope(current(), ref);
+    };
+    compare.replaceChildren(label, choice);
+    choice.onchange();
+    for (const cut of [false, true]) {
+      const b = document.createElement("button");
+      b.textContent = cut ? "看剖面" : "看外形";
+      b.onclick = () => {
+        const s = current();
+        dialog.close();
+        library.setSource("local");
+        if (s.schematic || (s.diagram && cut)) setCut(cut);
+        select((cut && s.diagram ? s.diagram : s.local).i, s, !!s.parts && cut);
+        window.scrollTo(0, 0);
+      };
+      compare.append(b);
+    }
     const page = "https://sketchfab.com/models/" + ref.uid;
     const license = ref.license
       ? '<a href="https://creativecommons.org/licenses/' +
@@ -855,19 +888,53 @@ function openReference(subject, preferred) {
       license +
       "</p>";
   }
-  for (const ref of subject.refs) {
-    const btn = document.createElement("button");
-    btn.textContent = ref.title;
-    btn.dataset.uid = ref.uid;
-    btn.onclick = () => show(ref);
-    choices.append(btn);
+  function list(refs) {
+    choices.replaceChildren();
+    for (const ref of refs) {
+      const btn = document.createElement("button");
+      btn.textContent = ref.title + " · " + authorName(ref);
+      if (!preferred) {
+        const range = document.createElement("small");
+        range.textContent = scope(subject, ref);
+        btn.append(range);
+      }
+      btn.dataset.uid = ref.uid;
+      btn.onclick = () => show(ref);
+      choices.append(btn);
+    }
+    show(refs[0]);
   }
-  show(preferred || subject.refs[0]);
+  const tabs = $("#sourceTypes");
+  if (preferred) list([preferred]);
+  else {
+    for (const academic of [true, false]) {
+      const refs = subject.refs.filter((r) => isAcademic(r) === academic);
+      if (!refs.length) continue;
+      const button = document.createElement("button");
+      button.textContent =
+        (academic ? "院校参考" : "其他来源") + "（" + refs.length + " 份）";
+      button.onclick = () => {
+        for (const b of tabs.children) press(b, b === button);
+        list(refs);
+      };
+      tabs.append(button);
+    }
+    tabs.firstElementChild.click();
+  }
   dialog.scrollTop = 0;
 }
 function fromCard() {
-  const selected = models.findIndex(([id]) => location.hash === "#tooth=" + id);
-  select(Math.max(0, selected));
+  const key = location.hash.slice("#tooth=".length);
+  const subject = subjects.find((s) => s.schematic && s.id === key);
+  if (subject) {
+    setCut(false);
+    select(subject.local.i, subject);
+  } else {
+    const selected = models.findIndex(
+      ([id]) => location.hash === "#tooth=" + id,
+    );
+    select(Math.max(0, selected));
+  }
   if (["#library", "#references"].includes(location.hash)) {
     library.setSource(location.hash === "#references" ? "online" : "local");
     $(".library").scrollIntoView();

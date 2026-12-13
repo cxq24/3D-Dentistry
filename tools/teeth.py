@@ -1,4 +1,4 @@
-"""Illustrative permanent teeth. All lengths normalized to the viewer."""
+"""Illustrative permanent and deciduous teeth. All lengths normalized to the viewer."""
 import numpy as np
 from skimage.measure import marching_cubes
 import trimesh
@@ -14,17 +14,18 @@ def build(name,width,depth,roots,cusps):
     u,v=x/width,z/depth
     # A rounded rectangular crown with separate lobes, cusps and occlusal grooves.
     neck=.32+.07*(v*v-u*u)
-    inc=name in ('incisor','upperLateral','lowerCentral','lowerLateral')
-    canine=name in ('canine','lowerCanine')
+    inc=name in ('incisor','upperLateral','lowerCentral','lowerLateral','primaryUpperCentral','primaryUpperLateral','primaryLowerCentral','primaryLowerLateral')
+    canine=name in ('canine','lowerCanine','primaryUpperCanine','primaryLowerCanine')
     front=inc or canine
+    primary = name.startswith('primary')
     if front:
         taper=1+(.23 if inc else .08)*(y-1)
         v=(v-.28*(y-1))/(1-.52*(y-1))
         h=1.95-(.57 if canine else .09)*np.abs(u)**1.4-.09*v*v
         h+=.025*np.cos(u*8)*inc
-        if name=='upperLateral':
+        if name in ('upperLateral','primaryUpperLateral'):
             h-=.18*u**2+.09*u
-        if name=='lowerLateral':
+        if name in ('lowerLateral','primaryLowerLateral'):
             h-=.095*u
             v=v+.23*u*(y-1)
         if name=='lowerCanine':
@@ -39,6 +40,10 @@ def build(name,width,depth,roots,cusps):
         h-=.058*np.exp(-((u+.05*np.sin(7*v))/.055)**2)*np.exp(-v*v*2)
         if len(cusps)>=4:
             h-=.056*np.exp(-((v+.08*np.sin(6*u))/.047)**2)*np.exp(-u*u*2)
+    if primary:
+        # Shorter crowns with a cervical bulge and relatively large pulp chamber.
+        taper=taper+.095*np.exp(-((y-.58)/.21)**2)
+        h=h-(.21 if front else .17)
     p=3.8 if inc else 2.9
     radial=((np.abs(u)**p+np.abs(v)**p)**(1/p)-taper)*min(width,depth)
     if not front:
@@ -88,20 +93,31 @@ def build(name,width,depth,roots,cusps):
             horn = np.sqrt((x-a)**2+z*z)-np.clip(.097-.108*(y-.65),.020,.097)
             chamber=join(chamber,np.maximum(np.maximum(horn,.60-y),y-1.32+.11*a),.13)
         pulp = np.maximum(join(chamber,canal,.095),tooth+.052)
-    save_layers(name, step, y, z, neck, tooth, pulp)
+    if primary:
+        pulp=np.maximum(pulp-.041,tooth+.075)
+    save_layers(name, step, y, z, neck, tooth, pulp,primary)
 
 
-def upper_molar(second=False):
+def upper_molar(second=False,variant=None):
     """Schematic three-root form. Buccal pair in the cut plane, palatal root behind it."""
     name = 'upperMolar2' if second else 'upperMolar'
+    primary = bool(variant and variant.startswith('primary'))
+    if variant:
+        name=variant
     step = .024
     x,y,z = [a.astype('f')*step for a in np.ogrid[-60:61,-105:106,-56:57]]
     w,d = (.89,.99) if second else (.97,1.04)
+    if primary:
+        w,d=(.80,.87) if name.endswith('1') else (.98,.97)
+    if name=='upperThird':
+        w,d=.84,.93
     # The positive z axis points buccally. The distal half narrows palatally.
     v = (z+.245)/d
     u = (x/w - .12*v) / (1+.09*v)
     neck = .37+.04*(v*v-u*u)
     taper = 1-.20*(y-1.05)**2
+    if primary:
+        taper=taper+.09*np.exp(-((y-.57)/.21)**2)
     radial = ((np.abs(u)**3.15+np.abs(v)**3.15)**(1/3.15)-taper)*w
     radial += .055*np.exp(-((u-.02)/.09)**2)*np.maximum(v,0)**2
     if second:
@@ -109,7 +125,9 @@ def upper_molar(second=False):
     # Mesiobuccal, distobuccal, mesiopalatal, distopalatal cusps and oblique ridge.
     cusps=[(-.51,.51,.49),(.46,.49,.405),(-.41,-.46,.55),
            (.45,-.43,.18 if second else .36)]
-    h=1.39+.07*(u*u+v*v)
+    if name in ('upperThird','primaryUpperMolar1'):
+        cusps.pop()
+    h=(1.23 if primary else 1.39)+.07*(u*u+v*v)
     for a,b,amp in cusps:
         h=h+amp*np.exp(-((u-a)/.46)**2-((v-b)/.46)**2)
     h+=.115*np.exp(-((v-u)/.20)**2-(u*u+v*v)*2)
@@ -119,6 +137,8 @@ def upper_molar(second=False):
     crown = -join(-crown,y-.27,.25)
     t=np.clip((.36-y)/2.54,0,1)
     spread=.56 if second else 1
+    if primary: spread=1.34
+    if name=='upperThird': spread=.13
     root,canals=100,100
     for cx,cz,dx,dz,rx,rz,length in [
         (-.33,0,-.40,0,.353,.40,1.99),
@@ -141,12 +161,14 @@ def upper_molar(second=False):
         horn=horn-np.clip(.14-.19*(y-.73),.031,.14)
         chamber=join(chamber,np.maximum(np.maximum(horn,.60-y),y-.826-amp*.93),.18)
     pulp=np.maximum(join(chamber,np.maximum(canals,y-.60),.16),tooth+.084)
-    save_layers(name,step,y,z,neck,tooth,pulp)
+    if primary:
+        pulp=np.maximum(pulp-.038,tooth+.074)
+    save_layers(name,step,y,z,neck,tooth,pulp,primary)
 
 
-def save_layers(name,step,y,z,neck,tooth,pulp):
+def save_layers(name,step,y,z,neck,tooth,pulp,primary=False):
     # Partition a continuous tooth into four non-overlapping tissues.
-    enamel_limit=tooth+np.clip(.035+.169*(y-neck),.035,.28)
+    enamel_limit=tooth+(.62 if primary else 1)*np.clip(.035+.169*(y-neck),.035,.28)
     enamel=np.maximum.reduce([tooth,-enamel_limit,neck-y])
     cement=np.maximum.reduce([tooth,-tooth-.059,y-neck])
     dentin=np.maximum.reduce([tooth,-enamel,-cement,-pulp])
@@ -162,7 +184,23 @@ def save_layers(name,step,y,z,neck,tooth,pulp):
     Path('public/models/'+name+'.glb').write_bytes(scene.export(file_type='glb',include_normals=True))
     print(name,flush=True)
 
+def additional_teeth():
+    # One representative morphology per class. No patient geometry or laterality.
+    for name,w,d,tip in [
+        ('UpperCentral',.79,.56,.06), ('UpperLateral',.60,.53,.19),
+        ('UpperCanine',.68,.60,.16), ('LowerCentral',.49,.49,.02),
+        ('LowerLateral',.55,.51,.12), ('LowerCanine',.59,.54,.11)]:
+        build('primary'+name,w,d,[(0,tip,2.3 if name.endswith('Canine') else 2.13)],[])
+    divergent=[(-.43,-1.02,2.16),(.42,.91,2.04)]
+    build('primaryLowerMolar1',.99,.78,divergent,[(-.53,-.42,.46),(.43,-.43,.37),(-.55,.45,.5),(.47,.41,.33)])
+    build('primaryLowerMolar2',1.1,.91,divergent,[(-.51,-.46,.48),(.4,-.47,.43),(-.6,.44,.46),(.04,.46,.4),(.63,.39,.28)])
+    build('lowerThird',.99,.94,[(-.36,-.28,1.96),(.36,.33,1.87)],[(-.5,-.51,.45),(.46,-.5,.39),(-.54,.45,.47),(.36,.44,.38)])
+    upper_molar(True,'upperThird')
+    upper_molar(True,'primaryUpperMolar1')
+    upper_molar(False,'primaryUpperMolar2')
+
 if __name__=='__main__':
+    additional_teeth()
     roots=[(-.4,-.78,2.21),(.41,.72,2.04)]
     single=[(0,.12,2.2)]
     build('molar',1.12,.98,roots,[(-.56,-.49,.49),(.38,-.5,.43),(-.61,.46,.44),(.06,.49,.39),(.68,.35,.3)])

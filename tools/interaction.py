@@ -14,7 +14,7 @@ with sync_playwright() as p:
     t.add_init_script("""Object.defineProperty(navigator,'mediaDevices',{value:{getUserMedia:()=>new Promise(()=>{})}})""")
     t.goto(url+'#tooth=canine',wait_until='domcontentloaded')
     t.wait_for_function("!!document.querySelector('#scan').onclick")
-    assert t.inner_text("h1")=="上颌尖牙"
+    assert t.inner_text("h1")=="上颌尖牙" and t.inner_text("#origin")=="牙位 · FDI 13 / 23"
     t.tap('#scan')
     t.wait_for_selector('dialog[open] #pick',timeout=2500)
     assert blocked and t.is_visible('#status')

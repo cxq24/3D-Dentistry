@@ -11,8 +11,19 @@ export function toothKind(fdi) {
         ? "前磨牙"
         : "磨牙";
 }
-export const authorName = (item) =>
-  item.profile?.endsWith("/DundeeDental") ? "邓迪大学牙科学院" : item.author;
+const institutions = new Map(
+  Object.entries({
+    DundeeDental: "邓迪大学牙科学院",
+    anatomy_dundee: "邓迪大学 CAHID",
+    tilt: "邓迪大学医学院",
+    Ritasodontology: "墨尔本大学牙科学院",
+    jabsom: "夏威夷大学约翰·伯恩斯医学院",
+    ubcmedvid: "英属哥伦比亚大学医学院",
+  }),
+);
+const school = (r) => institutions.get(r.profile?.split("/").pop());
+export const isAcademic = (r) => Boolean(school(r));
+export const authorName = (item) => school(item) || item.author;
 const normalize = (s) =>
   s
     .normalize("NFKC")
@@ -40,7 +51,7 @@ function keywords(item) {
   if (kind === "磨牙") tags.push("臼齿 大牙");
   if (title.includes("第三磨牙")) tags.push("智齿 wisdom tooth");
   if (group === "髓腔与根管") tags.push("根管 牙髓 髓室 髓腔 endodontic pulp");
-  if (group === "颞下颌关节") tags.push("TMJ");
+  if (group === "颞下颌关节" || item.topic === "颞下颌关节") tags.push("TMJ");
   if (item.parts) tags.push("牙列 剖切 剖面");
   if (item.extras)
     tags.push(...Object.keys(item.extras), ...Object.values(item.extras));
@@ -68,24 +79,67 @@ function keywords(item) {
 }
 // Local cards group the surface and diagram for one FDI. Shared references
 // remain accessible from each related tooth, but appear once in the online list.
+export function scope(subject, ref) {
+  if (ref.related?.includes(subject.id))
+    return !subject.fdi
+      ? "区域对照 · 展示范围不同"
+      : ref.group === "牙列与印模"
+        ? "牙列背景 · 未单独标出本牙"
+        : "同类示例 · 牙位未确定";
+  if (ref.mirror) return "镜像示意 · 非独立标本";
+  const codes = digits(ref.fdi);
+  if (codes.length > 1) return "左右共用 · FDI " + ref.fdi;
+  return codes.includes(subject.fdi)
+    ? "同牙位 · FDI " + ref.fdi
+    : "对侧同名牙 · FDI " + ref.fdi;
+}
+
 export function buildSubjects(cards, references) {
-  return cards
+  const diagrams = cards.filter((c) => !c.file && !c.parts);
+  const subjects = cards
     .filter((c) => c.file || c.parts)
     .map((card) => ({
       ...card,
       local: card,
       topic: card.file ? "恒牙" : card.topic || "全牙列",
       diagram:
-        card.file &&
-        cards.find(
-          (d) => !d.file && !d.parts && digits(d.fdi).includes(card.fdi),
-        ),
-      refs: references.filter((ref) =>
-        card.file
-          ? digits(ref.fdi).includes(card.fdi)
-          : card.id === "bothArches" && ref.original === "Permanent Dentition",
-      ),
+        card.file && diagrams.find((d) => digits(d.fdi).includes(card.fdi)),
     }));
+  // Keep a distinct FDI selection even where only a shared teaching diagram exists.
+  for (const d of diagrams)
+    for (const fdi of digits(d.fdi)) {
+      if (subjects.some((s) => s.fdi === fdi)) continue;
+      const side = "1458".includes(fdi[0]) ? "右" : "左";
+      subjects.push({
+        ...d,
+        id: "fdi" + fdi,
+        fdi,
+        side: side + "侧",
+        title: d.jaw + side + d.title.slice(2),
+        topic: +fdi[0] > 4 ? "乳牙" : "恒牙",
+        schematic: true,
+        local: d,
+        diagram: d,
+      });
+    }
+  for (const s of subjects) {
+    const direct = references.filter(
+      (r) => s.fdi && digits(r.fdi).includes(s.fdi),
+    );
+    const related = references.filter((r) => r.related?.includes(s.id));
+    // Only use a contralateral example when no institutional record specifies this side.
+    if (s.fdi && !direct.some(isAcademic)) {
+      const opposite =
+        String({ 1: 2, 2: 1, 3: 4, 4: 3, 5: 6, 6: 5, 7: 8, 8: 7 }[s.fdi[0]]) +
+        s.fdi[1];
+      direct.push(
+        ...references.filter((r) => isAcademic(r) && r.fdi === opposite),
+      );
+    }
+    s.refs = [...direct, ...related];
+    s.academic = s.refs.filter(isAcademic);
+  }
+  return subjects.sort((a, b) => (a.fdi || "99").localeCompare(b.fdi || "99"));
 }
 
 export function createCatalog(
@@ -100,6 +154,7 @@ export function createCatalog(
   const topics = {
     local: [
       "恒牙",
+      "乳牙",
       "切牙",
       "尖牙",
       "前磨牙",
@@ -109,6 +164,11 @@ export function createCatalog(
       "咬合关系",
       "牙龈",
       "颌骨",
+      "颌面骨",
+      "颞下颌关节",
+      "口底与舌",
+      "舌骨上肌",
+      "唾液腺",
       "可分层",
     ],
     online: [
@@ -120,11 +180,18 @@ export function createCatalog(
       "颌面骨与口腔",
       "颞下颌关节",
       "肌肉",
+      "口底与舌",
+      "唾液腺",
+      "发育与磨耗",
     ],
   };
   const fields = [
     ["jaw", "上下颌", ["上颌", "下颌"]],
-    ["kind", "全部牙类", ["切牙", "尖牙", "前磨牙", "磨牙", "牙列"]],
+    [
+      "kind",
+      "全部牙类",
+      ["切牙", "尖牙", "前磨牙", "磨牙", "牙列", "区域解剖"],
+    ],
     ["side", "左右侧", ["左侧", "右侧"]],
   ];
   host.innerHTML = `
@@ -159,7 +226,7 @@ export function createCatalog(
   function record(item, subject, options) {
     const button = document.createElement("button");
     button.dataset.id = item.id;
-    const image = item.local || item.license === "by";
+    const image = item.local || (item.license === "by" && !item.mirror);
     button.innerHTML =
       (image ? '<img alt="">' : '<i data-lucide="book-open"></i>') +
       "<div><b>" +
@@ -179,9 +246,7 @@ export function createCatalog(
       ]),
     ),
     online: references.map((ref) => {
-      const related = subjects.filter((s) => s.refs.includes(ref));
-      const subject =
-        related.length === 1 ? related[0] : { ...ref, refs: [ref] };
+      const subject = { ...ref, refs: [ref] };
       const item = {
         ...ref,
         id: "ref-" + ref.uid,
@@ -264,7 +329,8 @@ export function createCatalog(
         button.hidden = !first;
         if (!first) continue;
         const img = button.querySelector("img");
-        if (img && !img.hasAttribute("src")) img.src = thumb(item.id);
+        if (img && !img.hasAttribute("src"))
+          img.src = thumb(item.schematic ? item.diagram.id : item.id);
         button.querySelector("em").textContent =
           first.kind === "ref"
             ? item.fdi
@@ -273,7 +339,9 @@ export function createCatalog(
             : first.kind === "diagram"
               ? "分层示意"
               : item.diagram
-                ? "外形 · 剖面"
+                ? item.schematic
+                  ? "外形 · 剖面示意"
+                  : "外形 · 剖面"
                 : "外形 · 剖切";
         button.onclick = () => choose(subject, first);
       }

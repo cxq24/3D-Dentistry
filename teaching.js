@@ -75,6 +75,7 @@ export const tissueNotes = {
 };
 export function lesson(item) {
   const { fdi, title, kind, group } = item;
+  if (item.note) return item.note;
   if (structures[title]) return structures[title];
   if (item.topic === "分区观察")
     return item.jaw === "上颌"
@@ -100,5 +101,7 @@ export const functionFor = (kind) =>
     尖牙: "牙尖有助于撕裂食物，部分咬合关系中参与侧方引导。",
     前磨牙: "参与撕裂和压碎食物，是前牙与磨牙之间的过渡。",
     磨牙: "宽大的咬合面参与压碎和研磨食物。",
+    区域解剖:
+      "着色结构为本节观察重点。剖切仅显示表面网格的截断位置，不能辨认内部组织分层。",
     牙列: "牙齿的排列与邻接共同影响咀嚼和咬合。",
   })[kind];

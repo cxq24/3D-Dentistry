@@ -128,13 +128,14 @@ export function buildSubjects(cards, references) {
     );
     const related = references.filter((r) => r.related?.includes(s.id));
     // Only use a contralateral example when no institutional record specifies this side.
-    if (s.fdi && !direct.some(isAcademic)) {
-      const opposite =
+    if (s.fdi) {
+      s.opposite =
         String({ 1: 2, 2: 1, 3: 4, 4: 3, 5: 6, 6: 5, 7: 8, 8: 7 }[s.fdi[0]]) +
         s.fdi[1];
-      direct.push(
-        ...references.filter((r) => isAcademic(r) && r.fdi === opposite),
-      );
+      if (!direct.some(isAcademic))
+        direct.push(
+          ...references.filter((r) => isAcademic(r) && r.fdi === s.opposite),
+        );
     }
     s.refs = [...direct, ...related];
     s.academic = s.refs.filter(isAcademic);

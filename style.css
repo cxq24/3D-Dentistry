@@ -1869,6 +1869,7 @@ dialog.lessonCards {
   overflow-y: auto;
 }
 #resourceChoices button {
+  display: block;
   text-align: left;
   flex: 1 1 230px;
   white-space: normal;
@@ -1876,6 +1877,7 @@ dialog.lessonCards {
   padding: 8px 12px;
 }
 #resourceChoices small {
+  width: fit-content;
   display: block;
   margin-top: 4px;
 }
@@ -1898,7 +1900,13 @@ dialog.lessonCards {
 #compareLocal select {
   min-width: 0;
   max-width: 100%;
-  flex: 1 1 180px;
+  flex: 1 1 100%;
+  padding: 6px 8px;
+  font-size: 14px;
+  border: 1px solid #bdd8da;
+  border-radius: 8px;
+  background: white;
+  color: #24465b;
 }
 #compareLocal button {
   flex: 1 0 auto;

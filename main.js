@@ -133,6 +133,11 @@ function annotate() {
       [-0.67 * w, 1.7, 0],
       [-0.6 * w, 1.6, 0.37],
       [-0.35 * w, 1.75, 0.3],
+      [-0.7 * w, 1.42, 0],
+      [-0.52 * w, 1.58, 0],
+      [-0.36 * w, 1.72, 0],
+      [-0.25 * w, 1.76, 0],
+      [-0.5 * w, 1.44, 0],
     ],
     dentin: [
       [0.64 * w, 0.84, 0],
@@ -539,14 +544,7 @@ function showDetails(id) {
       () => openReference(s),
       false,
     );
-  const paired = subjects.find(
-    (o) =>
-      o.fdi &&
-      s.fdi &&
-      o.id !== s.id &&
-      o.jaw === s.jaw &&
-      o.fdi[1] === s.fdi[1],
-  );
+  const paired = s.opposite && subjects.find((o) => o.fdi === s.opposite);
   $("#lesson").innerHTML =
     '<div class="lessonTitle"><b>观察要点</b>' +
     (paired
@@ -559,7 +557,9 @@ function showDetails(id) {
       ? " 此剖面经过两条颊根，腭根位于后方。旋转模型观察三根，根管数量仅作示意。"
       : "") +
     "</p>";
-  if (paired) $("#opposite").onclick = () => select(paired.local.i, paired);
+  if (paired)
+    $("#opposite").onclick = () =>
+      select((diagram && state.cut ? paired.diagram : paired.local).i, paired);
   const note = diagram
     ? id === "incisor"
       ? "外形参考 21，内部组织为本站示意，左右共用。"

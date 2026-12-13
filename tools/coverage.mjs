@@ -64,6 +64,16 @@ let out = `# 牙位、模型与资料对照表
 `;
 for (const s of subjects) {
   assert(s.local && (s.parts?.length || s.diagram) && s.academic.length, s.id);
+  if (s.fdi) {
+    const other = subjects.find((o) => o.fdi === s.opposite);
+    assert(
+      other &&
+        other.opposite === s.fdi &&
+        other !== s &&
+        other.diagram === s.diagram,
+      s.id,
+    );
+  }
   assert.equal(new Set(s.refs).size, s.refs.length);
   const list = (rs) =>
     rs

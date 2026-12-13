@@ -162,6 +162,12 @@ with sync_playwright() as p:
     t.tap('#related button:text("看外形")')
     loaded()
     assert not t.is_checked('#cut')
+    t.tap('#opposite')
+    loaded()
+    assert t.inner_text('#origin')=='牙位 · FDI 72'
+    t.tap('#opposite')
+    loaded()
+    assert t.inner_text('#origin')=='牙位 · FDI 82'
     t.tap('#related button:text("院校参考")')
     assert '对侧同名牙' in t.inner_text('#resourceChoices')
     t.tap('#close')

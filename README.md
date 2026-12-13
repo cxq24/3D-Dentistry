@@ -1,10 +1,10 @@
-# 齿境 3D
+# 齿镜 3D
 
 手机和桌面浏览器的口腔解剖教学图谱。需要 WebGL 2。无需账号。模型库默认显示 100 个本地主题，包含 52 个牙位和 48 个组合视图。26 个分层示意覆盖 32 个恒牙和 20 个乳牙牙位。另有 248 份联网参考，可从同一入口切换。摄像头可实时匹配指定教材图并叠加已有模型。模型未经临床精度验证，仅供教学观察。
 
 [进入课堂](https://dentistry-atlas.pages.dev/) · [上颌左中切牙 FDI 21](https://dentistry-atlas.pages.dev/#tooth=fdi21) · [中切牙分层示意](https://dentistry-atlas.pages.dev/#tooth=incisor) · [上下颌恒牙列](https://dentistry-atlas.pages.dev/#tooth=bothArches)
 
-[下载带课堂二维码的 PNG 海报](https://dentistry-atlas.pages.dev/posters/Dentistry-3D.png) · [仓库原图](public/posters/Dentistry-3D.png) · [牙位、模型与资料对照表](COVERAGE.md)
+[下载带课堂二维码的 PNG 海报](https://dentistry-atlas.pages.dev/posters/Dentistry-3D.png) · [下载 A4 海报 PDF](https://dentistry-atlas.pages.dev/posters/Dentistry-3D-A4.pdf) · [仓库原图](public/posters/Dentistry-3D.png) · [牙位、模型与资料对照表](COVERAGE.md)
 
 ## 项目背景
 

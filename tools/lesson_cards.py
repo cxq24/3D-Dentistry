@@ -25,7 +25,7 @@ with sync_playwright() as p:
           const text=(s,size,x,y,color=navy)=>{
             c.font='bold '+size+'px Arial, sans-serif';c.fillStyle=color;c.fillText(s,x,y);
           }
-          text("齿境   /   "+item.en,23,32,54);
+          text("齿镜   /   "+item.en,23,32,54);
           text("0"+(i+1),24,653,54,accent);
           c.fillStyle=navy;c.fillRect(30,78,660,391);
           // Distributed non-repeating features also distinguish similarly shaped teeth.

@@ -25,6 +25,7 @@ with sync_playwright() as p:
         t.wait_for_selector("#status[hidden]",state="attached")
         t.wait_for_function('Array.from(document.images).every(img=>img.complete&&img.naturalWidth>0)')
     loaded()
+    assert t.title().startswith("齿镜 3D") and "".join(t.inner_text(".brand").split())=="齿镜3D"
     assert t.locator("#tags button:visible").count()>=3
     t.screenshot(path="artifacts/desktop.png")
     print("Loaded desktop")
@@ -58,6 +59,7 @@ with sync_playwright() as p:
     t.pdf(path="artifacts/cards.pdf",format="A4",print_background=True)
     t.click("#close")
     t.click("#share")
+    assert t.get_attribute("#content a[download]", "download")=="齿镜3D.png"
     qr=t.locator("#content img").get_attribute("src")
     assert len(qr)>1000
     t.click("#close")

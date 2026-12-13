@@ -724,7 +724,7 @@ $("#share").onclick = async () => {
     "课堂二维码",
     '<img width="300" alt="课堂二维码" src="' +
       image +
-      '"><p>学生使用手机扫码即可打开图谱</p><a download="齿境3D.png" href="' +
+      '"><p>学生使用手机扫码即可打开图谱</p><a download="齿镜3D.png" href="' +
       image +
       '">下载二维码</a>',
   );
@@ -735,7 +735,7 @@ function examples() {
     "课堂图卡",
     `<div class="cardMenu"><button id="toCodes">二维码图卡</button><button id="scanCards" class="primary">开始扫描</button></div>
  <p>将下图投影或打印。学生打开「扫描 3D → 实时匹配」，对准一张完整图卡。点击图片可以单独放大。</p>
- <div id="targetSheet">${lessons.map((l) => '<button title="' + l.name + '"><img src="' + (globalThis.dentalFiles?.["lessons/" + l.id + ".webp"] || "/lessons/" + l.id + ".webp") + '" alt="' + l.name + '"></button>').join("")}</div>
+ <div id="targetSheet">${lessons.map((l) => '<button title="' + l.name + '"><img src="' + (globalThis.dentalFiles?.["lessons/" + l.id + ".webp"] || "/lessons/" + l.id + ".webp?v=2") + '" alt="' + l.name + '"></button>').join("")}</div>
  <p class="credits">BodyParts3D, © The Database Center for Life Science · CC BY 4.0 · 模型经调整方向、缩放及渲染</p>
  <button id="print" class="primary">打印或存为 PDF</button>`,
   );

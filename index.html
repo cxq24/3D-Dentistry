@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width,initial-scale=1,viewport-fit=cover"
+    />
+    <meta name="theme-color" content="#ffffff" />
+    <link rel="icon" href="data:," />
+    <title>齿境 3D · 口腔解剖交互图谱</title>
+    <link rel="stylesheet" href="/style.css" />
+  </head>
+  <body>
+    <header>
+      <nav>
+        <div class="brand">
+          <svg viewBox="0 0 40 40">
+            <path
+              d="M20 8C16 6 10 4 7 10S9 21 10 27s3 9 5 6 2-11 5-11 3 8 5 11 4 0 5-6 6-11 3-17-9-4-13-2Z"
+            />
+            <path d="M14 12q4 3 8 2" /></svg
+          >齿境 <b>3D</b>
+        </div>
+        <div class="sub">口腔解剖交互图谱</div>
+        <button id="scan"><i data-lucide="scan-line"></i>拍照转 3D</button>
+        <button id="share" class="primary">
+          <i data-lucide="qr-code"></i>课堂二维码
+        </button>
+      </nav>
+    </header>
+    <main>
+      <section id="stage">
+        <div id="scene"></div>
+        <img id="poster" alt="" src="/molar.webp" fetchpriority="high" />
+        <div id="shadow"></div>
+        <svg id="leaders"></svg>
+        <div id="tags"></div>
+        <div class="heading">
+          <h1></h1>
+          <button id="browse" aria-label="前往模型库">
+            <i data-lucide="chevron-right"></i>
+          </button>
+          <div id="english"></div>
+          <span id="origin"></span>
+        </div>
+        <div class="corner">
+          <button id="labels" aria-label="结构标注">
+            <i data-lucide="tags"></i><span>标注</span></button
+          ><button id="expand" aria-label="进入清屏展示" title="清屏展示">
+            <i data-lucide="maximize"></i><strong>清屏</strong>
+          </button>
+        </div>
+        <div id="status" role="status">加载三维模型…</div>
+        <button id="retry" hidden>重新加载</button>
+        <div id="focusTip">轻触画面唤出工具栏 · 双指缩放</div>
+        <div class="views">
+          <button id="crown" title="牙冠顶视图">
+            <i data-lucide="axis-3d"></i>冠面
+          </button>
+          <button id="side" title="侧视图">
+            <i data-lucide="panel-right"></i>侧面
+          </button>
+        </div>
+        <div id="focusOptions">
+          <button id="focusCut">完整外形</button>
+          <button id="focusStyle">教材风格</button>
+        </div>
+        <div class="bar">
+          <button id="minus" title="缩小"><i data-lucide="minus"></i></button>
+          <span id="scale">100%</span
+          ><button id="plus" title="放大"><i data-lucide="plus"></i></button>
+          <em></em
+          ><button id="spin" title="自动旋转">
+            <i data-lucide="rotate-3d"></i>
+          </button>
+          <button id="reset" title="重置视角">
+            <i data-lucide="rotate-ccw"></i>
+          </button>
+        </div>
+        <div class="hint">
+          <i data-lucide="move"></i> 拖动旋转 · 双指缩放和平移
+        </div>
+      </section>
+      <aside>
+        <h2><i data-lucide="sliders-horizontal"></i>显示设置</h2>
+        <div class="modes">
+          <button id="real"><i data-lucide="box"></i>写实风格</button
+          ><button id="study"><i data-lucide="book-open"></i>教材风格</button>
+        </div>
+        <section id="atlasInfo" hidden>
+          <div id="atlasDetail"></div>
+          <label id="surfacePicker"
+            >牙体表面颜色<input type="color" id="surfaceColor" value="#fffcf0"
+          /></label>
+        </section>
+        <label class="switch"
+          >纵剖面展示<input type="checkbox" id="cut" checked
+        /></label>
+        <hr />
+        <div class="row">
+          <h2><i data-lucide="layers"></i>组织图层</h2>
+          <button id="restore"><i data-lucide="rotate-ccw"></i>恢复默认</button>
+        </div>
+        <div id="layers"></div>
+        <div id="related"></div>
+        <button id="extra">
+          <i data-lucide="boxes"></i>拓展模型 · Sketchfab <small>63</small
+          ><i data-lucide="chevron-right"></i>
+        </button>
+      </aside>
+      <section class="library">
+        <div class="row">
+          <h2><i data-lucide="layout-grid"></i>模型库 <small>43</small></h2>
+          <button id="cards">
+            <i data-lucide="images"></i>配套图卡<i
+              data-lucide="chevron-right"
+            ></i>
+          </button>
+        </div>
+        <div id="libraryTools" class="catalogTools"></div>
+        <div id="gallery"></div>
+      </section>
+      <footer>
+        模型仅供教学观察，不用于临床诊断或精确测量。外形图谱已转换格式、调整显示方向与比例。<br />
+        <a
+          href="https://dbarchive.biosciencedbc.jp/data/bodyparts3d/LATEST/README_e.html"
+          target="_blank"
+          rel="noopener"
+          >BodyParts3D</a
+        >, © The Database Center for Life Science licensed under
+        <a
+          href="https://creativecommons.org/licenses/by/4.0/"
+          target="_blank"
+          rel="noopener"
+          >CC Attribution 4.0 International</a
+        >
+      </footer>
+    </main>
+    <dialog>
+      <div class="row">
+        <h2 id="title"></h2>
+        <button id="close" aria-label="关闭"><i data-lucide="x"></i></button>
+      </div>
+      <div id="content"></div>
+    </dialog>
+    <script type="module" src="/main.js"></script>
+  </body>
+</html>

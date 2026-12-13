@@ -103,6 +103,8 @@ const diagrams = [
     "15 / 25",
     0.84,
   ],
+  ["upperMolar", "上颌第一磨牙", "Maxillary first molar", "16 / 26", 0.97],
+  ["upperMolar2", "上颌第二磨牙", "Maxillary second molar", "17 / 27", 0.89],
 ];
 const models = [
   ...diagrams,
@@ -143,7 +145,13 @@ function annotate() {
   const width = stage.clientWidth,
     height = stage.clientHeight;
   const w = models[index][4],
-    dual = [0, 3, 5].includes(index);
+    dual = [
+      "molar",
+      "premolar",
+      "molar2",
+      "upperMolar",
+      "upperMolar2",
+    ].includes(models[index][0]);
   const positions = {
     enamel: [
       [-0.91 * w, 1.32, 0],
@@ -254,6 +262,8 @@ function paint() {
 function palette(study) {
   state.study = study;
   state.surfaceColor = tissues.enamel[study ? 3 : 2];
+  state.supportColor = supportDefault();
+  $("#supportColor").value = state.supportColor;
   $("#surfaceColor").value = state.surfaceColor;
   for (const k of keys) state.colors[k] = tissues[k][study ? 3 : 2];
   paint();
@@ -329,6 +339,11 @@ async function select(i, subject) {
   Array.from($("#gallery").children).forEach((b) =>
     press(b, b.dataset.id === selectedSubject.id),
   );
+  state.section = false;
+  state.depth = 0;
+  $("#depthPlane").value = 0;
+  state.supportColor = supportDefault();
+  $("#supportColor").value = state.supportColor;
   showDetails(id);
   $("#poster").src = thumb(id);
   $("#poster").hidden = false;
@@ -442,6 +457,24 @@ $("#surfaceColor").oninput = (e) => {
   state.surfaceColor = e.target.value;
   paint();
 };
+function supportDefault() {
+  const gum = selectedSubject?.topic === "牙龈";
+  return gum
+    ? state.study
+      ? "#ec7191"
+      : "#d17178"
+    : state.study
+      ? "#dab585"
+      : "#cfbc9d";
+}
+$("#supportColor").oninput = (e) => {
+  state.supportColor = e.target.value;
+  paint();
+};
+$("#depthPlane").oninput = (e) => {
+  state.depth = +e.target.value;
+  paint();
+};
 function setCut(value) {
   state.cut = value;
   $("#cut").checked = value;
@@ -452,10 +485,35 @@ function showDetails(id) {
     diagram = !item;
   const source = diagram
     ? "分层示意 · " + cards[index].fdi
-    : "外形观察" + (item.fdi ? " · FDI " + item.fdi : "");
+    : state.section
+      ? "几何剖切 · 表面模型"
+      : "外形观察" + (item.fdi ? " · FDI " + item.fdi : "");
   $("#origin").textContent = source;
   $("aside").classList.toggle("surfaceMode", !!item);
   $("#atlasInfo").hidden = diagram;
+  $("#sectionTools").hidden = !state.section;
+  $("#supportPicker").hidden =
+    !item?.extras || !Object.keys(item.extras).length;
+  $("#supportPicker span").textContent =
+    s.topic === "牙龈" ? "牙龈颜色" : "颌骨颜色";
+  $("#partPicker").hidden = !item?.parts;
+  if (item?.parts) {
+    const choice = $("#partChoice");
+    const teeth = subjects.filter(
+      (o) => item.parts.includes(o.fdi) && o.diagram,
+    );
+    choice.replaceChildren(
+      new Option("选择牙位", ""),
+      ...teeth.map((o) => new Option(o.fdi + " · " + o.title, o.id)),
+    );
+    choice.onchange = () => {
+      const tooth = teeth.find((o) => o.id === choice.value);
+      if (!tooth) return;
+      setCut(true);
+      select(tooth.diagram.i, tooth);
+      window.scrollTo(0, 0);
+    };
+  }
   $("#labels").hidden = !!item?.parts;
   $("#focusCut").hidden = !diagram;
   const related = $("#related");
@@ -467,7 +525,15 @@ function showDetails(id) {
     press(b, active);
     related.append(b);
   }
-  if (s.local) viewTab("看外形", () => select(s.local.i, s), !!item);
+  if (item?.parts) {
+    const toggleSection = (active) => {
+      state.section = active;
+      showDetails(id);
+      paint();
+    };
+    viewTab("看外形", () => toggleSection(false), !state.section);
+    viewTab("看剖面", () => toggleSection(true), state.section);
+  } else if (s.local) viewTab("看外形", () => select(s.local.i, s), !!item);
   if (s.diagram)
     viewTab(
       "看剖面",
@@ -494,6 +560,9 @@ function showDetails(id) {
       : "") +
     "</div><p>" +
     lesson(s) +
+    (diagram && (id === "upperMolar" || id === "upperMolar2")
+      ? " 此剖面经过两条颊根，腭根位于后方。旋转模型观察三根，根管数量仅作示意。"
+      : "") +
     "</p>";
   if (paired) $("#opposite").onclick = () => select(paired.i, paired);
   const note = diagram
@@ -504,14 +573,20 @@ function showDetails(id) {
       databaseURL +
       '">BodyParts3D 4.0 ↗</a> · ' +
       (item.parts
-        ? item.parts.length + " 颗恒牙，不含第三磨牙。"
+        ? item.parts.length +
+          " 颗恒牙，不含第三磨牙。" +
+          Object.entries(item.extras || {})
+            .map(([file, fma]) => fma + " · " + file)
+            .join("、")
         : item.fma + " · " + item.file + "。表面网格已简化。");
   $("#atlasDetail").textContent = item?.file
     ? "牙冠负责切咬或咀嚼，牙根通过牙周组织获得支持。"
     : "";
   $("#explanation").innerHTML =
     "<p>" +
-    functionFor(s.kind) +
+    (s.topic === "咬合关系"
+      ? "仅展示数据库中上下牙齿的相对位置，不能用于判断真实咬合接触或测量间隙。"
+      : functionFor(s.kind)) +
     "</p>" +
     (item?.parts
       ? ""
@@ -714,7 +789,9 @@ async function printCodes() {
   }
   open(
     "配套图卡",
-    '<p>下列图卡对应本站 12 个分层示意模型。也可在本站使用「扫描 3D → 扫图卡码」。</p><div id="sheet">' +
+    "<p>下列图卡对应本站 " +
+      diagrams.length +
+      ' 个分层示意模型。也可在本站使用「扫描 3D → 扫图卡码」。</p><div id="sheet">' +
       cells.join("") +
       '</div><button class="primary" id="print">打印或存为 PDF</button>',
   );

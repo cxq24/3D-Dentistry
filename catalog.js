@@ -41,6 +41,14 @@ function keywords(item) {
   if (title.includes("第三磨牙")) tags.push("智齿 wisdom tooth");
   if (group === "髓腔与根管") tags.push("根管 牙髓 髓室 髓腔 endodontic pulp");
   if (group === "颞下颌关节") tags.push("TMJ");
+  if (item.parts) tags.push("牙列 剖切 剖面");
+  if (item.extras)
+    tags.push(...Object.keys(item.extras), ...Object.values(item.extras));
+  if (item.topic === "颌骨") {
+    tags.push("颌面骨 jaw");
+    if (jaw !== "上颌") tags.push("mandible 下颌骨");
+    if (jaw !== "下颌") tags.push("maxilla 上颌骨");
+  }
   if (group === "分层示意") tags.push("纵剖面 牙釉质 牙本质 牙髓 牙骨质");
   if (fdi) {
     tags.push(+fdi[0] > 4 ? "乳牙 primary deciduous" : "恒牙 permanent");
@@ -66,7 +74,7 @@ export function buildSubjects(cards, references) {
     .map((card) => ({
       ...card,
       local: card,
-      topic: card.file ? "恒牙" : "牙列与印模",
+      topic: card.file ? "恒牙" : card.topic || "全牙列",
       diagram:
         card.file &&
         cards.find(
@@ -90,7 +98,19 @@ export function createCatalog(
   choose,
 ) {
   const topics = {
-    local: ["恒牙", "牙列与印模", "可分层"],
+    local: [
+      "恒牙",
+      "切牙",
+      "尖牙",
+      "前磨牙",
+      "磨牙",
+      "全牙列",
+      "分区观察",
+      "咬合关系",
+      "牙龈",
+      "颌骨",
+      "可分层",
+    ],
     online: [
       "恒牙",
       "乳牙",
@@ -112,7 +132,7 @@ export function createCatalog(
       <button data-source="local" aria-controls="gallery"><i data-lucide="box"></i>本地模型<small></small></button>
       <button data-source="online" aria-controls="gallery"><i data-lucide="globe"></i>联网参考<small></small></button>
     </div>
-    <div class="searchRow"><label class="queryBar"><i data-lucide="search"></i><input id="librarySearch" type="search" autocomplete="off" aria-label="搜索模型库" placeholder="搜牙位或名称，如 21、牙髓、TMJ"></label><button class="clearFilters">重置</button></div>
+    <form class="searchRow" role="search"><label class="queryBar"><i data-lucide="search"></i><input id="librarySearch" type="search" enterkeyhint="search" autocomplete="off" aria-label="搜索模型库" placeholder="搜名称或牙位，如 21"></label><button class="primary" type="submit" id="searchButton">搜索</button><button type="button" class="clearFilters">重置</button></form>
     <div class="facets"></div><div id="types" role="group" aria-label="教学专题"></div>
     <div class="resultCount" role="status"></div>`;
   const input = host.querySelector("input");
@@ -196,12 +216,9 @@ export function createCatalog(
     refresh();
   }
 
+  let query = "";
   function update() {
-    const terms = input.value
-      .trim()
-      .split(/\s+/)
-      .map(normalize)
-      .filter(Boolean);
+    const terms = query.trim().split(/\s+/).map(normalize).filter(Boolean);
     const { jaw, kind, side } = Object.fromEntries(
       filters.map((el) => [el.dataset.field, el.value]),
     );
@@ -213,11 +230,17 @@ export function createCatalog(
         codes = codes.filter(
           (code) => ("1458".includes(code[0]) ? "右侧" : "左侧") === side,
         );
-        if (!codes.length) return;
+        if (!codes.length && item.side !== side) return;
       }
       // Switching sources retains shared filters, but clears a source-only topic.
       const selected = topics[category].includes(topic) ? topic : "";
-      if (selected && selected !== "可分层" && item.topic !== selected) return;
+      if (
+        selected &&
+        selected !== "可分层" &&
+        item.topic !== selected &&
+        item.kind !== selected
+      )
+        return;
       return resources.find((r) => {
         if (selected === "可分层" && r.kind !== "diagram") return false;
         return terms.every((q) => {
@@ -251,7 +274,7 @@ export function createCatalog(
               ? "分层示意"
               : item.diagram
                 ? "外形 · 剖面"
-                : "外形";
+                : "外形 · 剖切";
         button.onclick = () => choose(subject, first);
       }
       tab.querySelector("small").textContent = totals[category];
@@ -280,10 +303,15 @@ export function createCatalog(
   function clear() {
     filters.forEach((el) => (el.value = ""));
     topic = "";
-    input.value = "";
+    query = input.value = "";
     update();
   }
-  input.oninput = update;
+  host.querySelector(".searchRow").onsubmit = (e) => {
+    e.preventDefault();
+    query = input.value.trim();
+    input.blur();
+    update();
+  };
   host.querySelector(".clearFilters").onclick = clear;
   switches.forEach((b) => (b.onclick = () => setSource(b.dataset.source)));
   setSource("local");

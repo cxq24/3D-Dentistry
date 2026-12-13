@@ -1774,3 +1774,85 @@ dialog.lessonCards {
     padding: 0 2px;
   }
 }
+#sectionTools {
+  width: 100%;
+  background: #f0f7f7;
+  color: #365565;
+  border-radius: 12px;
+  padding: 12px;
+  margin-bottom: 10px;
+  font-size: 14px;
+}
+#sectionTools p {
+  margin: 6px 0 0;
+  line-height: 1.55;
+  font-size: 13px;
+}
+#sectionTools label,
+#supportPicker,
+#partPicker {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+#depthPlane {
+  min-width: 0;
+  flex: 1;
+  accent-color: var(--accent);
+}
+#supportPicker,
+#partPicker {
+  margin-top: 9px;
+}
+#supportColor {
+  width: 46px;
+  height: 32px;
+  padding: 0;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  cursor: pointer;
+}
+#partChoice {
+  max-width: 73%;
+  min-height: 38px;
+  background: white;
+  color: #285564;
+  border: 1px solid #cbdce1;
+  border-radius: 8px;
+  font: inherit;
+}
+#searchButton {
+  min-height: 43px;
+}
+@media (max-width: 420px) {
+  #searchButton {
+    padding: 0 12px;
+  }
+  #libraryTools .searchRow {
+    gap: 5px;
+  }
+  #libraryTools .queryBar {
+    padding: 0 7px;
+    gap: 4px;
+  }
+}
+@media print {
+  #sheet img {
+    width: 88px;
+  }
+  #sheet > div {
+    font-size: 12px;
+  }
+}
+
+@media (max-width: 480px) {
+  #libraryTools:has([data-source="local"][aria-pressed="true"]) #types {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 5px;
+  }
+  #libraryTools #types button {
+    padding: 0 3px;
+  }
+}

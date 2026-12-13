@@ -21,11 +21,13 @@ meshes = {}
 root=Path(sys.argv[1])
 archive=ZipFile(root) if root.is_file() else None
 
-def export(key, parts, yaw=0, upright=False):
+def export(key, parts, yaw=0, upright=False, extras=()):
     # Source coordinates are patient-left, posterior, superior. Keep anatomical sides.
     scene=trimesh.Scene()
     for fdi in parts:
         scene.add_geometry(meshes[fdi].copy(),node_name='fdi'+fdi,geom_name='fdi'+fdi)
+    for key_id in extras:
+        scene.add_geometry(meshes[key_id].copy(),node_name=key_id,geom_name=key_id)
     def rotate(deg,axis):
         scene.apply_transform(trimesh.transformations.rotation_matrix(np.deg2rad(deg),axis))
     rotate(-90,[1,0,0])
@@ -66,4 +68,44 @@ for key,title,en,jaw,qs in [('upperArch','上颌恒牙列','Maxillary arch','上
     ids=[s for s in meshes if s[0] in qs]
     export(key,ids)
     catalog.append(dict(id=key,title=title,english=en,fdi='',jaw=jaw,kind='牙列',parts=ids))
+
+# Keep the original right/left coordinate system and inter-structure positions.
+structures = {
+    'FJ1252': ('FMA59763','Gingiva of upper jaw'),
+    'FJ1253': ('FMA59764','Gingiva of lower jaw'),
+    'FJ3269': ('FMA53650','Left maxilla'),
+    'FJ3375': ('FMA53649','Right maxilla'),
+    'FJ3289': ('FMA52748','Mandible'),
+}
+for code,(fma,name) in structures.items():
+    filename = code+'.obj'
+    raw = archive.read('isa_BP3D_4.0_obj_99/'+filename) if archive else (root/filename).read_bytes()
+    header=raw[:600].decode().splitlines()
+    assert all('# '+key+' : '+value in header for key,value in [
+        ('File ID',code), ('Concept ID',fma), ('English name',name)])
+    meshes[code]=trimesh.load(BytesIO(raw),file_type='obj',process=False)
+
+def group(key,title,en,category,quadrants,positions='1234567',extras=(),yaw=0):
+    ids=[q+n for q in quadrants for n in positions]
+    export(key,ids,yaw=yaw,extras=extras)
+    jaw='上颌' if set(quadrants)<=set('12') else '下颌' if set(quadrants)<=set('34') else ''
+    side='右侧' if set(quadrants)<=set('14') else '左侧' if set(quadrants)<=set('23') else ''
+    catalog.append(dict(id=key,title=title,english=en,fdi='',jaw=jaw,side=side,
+                        kind='牙列',topic=category,parts=ids,
+                        extras={k:structures[k][0] for k in extras}))
+
+for level,prefix,qs in [('upper','上颌','12'), ('lower','下颌','34'), ('both','上下颌','1234')]:
+    gums={'upper':['FJ1252'],'lower':['FJ1253'],'both':['FJ1252','FJ1253']}[level]
+    bone={'upper':['FJ3269','FJ3375'],'lower':['FJ3289'],'both':['FJ3269','FJ3375','FJ3289']}[level]
+    group(level+'ArchGum',prefix+'牙龈与牙列',level.title()+' gingiva and dentition','牙龈',qs,extras=gums)
+    group(level+'ArchBone',prefix+'骨与牙列',level.title()+' jaw and dentition','颌骨',qs,extras=bone)
+    if level!='both':
+        group(level+'ArchFront',prefix+'前牙区',level.title()+' anterior teeth','分区观察',qs,'123')
+        for q in qs:
+            side='Right' if q in '14' else 'Left'
+            group(level+'Arch'+side,prefix+('右' if side=='Right' else '左')+'后牙区',
+                  level.title()+' '+side.lower()+' posterior teeth','分区观察',q,'4567',yaw=72 if q in '14' else -72)
+group('frontArchPair','前牙咬合关系','Anterior occlusion','咬合关系','1234','123')
+group('rightArchPair','右后牙咬合关系','Right posterior occlusion','咬合关系','14','4567',yaw=72)
+group('leftArchPair','左后牙咬合关系','Left posterior occlusion','咬合关系','23','4567',yaw=-72)
 Path('atlas.json').write_text(json.dumps(catalog,ensure_ascii=False,indent=2)+'\n')

@@ -392,5 +392,384 @@
       "46",
       "47"
     ]
+  },
+  {
+    "id": "upperArchGum",
+    "title": "上颌牙龈与牙列",
+    "english": "Upper gingiva and dentition",
+    "fdi": "",
+    "jaw": "上颌",
+    "side": "",
+    "kind": "牙列",
+    "topic": "牙龈",
+    "parts": [
+      "11",
+      "12",
+      "13",
+      "14",
+      "15",
+      "16",
+      "17",
+      "21",
+      "22",
+      "23",
+      "24",
+      "25",
+      "26",
+      "27"
+    ],
+    "extras": {
+      "FJ1252": "FMA59763"
+    }
+  },
+  {
+    "id": "upperArchBone",
+    "title": "上颌骨与牙列",
+    "english": "Upper jaw and dentition",
+    "fdi": "",
+    "jaw": "上颌",
+    "side": "",
+    "kind": "牙列",
+    "topic": "颌骨",
+    "parts": [
+      "11",
+      "12",
+      "13",
+      "14",
+      "15",
+      "16",
+      "17",
+      "21",
+      "22",
+      "23",
+      "24",
+      "25",
+      "26",
+      "27"
+    ],
+    "extras": {
+      "FJ3269": "FMA53650",
+      "FJ3375": "FMA53649"
+    }
+  },
+  {
+    "id": "upperArchFront",
+    "title": "上颌前牙区",
+    "english": "Upper anterior teeth",
+    "fdi": "",
+    "jaw": "上颌",
+    "side": "",
+    "kind": "牙列",
+    "topic": "分区观察",
+    "parts": [
+      "11",
+      "12",
+      "13",
+      "21",
+      "22",
+      "23"
+    ],
+    "extras": {}
+  },
+  {
+    "id": "upperArchRight",
+    "title": "上颌右后牙区",
+    "english": "Upper right posterior teeth",
+    "fdi": "",
+    "jaw": "上颌",
+    "side": "右侧",
+    "kind": "牙列",
+    "topic": "分区观察",
+    "parts": [
+      "14",
+      "15",
+      "16",
+      "17"
+    ],
+    "extras": {}
+  },
+  {
+    "id": "upperArchLeft",
+    "title": "上颌左后牙区",
+    "english": "Upper left posterior teeth",
+    "fdi": "",
+    "jaw": "上颌",
+    "side": "左侧",
+    "kind": "牙列",
+    "topic": "分区观察",
+    "parts": [
+      "24",
+      "25",
+      "26",
+      "27"
+    ],
+    "extras": {}
+  },
+  {
+    "id": "lowerArchGum",
+    "title": "下颌牙龈与牙列",
+    "english": "Lower gingiva and dentition",
+    "fdi": "",
+    "jaw": "下颌",
+    "side": "",
+    "kind": "牙列",
+    "topic": "牙龈",
+    "parts": [
+      "31",
+      "32",
+      "33",
+      "34",
+      "35",
+      "36",
+      "37",
+      "41",
+      "42",
+      "43",
+      "44",
+      "45",
+      "46",
+      "47"
+    ],
+    "extras": {
+      "FJ1253": "FMA59764"
+    }
+  },
+  {
+    "id": "lowerArchBone",
+    "title": "下颌骨与牙列",
+    "english": "Lower jaw and dentition",
+    "fdi": "",
+    "jaw": "下颌",
+    "side": "",
+    "kind": "牙列",
+    "topic": "颌骨",
+    "parts": [
+      "31",
+      "32",
+      "33",
+      "34",
+      "35",
+      "36",
+      "37",
+      "41",
+      "42",
+      "43",
+      "44",
+      "45",
+      "46",
+      "47"
+    ],
+    "extras": {
+      "FJ3289": "FMA52748"
+    }
+  },
+  {
+    "id": "lowerArchFront",
+    "title": "下颌前牙区",
+    "english": "Lower anterior teeth",
+    "fdi": "",
+    "jaw": "下颌",
+    "side": "",
+    "kind": "牙列",
+    "topic": "分区观察",
+    "parts": [
+      "31",
+      "32",
+      "33",
+      "41",
+      "42",
+      "43"
+    ],
+    "extras": {}
+  },
+  {
+    "id": "lowerArchLeft",
+    "title": "下颌左后牙区",
+    "english": "Lower left posterior teeth",
+    "fdi": "",
+    "jaw": "下颌",
+    "side": "左侧",
+    "kind": "牙列",
+    "topic": "分区观察",
+    "parts": [
+      "34",
+      "35",
+      "36",
+      "37"
+    ],
+    "extras": {}
+  },
+  {
+    "id": "lowerArchRight",
+    "title": "下颌右后牙区",
+    "english": "Lower right posterior teeth",
+    "fdi": "",
+    "jaw": "下颌",
+    "side": "右侧",
+    "kind": "牙列",
+    "topic": "分区观察",
+    "parts": [
+      "44",
+      "45",
+      "46",
+      "47"
+    ],
+    "extras": {}
+  },
+  {
+    "id": "bothArchGum",
+    "title": "上下颌牙龈与牙列",
+    "english": "Both gingiva and dentition",
+    "fdi": "",
+    "jaw": "",
+    "side": "",
+    "kind": "牙列",
+    "topic": "牙龈",
+    "parts": [
+      "11",
+      "12",
+      "13",
+      "14",
+      "15",
+      "16",
+      "17",
+      "21",
+      "22",
+      "23",
+      "24",
+      "25",
+      "26",
+      "27",
+      "31",
+      "32",
+      "33",
+      "34",
+      "35",
+      "36",
+      "37",
+      "41",
+      "42",
+      "43",
+      "44",
+      "45",
+      "46",
+      "47"
+    ],
+    "extras": {
+      "FJ1252": "FMA59763",
+      "FJ1253": "FMA59764"
+    }
+  },
+  {
+    "id": "bothArchBone",
+    "title": "上下颌骨与牙列",
+    "english": "Both jaw and dentition",
+    "fdi": "",
+    "jaw": "",
+    "side": "",
+    "kind": "牙列",
+    "topic": "颌骨",
+    "parts": [
+      "11",
+      "12",
+      "13",
+      "14",
+      "15",
+      "16",
+      "17",
+      "21",
+      "22",
+      "23",
+      "24",
+      "25",
+      "26",
+      "27",
+      "31",
+      "32",
+      "33",
+      "34",
+      "35",
+      "36",
+      "37",
+      "41",
+      "42",
+      "43",
+      "44",
+      "45",
+      "46",
+      "47"
+    ],
+    "extras": {
+      "FJ3269": "FMA53650",
+      "FJ3375": "FMA53649",
+      "FJ3289": "FMA52748"
+    }
+  },
+  {
+    "id": "frontArchPair",
+    "title": "前牙咬合关系",
+    "english": "Anterior occlusion",
+    "fdi": "",
+    "jaw": "",
+    "side": "",
+    "kind": "牙列",
+    "topic": "咬合关系",
+    "parts": [
+      "11",
+      "12",
+      "13",
+      "21",
+      "22",
+      "23",
+      "31",
+      "32",
+      "33",
+      "41",
+      "42",
+      "43"
+    ],
+    "extras": {}
+  },
+  {
+    "id": "rightArchPair",
+    "title": "右后牙咬合关系",
+    "english": "Right posterior occlusion",
+    "fdi": "",
+    "jaw": "",
+    "side": "右侧",
+    "kind": "牙列",
+    "topic": "咬合关系",
+    "parts": [
+      "14",
+      "15",
+      "16",
+      "17",
+      "44",
+      "45",
+      "46",
+      "47"
+    ],
+    "extras": {}
+  },
+  {
+    "id": "leftArchPair",
+    "title": "左后牙咬合关系",
+    "english": "Left posterior occlusion",
+    "fdi": "",
+    "jaw": "",
+    "side": "左侧",
+    "kind": "牙列",
+    "topic": "咬合关系",
+    "parts": [
+      "24",
+      "25",
+      "26",
+      "27",
+      "34",
+      "35",
+      "36",
+      "37"
+    ],
+    "extras": {}
   }
 ]

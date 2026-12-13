@@ -21,8 +21,8 @@ with sync_playwright() as p:
     def tab_count(tab):
         return int(t.inner_text(tab+' small'))
     assert t.get_attribute(local,'aria-pressed')=='true'
-    assert tab_count(local)==31 and tab_count(online)==63
-    assert t.locator('#gallery button').count()==31
+    assert tab_count(local)==46 and tab_count(online)==63
+    assert t.locator('#gallery button').count()==46
     assert not any('/ref-' in r for r in requests)
     assert t.locator('#gallery button[data-id^=ref-]').count()==0
     t.locator('.library').scroll_into_view_if_needed()
@@ -31,8 +31,22 @@ with sync_playwright() as p:
     search=t.locator('#librarySearch')
     visible=t.locator('#gallery button:visible')
     def query(value):
+        before=visible.all_inner_texts()
         search.fill(value)
+        assert visible.all_inner_texts()==before
+        t.tap('#searchButton')
         return visible.all_inner_texts()
+    search.fill("17")
+    assert visible.count()==46
+    search.press("Enter")
+    assert visible.count()==1 and visible.first.get_attribute('data-id')=='fdi17'
+    search.fill("牙龈")
+    t.tap(online)
+    assert search.input_value()=="牙龈" and tab_count(local)==1
+    t.tap(local)
+    t.tap("#searchButton")
+    assert visible.count()==3
+    t.tap("#libraryTools .clearFilters")
     for q in ['上颌中切牙','左上颌中切牙','１１','21','FDI 21','maxillary central incisor','门牙','磨牙','犬牙']:
         count=len(query(q))
         print(q,count)
@@ -59,17 +73,46 @@ with sync_playwright() as p:
     assert not query('不存在')
     t.tap('.library .noModels button')
     t.tap('#types button:text-is("可分层")')
-    assert visible.count()==24
+    assert visible.count()==28
     t.tap('#types button:text-is("全部")')
-    assert visible.count()==31
-    t.tap('[data-id=fdi16]')
+    assert visible.count()==46
+    for topic, size in [('恒牙',28),('切牙',8),('尖牙',4),('前磨牙',8),('磨牙',8),('全牙列',3),('分区观察',6),('咬合关系',3),('牙龈',3),('颌骨',3)]:
+        t.tap(f'#types button:text-is("{topic}")')
+        assert visible.count()==size,(topic,visible.count())
+    t.tap('#types button:text-is("全部")')
+    for code in ['16','17','26','27']:
+        t.tap(f'[data-id=fdi{code}]')
+        loaded()
+        t.tap('#related button:text("看剖面")')
+        loaded()
+        assert code in t.inner_text('#origin') and t.is_checked('#cut')
+        assert '腭根' in t.inner_text('#lesson') and t.locator('#layers button').count()==4
+        t.screenshot(path='/tmp/cut'+code+'.png')
+        t.tap('#related button:text("看外形")')
+        loaded()
+        assert 'FDI '+code in t.inner_text('#origin')
+    print('All four upper molars passed')
+    for key in ['bothArchGum','lowerArchBone','frontArchPair','upperArchLeft','bothArches']:
+        t.tap(f'[data-id={key}]')
+        loaded()
+        assert t.is_visible('#supportPicker')==key.endswith(('Gum','Bone'))
+        t.screenshot(path='/tmp/'+key+'.png')
+        t.tap('#related button:text("看剖面")')
+        assert t.is_visible('#sectionTools')
+        first=t.locator('#scene canvas').screenshot()
+        t.fill('#depthPlane','65')
+        assert t.locator('#scene canvas').screenshot()!=first
+        t.tap('#related button:text("看外形")')
+        assert not t.is_visible('#sectionTools')
+    t.select_option('#partChoice','fdi17')
     loaded()
-    assert not t.is_visible('#related button:text("看剖面")')
+    assert '17' in t.inner_text('#origin') and t.is_checked('#cut')
+    print("Jaw, gingiva, arch section and tooth selection passed")
     t.tap('#libraryTools .clearFilters')
     t.select_option('[data-field=kind]','磨牙')
     assert all('前磨牙' not in s for s in visible.all_inner_texts())
     t.select_option('[data-field=kind]','牙列')
-    assert visible.count()==3
+    assert visible.count()==18
     t.tap('[data-id=bothArches]')
     loaded()
     assert '牙弓' in t.inner_text('#lesson')
@@ -117,7 +160,7 @@ with sync_playwright() as p:
     loaded()
     t.evaluate('document.querySelector(".library").scrollIntoView()')
     t.screenshot(path='/tmp/desktop-tabs.png')
-    for route, expected in [('#references',63),('#library',31)]:
+    for route, expected in [('#references',63),('#library',46)]:
         t.goto(url+route, wait_until='domcontentloaded')
         t.wait_for_function('n=>document.querySelectorAll("#gallery button").length===n',arg=expected)
         loaded()

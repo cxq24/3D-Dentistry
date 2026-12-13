@@ -337,9 +337,12 @@ MIT license, see depth/ONNX-Runtime-MIT.txt
 BodyParts3D, © The Database Center for Life Science licensed under CC Attribution 4.0 International
 https://creativecommons.org/licenses/by/4.0/
 https://dbarchive.biosciencedbc.jp/data/bodyparts3d/LATEST/README_e.html
-IS-A 4.0 (99% polygon reduction), elements FJ1254–FJ1281. The 28 GLB
-surfaces were rotated, centred and uniformly scaled. The three arch views
-combine these elements in their source arrangement. Thumbnails are renderings.
+IS-A 4.0 (99% polygon reduction). Teeth FJ1254–FJ1281, gingiva FJ1252
+and FJ1253, maxillae FJ3269 and FJ3375, mandible FJ3289. GLBs were
+rotated, centred and uniformly scaled. The 18 composite views group subsets
+in their source arrangement, with custom materials and optional clipping.
+Thumbnails are renderings. The two upper molar tissue diagrams are original
+schematics, not measurements or internal anatomy supplied by DBCLS.
 The incisor teaching diagram adapts FJ1265 by voxelisation and smoothing.
 Internal structures in that diagram are schematic and are not from DBCLS.
 See atlas.json for per-tooth FMA and source mesh identifiers.

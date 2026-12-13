@@ -14,14 +14,17 @@ with sync_playwright() as p:
         document.body.append(host)
         window.atlasViewer=createViewer(host,()=>{})
     }""")
-    for item in json.loads(Path('atlas.json').read_text()):
+    items=json.loads(Path('atlas.json').read_text())
+    items.extend(dict(id=name,diagram=True) for name in ['upperMolar','upperMolar2'])
+    for item in items:
+        if len(sys.argv)>2 and item['id'] not in sys.argv[2:]: continue
         data=t.evaluate("""async item=>{
            const v=atlasViewer;
            const bytes=await (await fetch('/models/'+item.id+'.glb')).arrayBuffer()
-           await v.load(item.id,bytes,()=>true,item)
+           await v.load(item.id,bytes,()=>true,item.diagram?null:item)
            v.camera.position.sub(v.orbit.target).setLength(8.75).add(v.orbit.target)
            v.orbit.update()
-           v.paint({study:false, colors:{enamel:'#fff8e5'}})
+           v.paint({study:false, cut:true,hidden:new Set(),colors:{enamel:'#fff8e5',dentin:'#edbb72',pulp:'#de444b',cement:'#d5b692'}})
            return v.renderer.domElement.toDataURL('image/webp',.96)
         }""",item)
         Path('public/'+item['id']+'.webp').write_bytes(base64.b64decode(data.split(',')[1]))

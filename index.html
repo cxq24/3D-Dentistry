@@ -84,6 +84,20 @@
       </section>
       <aside>
         <div id="related" aria-label="观察方式"></div>
+        <div id="sectionTools" hidden>
+          <label
+            >剖切位置<input
+              id="depthPlane"
+              type="range"
+              min="-85"
+              max="85"
+              value="0"
+              aria-label="剖切位置"
+          /></label>
+          <p>
+            沿当前模型的前后方向移动切面，只展示外形的截断边界。观察牙髓等组织请看单牙剖面。
+          </p>
+        </div>
         <div id="lesson"></div>
         <div class="modes">
           <button id="real"><i data-lucide="box"></i>写实风格</button
@@ -94,6 +108,12 @@
           <label id="surfacePicker"
             >牙体表面颜色<input type="color" id="surfaceColor" value="#fffcf0"
           /></label>
+          <label id="supportPicker" hidden
+            ><span></span><input type="color" id="supportColor"
+          /></label>
+          <label id="partPicker" hidden
+            >单牙剖面<select id="partChoice"></select
+          ></label>
         </section>
         <label class="switch"
           >纵剖面展示<input type="checkbox" id="cut" checked

@@ -88,6 +88,63 @@ def build(name,width,depth,roots,cusps):
             horn = np.sqrt((x-a)**2+z*z)-np.clip(.097-.108*(y-.65),.020,.097)
             chamber=join(chamber,np.maximum(np.maximum(horn,.60-y),y-1.32+.11*a),.13)
         pulp = np.maximum(join(chamber,canal,.095),tooth+.052)
+    save_layers(name, step, y, z, neck, tooth, pulp)
+
+
+def upper_molar(second=False):
+    """Schematic three-root form. Buccal pair in the cut plane, palatal root behind it."""
+    name = 'upperMolar2' if second else 'upperMolar'
+    step = .024
+    x,y,z = [a.astype('f')*step for a in np.ogrid[-60:61,-105:106,-56:57]]
+    w,d = (.89,.99) if second else (.97,1.04)
+    # The positive z axis points buccally. The distal half narrows palatally.
+    v = (z+.245)/d
+    u = (x/w - .12*v) / (1+.09*v)
+    neck = .37+.04*(v*v-u*u)
+    taper = 1-.20*(y-1.05)**2
+    radial = ((np.abs(u)**3.15+np.abs(v)**3.15)**(1/3.15)-taper)*w
+    radial += .055*np.exp(-((u-.02)/.09)**2)*np.maximum(v,0)**2
+    if second:
+        radial += .22*np.maximum(u-v-.78,0)**2
+    # Mesiobuccal, distobuccal, mesiopalatal, distopalatal cusps and oblique ridge.
+    cusps=[(-.51,.51,.49),(.46,.49,.405),(-.41,-.46,.55),
+           (.45,-.43,.18 if second else .36)]
+    h=1.39+.07*(u*u+v*v)
+    for a,b,amp in cusps:
+        h=h+amp*np.exp(-((u-a)/.46)**2-((v-b)/.46)**2)
+    h+=.115*np.exp(-((v-u)/.20)**2-(u*u+v*v)*2)
+    h-=.066*np.exp(-((v+.035*np.sin(6*u))/.07)**2-((u+.36)/.33)**2)
+    h-=.06*np.exp(-((u-.04)/.06)**2-((v-.56)/.41)**2)
+    crown = -join(-radial,h-y,.275)
+    crown = -join(-crown,y-.27,.25)
+    t=np.clip((.36-y)/2.54,0,1)
+    spread=.56 if second else 1
+    root,canals=100,100
+    for cx,cz,dx,dz,rx,rz,length in [
+        (-.33,0,-.40,0,.353,.40,1.99),
+        (.35,0,.36,0,.333,.36,1.85),
+        (-.04,-.54,.05,-.32,.445,.396,2.17)]:
+        # The second molar has less divergent roots and a smaller distal cusp.
+        s=np.sin(t*1.92)*spread
+        px=cx+dx*s+.098*t**3
+        pz=cz+dz*s
+        r=(1-.58*t-.30*t**3)
+        wall=np.sqrt((x-px)**2+((z-pz)*rx/rz)**2)-rx*r
+        root=join(root,-join(-wall,y+length,.14),.16)
+        canal=np.sqrt((x-px)**2+(z-pz)**2)-(.093-.074*t**.67)
+        canals=join(canals,np.maximum(canal,-length+.065-y),.10)
+    root=-join(-root,.58-y,.15)
+    tooth=join(crown,root,.16)
+    chamber=(((x/.505)**2+((z+.208)/.447)**2+((y-.59)/.39)**2)**.5-1)*.40
+    for a,b,amp in cusps:
+        horn=np.sqrt((x-a*w*.8)**2+(z-(0 if b>0 else -.53))**2)
+        horn=horn-np.clip(.14-.19*(y-.73),.031,.14)
+        chamber=join(chamber,np.maximum(np.maximum(horn,.60-y),y-.826-amp*.93),.18)
+    pulp=np.maximum(join(chamber,np.maximum(canals,y-.60),.16),tooth+.084)
+    save_layers(name,step,y,z,neck,tooth,pulp)
+
+
+def save_layers(name,step,y,z,neck,tooth,pulp):
     # Partition a continuous tooth into four non-overlapping tissues.
     enamel_limit=tooth+np.clip(.035+.169*(y-neck),.035,.28)
     enamel=np.maximum.reduce([tooth,-enamel_limit,neck-y])
@@ -121,3 +178,5 @@ if __name__=='__main__':
     build('lowerCanine',.56,.59,[(0,.07,2.22)],[])
     build('lowerFirst',.72,.615,[(0,.08,2.11)],[(-.50,0,.62),(.54,0,.15)])
     build('upperSecond',.84,.63,[(0,.14,2.1)],[(-.56,0,.48),(.52,0,.44)])
+    upper_molar()
+    upper_molar(second=True)

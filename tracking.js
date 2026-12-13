@@ -194,7 +194,11 @@ export async function trackVideo({ video, valid, found, report, read }) {
           if (!o.isMesh) return;
           o.material.dispose();
           o.material = new T.MeshStandardMaterial({
-            color: 0xfff2d5,
+            color: o.name.startsWith("FJ")
+              ? id.endsWith("Gum")
+                ? 0xd17178
+                : 0xcfbc9d
+              : 0xfff2d5,
             roughness: 0.51,
             side: T.DoubleSide,
           });

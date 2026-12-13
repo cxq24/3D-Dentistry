@@ -11,6 +11,7 @@ export function createViewer(host, onChange) {
     alpha: true,
     preserveDrawingBuffer: import.meta.env.DEV,
   });
+  renderer.localClippingEnabled = true;
   renderer.setPixelRatio(Math.min(devicePixelRatio, 1.8));
   host.append(renderer.domElement);
   const scene = new T.Scene(),
@@ -68,7 +69,9 @@ export function createViewer(host, onChange) {
         ? [1, 0.05, 0]
         : surface
           ? arch
-            ? [0.18, !surface.jaw ? -0.03 : upper ? -1.05 : 1.05, 1]
+            ? surface.topic === "颌骨" || surface.topic === "分区观察"
+              ? [0.27, upper ? -0.28 : 0.28, 1]
+              : [0.18, !surface.jaw ? -0.03 : upper ? -1.05 : 1.05, 1]
             : [0.15, upper ? -0.09 : 0.09, 1]
           : [0.39, 0.22, 1];
     camera.position
@@ -112,13 +115,17 @@ export function createViewer(host, onChange) {
     const data = (await loader.parseAsync(bytes, "")).scene;
     const mats = {};
     if (atlas) {
-      const material = new T.MeshStandardMaterial({ side: T.DoubleSide });
+      const bounds = new T.Box3().setFromObject(data);
+      const plane = new T.Plane(new T.Vector3(0, 0, -1), 0);
+      data.userData.section = { plane, bounds };
       data.traverse((part) => {
         if (!part.isMesh) return;
         part.material.dispose();
-        part.material = material;
+        const key = part.name.startsWith("FJ") ? "support" : "surface";
+        mats[key] ??= new T.MeshStandardMaterial({ side: T.DoubleSide });
+        part.material = mats[key];
       });
-      cache.set(id, { data, mats: { surface: material } });
+      cache.set(id, { data, mats });
       return cache.get(id);
     }
     for (const key of Object.keys(tissues)) {
@@ -161,11 +168,35 @@ export function createViewer(host, onChange) {
     resize();
     reset();
   }
-  function paint({ study, cut, colors, hidden, surfaceColor }) {
+  function paint({
+    study,
+    cut,
+    colors,
+    hidden,
+    surfaceColor,
+    supportColor,
+    section,
+    depth = 0,
+  }) {
     if (!group) return;
     scene.environmentIntensity = study ? 0.27 : 0.39;
     sun.intensity = study ? 1.35 : 1.02;
     if (surface) {
+      const { plane, bounds } = group.userData.section;
+      plane.constant = T.MathUtils.lerp(
+        bounds.min.z,
+        bounds.max.z,
+        0.5 + depth / 200,
+      );
+      for (const mat of Object.values(materials))
+        mat.clippingPlanes = section && surface.parts ? [plane] : null;
+      if (materials.support) {
+        const gum = surface.topic === "牙龈";
+        materials.support.color.set(
+          supportColor || (gum ? "#d17178" : "#cfbc9d"),
+        );
+        materials.support.roughness = study ? 0.92 : 0.65;
+      }
       materials.surface.color.set(surfaceColor || colors.enamel);
       if (!study) materials.surface.color.multiplyScalar(0.87);
       materials.surface.roughness = study ? 0.9 : 0.46;

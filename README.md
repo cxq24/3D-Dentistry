@@ -1,6 +1,6 @@
 # 齿境 3D
 
-手机和桌面浏览器的口腔解剖教学图谱。需要 WebGL 2。无需账号。模型库默认显示 31 个本地主题，包含 28 个单牙外形、3 组牙列及 12 个关联的分层示意。另有 63 份联网参考，可从同一入口切换。摄像头可实时匹配指定教材图并叠加已有模型。模型未经临床精度验证，仅供教学观察。
+手机和桌面浏览器的口腔解剖教学图谱。需要 WebGL 2。无需账号。模型库默认显示 46 个本地主题，包含 28 个单牙外形和 18 个组合视图。14 个分层示意覆盖全部 28 个单牙牙位。另有 63 份联网参考，可从同一入口切换。摄像头可实时匹配指定教材图并叠加已有模型。模型未经临床精度验证，仅供教学观察。
 
 [进入课堂](https://dentistry-atlas.pages.dev/) · [上颌左中切牙 FDI 21](https://dentistry-atlas.pages.dev/#tooth=fdi21) · [中切牙分层示意](https://dentistry-atlas.pages.dev/#tooth=incisor) · [上下颌恒牙列](https://dentistry-atlas.pages.dev/#tooth=bothArches)
 
@@ -10,15 +10,18 @@
 
 [课堂图卡](https://dentistry-atlas.pages.dev/#cards) · [A4 打印版](https://dentistry-atlas.pages.dev/lessons/classroom.pdf) · [手机直接扫描](https://dentistry-atlas.pages.dev/#scan) · [扫描入口二维码](https://dentistry-atlas.pages.dev/lessons/scan.png)
 
-[本地模型](https://dentistry-atlas.pages.dev/#library) 和 [联网参考](https://dentistry-atlas.pages.dev/#references) 分页展示。搜索时两个按钮分别显示匹配数量。例如搜索 21，本地有 1 个牙位，联网有 2 份资料。切换分类保留搜索词、颌位、牙类、侧别及两边都有的专题。当前分类没有结果时可直接跳转查看另一类的命中项。每个主题给出观察要点，单牙外形和示意都提供组织讲解。教学文字仍需授课教师核对。
+[本地模型](https://dentistry-atlas.pages.dev/#library) 和 [联网参考](https://dentistry-atlas.pages.dev/#references) 分页展示。输入关键词后点击「搜索」或按回车提交。输入过程中列表保持不变，分类及下拉筛选沿用上次提交的关键词。重置可同时清空输入、已提交的关键词和筛选。两个分类分别显示匹配数量。例如搜索 21，本地有 1 个牙位，联网有 2 份资料。切换分类保留搜索词、颌位、牙类、侧别及两边都有的专题。当前分类没有结果时可直接跳转查看另一类的命中项。每个主题给出观察要点，单牙外形和示意都提供组织讲解。教学文字仍需授课教师核对。
 
 | 教学目的 | 当前材料 | 适合的操作 |
 | --- | --- | --- |
-| 观察牙冠、牙根、左右侧或牙列位置 | 数据库外形，28 个单牙和 3 组牙列 | 旋转、缩放、整体着色，单牙可切换对侧 |
-| 讲解牙釉质、牙本质、牙髓、牙骨质 | 12 个分层示意 | 纵剖、组织标注、分层显隐和配色 |
+| 观察牙冠、牙根、左右侧或牙列位置 | 数据库外形，28 个单牙和 3 组完整牙列（均不含第三磨牙） | 旋转、缩放、整体着色，单牙可切换对侧 |
+| 观察牙列分区、咬合、牙龈、颌骨 | 6 个分区、3 组咬合、3 组牙龈、3 组颌骨视图 | 移动几何剖切面、选择单牙，牙龈或颌骨可单独改色 |
+| 讲解牙釉质、牙本质、牙髓、牙骨质 | 14 个分层示意 | 纵剖、组织标注、分层显隐和配色 |
 | 观察髓腔、变异、乳牙、颞下颌关节等 | 63 份联网参考 | 查看原作者模型、来源与授权信息，需联网 |
 
-单牙外形只有牙体表面，牙冠和牙根标注用于大致定位。可展开「组织讲解与来源」阅读釉质等组织的作用。牙髓位置和组织显隐仅在有分层的示意上展示。切换剖面会改变来源和方向，左右侧共用示意。16、17、26、27 没有本站分层示意。
+单牙外形只有牙体表面，牙冠和牙根标注用于大致定位。可展开「组织讲解与来源」阅读釉质等组织的作用。牙髓位置和组织显隐仅在有分层的示意上展示。切换剖面会改变来源和方向，左右侧共用示意。[上颌第一磨牙](https://dentistry-atlas.pages.dev/#tooth=upperMolar) 对应 16/26，[上颌第二磨牙](https://dentistry-atlas.pages.dev/#tooth=upperMolar2) 对应 17/27。两种示意均采用双颊根、一腭根的形态，剖面经过两条颊根。牙根、根管数目和走行有个体差异。
+
+[牙龈与牙列](https://dentistry-atlas.pages.dev/#tooth=bothArchGum)、[颌骨与牙列](https://dentistry-atlas.pages.dev/#tooth=bothArchBone) 等 18 个组合视图的「看剖面」提供可移动的几何剖切面。剖切只截断表面网格，不能显示真实的骨小梁、髓腔等内部组织。可从「单牙剖面」选择组合中的牙位进入分层示意。
 
 开发者和 AI 接手请阅读 [AGENTS.md](AGENTS.md)，了解演进过程、已实现范围、资料对应关系和回归测试。
 
@@ -28,7 +31,7 @@
 2. 在「实时匹配」中对准一张完整图卡，让独特图案居中，保持清晰、避免反光。内置 21、23、24、36、上颌恒牙列和上下颌恒牙列。识别时画面叠加外形，点「打开 3D 模型」进入可旋转的主视图。没有相机也可「选择图片」从相册匹配。未命中可手动选模型。
 3. 自有素材用「登记教材图」先选关联牙位或牙列，再选有权使用的脱敏图片。在当前浏览器登记后重扫同一张图。登记文件含灰度图及特征，保存在本站的 IndexedDB，可逐张删除。每个模型一张，最多 6 张。清除网站数据会移除登记内容。教师手机上的自定义登记不会自动同步给学生。普通扫描、相册匹配和照片浮雕不保存或上传照片。请勿使用含患者身份信息的图片。
 4. 模型库支持名称、别名、英文、FDI、专题及上下颌、牙类、左右侧、资源类型组合查询。试搜「上颌中切牙」对照 11 和 21，点 21 依次试「看外形」「看剖面」「院校参考」。清屏后轻触画面切换工具栏。拖动旋转，双指缩放或平移。可切换写实与教材风格，分层模型可分组织改色。
-5. 「扫图卡码」用 jsQR 识别原来的 12 张二维码图卡，兼容旧版 `dentistry:` 编号和生产网址。「照片浮雕」才运行下文的单图深度估计。没有自动判别疾病、分割陌生口内照片或从照片重建真实牙体的能力。
+5. 「扫图卡码」用 jsQR 识别 14 张二维码图卡（含原来的 12 张），兼容旧版 `dentistry:` 编号和生产网址。「照片浮雕」才运行下文的单图深度估计。没有自动判别疾病、分割陌生口内照片或从照片重建真实牙体的能力。
 6. 联网参考点选后才向 Sketchfab 请求播放器。62 项来自邓迪大学牙科学院账号 DundeeDental，1 项来自 In Between Studio 的个人印模。只有 CC BY 4.0 预览图通过 API 取得并转成 WebP。其他条目只嵌入原站。原名、来源及许可见 references.json，作品网址为 https://sketchfab.com/models/ 后接 uid。
 
 「课堂二维码」取当前站点根路径。已有纸质图卡使用 https://dentistry-atlas.pages.dev/ 。变更域名时请更新 main.js 的 classroomURL 和扫描入口二维码，保留旧链接的兼容性。
@@ -41,11 +44,13 @@
 
 ## 外形与分层的来源
 
-[BodyParts3D 4.0](https://dbarchive.biosciencedbc.jp/data/bodyparts3d/LATEST/README_e.html) 提供 28 个恒牙表面模型（FDI 11–17、21–27、31–37、41–47）。来源为 IS-A 网格简化版。atlas.json 记录每项的 FMA、文件标识和英文原名。程序只对单牙做刚体旋转、居中、等比缩放和格式转换。三组牙列视图保留相对位置，不包含智齿。每项可用 #tooth=fdi21 等地址直接打开。模型可用于辨认外形及位置，不能视作标准牙长、牙尖细节、根管数或咬合关系的依据。
+[BodyParts3D 4.0](https://dbarchive.biosciencedbc.jp/data/bodyparts3d/LATEST/README_e.html) 提供 28 个恒牙表面模型（FDI 11–17、21–27、31–37、41–47）。来源为 IS-A 网格简化版。atlas.json 记录每项的 FMA、文件标识和英文原名。程序只对单牙做刚体旋转、居中、等比缩放和格式转换。18 个组合视图保留各结构的原始相对位置，不包含智齿。每项可用 #tooth=fdi21 等地址直接打开。模型可用于辨认外形及位置，不能视作标准牙长、牙尖细节、根管数或咬合关系的依据。
 
 BodyParts3D, © The Database Center for Life Science licensed under [CC Attribution 4.0 International](https://creativecommons.org/licenses/by/4.0/).
 
-原有 12 种分层示意保留各自图卡和编号，左右同名牙共用一份剖面。上颌中切牙示意的外形取自 FJ1265（21），转为牙冠朝上的方向并经过体素化和平滑。全部内部组织和其他 11 个示意外形均为程序化近似。未将邓迪大学题名和描述不一致的两条记录（14f64de96c2b40bebaceb04ff582686f、b77dcbc5052e4740b87cdb1964649742）纳入参考资料。
+组合素材来自同一版 BodyParts3D。导入脚本核对牙龈 FJ1252、FJ1253，左、右上颌骨 FJ3269、FJ3375 及下颌骨 FJ3289 的原始名称、FJ 和 FMA 编号。新增的 15 个主题包含由已有牙齿重新组合的教学视图，不能按独立标本计数。
+
+14 种分层示意保留各自图卡和编号，左右同名牙共用一份剖面。上颌中切牙示意的外形取自 FJ1265（21），转为牙冠朝上的方向并经过体素化和平滑。全部内部组织和其他 13 个示意外形均为程序化近似。未将邓迪大学题名和描述不一致的两条记录（14f64de96c2b40bebaceb04ff582686f、b77dcbc5052e4740b87cdb1964649742）纳入参考资料。
 
 ## 开发与发布
 
@@ -82,7 +87,7 @@ BodyParts3D, © The Database Center for Life Science licensed under [CC Attribut
     python -m http.server 4360 --bind 127.0.0.1 --directory public
     python tools/lesson_cards.py http://127.0.0.1:4360/
 
-仅重新建模时需另装 numpy、scipy、scikit-image、trimesh、fast-simplification。从上述 DBCLS 下载 isa_BP3D_4.0_obj_99.zip 后执行 python tools/import_atlas.py 文件路径。然后运行 python tools/teeth.py 和 sh tools/compress.sh 重建示意。运行 Vite 开发服务器后，用 python tools/atlas_thumbs.py http://127.0.0.1:5173/ 重新渲染外形缩略图。请使用实际 Vite 地址。
+仅重新建模时需另装 numpy、scipy、scikit-image、trimesh、fast-simplification。从上述 DBCLS 下载 isa_BP3D_4.0_obj_99.zip 后执行 python tools/import_atlas.py 文件路径。然后运行 python tools/teeth.py 和 sh tools/compress.sh 重建示意。运行 Vite 开发服务器后，用 python tools/atlas_thumbs.py http://127.0.0.1:5173/ 重新渲染外形缩略图及两颗上颌磨牙示意图。请使用实际 Vite 地址。
 
 
 ## 照片立体视图与验证

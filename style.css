@@ -1276,21 +1276,16 @@ dialog.reference > .row {
   margin-top: 6px;
   padding: 3px 7px;
 }
-.surfaceMode :is(.switch, hr, .row, #layers) {
+.surfaceMode :is(.switch, hr, #layers) {
   display: none;
 }
 #atlasInfo {
   width: 100%;
   font-size: 14px;
   line-height: 1.65;
-  margin: 18px 0 8px;
+  margin: 4px 0 8px;
   color: #526879;
 }
-#atlasDetail b {
-  color: #183947;
-  font-size: 16px;
-}
-#atlasDetail a,
 footer a {
   display: inline;
   min-height: 0;
@@ -1298,9 +1293,7 @@ footer a {
   color: #06776d;
   font-size: inherit;
 }
-#atlasDetail p {
-  margin: 3px 0 10px;
-}
+
 #surfacePicker {
   display: flex;
   align-items: center;
@@ -1449,11 +1442,9 @@ footer a {
   }
   #atlasInfo {
     font-size: 13px;
-    margin: 10px 0 0;
+    margin: 4px 0 10px;
   }
-  #atlasDetail p {
-    margin: 2px 0 5px;
-  }
+
   #surfacePicker {
     padding-top: 5px;
   }
@@ -1544,10 +1535,7 @@ footer a {
   color: #076c64;
   width: 100%;
 }
-#atlasDetail {
-  font-size: 13px;
-  margin-bottom: 10px;
-}
+
 #libraryTools #types {
   grid-column: 1/-1;
   gap: 6px;
@@ -1857,59 +1845,79 @@ dialog.lessonCards {
   }
 }
 
-#sourceTypes,
-#compareLocal {
-  display: flex;
-  gap: 6px;
-  flex-wrap: wrap;
-  align-items: center;
-}
-#resourceChoices {
-  max-height: min(24vh, 200px);
-  overflow-y: auto;
+.colorHint {
+  display: block;
+  width: 100%;
+  margin: 0 0 8px;
+  font-size: 12px;
+  color: #506b79;
 }
 #resourceChoices button {
-  display: block;
-  text-align: left;
-  flex: 1 1 230px;
-  white-space: normal;
-  height: auto;
-  padding: 8px 12px;
+  flex: 1 1 auto;
+  padding: 6px 10px;
+  color: #26536a;
 }
-#resourceChoices small {
-  width: fit-content;
-  display: block;
-  margin-top: 4px;
-}
-#resourceChoices button[aria-pressed="true"],
-#sourceTypes button[aria-pressed="true"] {
+#resourceChoices button[aria-pressed="true"] {
   background: #087f78;
   color: white;
+  border-color: #087f78;
 }
-#compareLocal {
+#scopeHint {
+  margin: 8px 0 0;
+  text-align: left;
+  color: #85520b;
+  font-size: 13px;
+}
+#onlineView iframe {
+  display: block;
   margin: 12px 0;
-  background: #eef5f6;
-  padding: 10px;
-  border-radius: 12px;
+  height: clamp(240px, 52dvh, 620px);
 }
-#compareLocal small {
+#onlineView p {
+  margin: 10px 0;
+}
+#compareLocal:not([hidden]) {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  margin: 10px 0;
+}
+#compareLocal span {
   width: 100%;
-  color: #2c5561;
   text-align: left;
 }
-#compareLocal select {
+#compareLocal select,
+#resourceChoices select {
+  width: 100%;
   min-width: 0;
-  max-width: 100%;
-  flex: 1 1 100%;
-  padding: 6px 8px;
   font-size: 14px;
-  border: 1px solid #bdd8da;
-  border-radius: 8px;
+  padding: 9px;
   background: white;
-  color: #24465b;
+  border: 1px solid #bdd8da;
+  border-radius: 9px;
+  color: #254757;
 }
 #compareLocal button {
-  flex: 1 0 auto;
+  flex: 1;
   color: #087f78;
-  background: white;
+  background: #eef5f6;
+}
+#sourceInfo {
+  text-align: left;
+  border-top: 1px solid #e3eaed;
+  padding: 10px 0 0;
+  font-size: 13px;
+}
+#sourceInfo summary {
+  cursor: pointer;
+  color: #3f5f73;
+}
+#sourceInfo div {
+  margin-top: 8px;
+  overflow-wrap: anywhere;
+}
+.reference #title {
+  font-size: clamp(15px, 4.3vw, 19px);
+  line-height: 1.45;
 }

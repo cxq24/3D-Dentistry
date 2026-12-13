@@ -103,27 +103,34 @@
           <button id="real"><i data-lucide="box"></i>写实风格</button
           ><button id="study"><i data-lucide="book-open"></i>教材风格</button>
         </div>
+        <label class="switch"
+          >纵剖面展示<input type="checkbox" id="cut" autocomplete="off" checked
+        /></label>
+        <hr />
+        <div class="row">
+          <h2>
+            <i data-lucide="layers"></i><span id="layerTitle">组织图层</span>
+          </h2>
+          <button id="restore"><i data-lucide="rotate-ccw"></i>恢复默认</button>
+        </div>
         <section id="atlasInfo" hidden>
-          <div id="atlasDetail"></div>
           <label id="surfacePicker"
-            >牙体表面颜色<input type="color" id="surfaceColor" value="#fffcf0"
+            >牙体表面颜色<input
+              type="color"
+              autocomplete="off"
+              id="surfaceColor"
+              value="#fffcf0"
           /></label>
           <label id="supportPicker" hidden
-            ><span></span><input type="color" id="supportColor"
+            ><span></span
+            ><input type="color" autocomplete="off" id="supportColor"
           /></label>
           <label id="partPicker" hidden
             >单牙剖面<select id="partChoice"></select
           ></label>
         </section>
-        <label class="switch"
-          >纵剖面展示<input type="checkbox" id="cut" checked
-        /></label>
-        <hr />
-        <div class="row">
-          <h2><i data-lucide="layers"></i>组织图层</h2>
-          <button id="restore"><i data-lucide="rotate-ccw"></i>恢复默认</button>
-        </div>
         <div id="layers"></div>
+        <small class="colorHint">配色仅在本页生效，刷新后恢复默认。</small>
         <details id="lessonDetails">
           <summary>组织讲解与来源</summary>
           <div id="explanation"></div>

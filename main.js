@@ -1,3 +1,4 @@
+import { renderReference } from "./reference";
 import { createScanner } from "./scanner";
 import {
   createIcons,
@@ -33,14 +34,7 @@ import { lesson, functionFor, tissueNotes } from "./teaching";
 import lessons from "./lessons.json";
 import diagrams from "./diagrams.json";
 import atlas from "./atlas.json";
-import {
-  createCatalog,
-  authorName,
-  scope,
-  isAcademic,
-  toothKind,
-  buildSubjects,
-} from "./catalog";
+import { createCatalog, toothKind, buildSubjects } from "./catalog";
 
 const icons = {
   Search,
@@ -86,6 +80,7 @@ const thumb = (id) =>
   globalThis.dentalFiles?.[id + ".webp"] ||
   "/" + id + ".webp" + (id === "incisor" ? "?v=bp21" : "");
 const keys = Object.keys(tissues);
+// Per-page display state only. Never write user preferences to the model or to storage.
 const state = { study: false, cut: true, colors: {}, hidden: new Set() };
 let index = 0,
   labels = true,
@@ -365,7 +360,7 @@ for (const key of keys) {
   const div = document.createElement("div");
   div.className = "layer";
   div.innerHTML =
-    '<input type="color" id="' +
+    '<input type="color" autocomplete="off" id="' +
     key +
     '" aria-label="' +
     name +
@@ -538,12 +533,7 @@ function showDetails(id) {
       },
       diagram && state.cut,
     );
-  if (s.academic.length)
-    viewTab(
-      "院校参考（" + s.academic.length + " 份）",
-      () => openReference(s),
-      false,
-    );
+  if (s.refs.length) viewTab("教学参考", () => openReference(s), false);
   const paired = s.opposite && subjects.find((o) => o.fdi === s.opposite);
   $("#lesson").innerHTML =
     '<div class="lessonTitle"><b>观察要点</b>' +
@@ -551,7 +541,7 @@ function showDetails(id) {
       ? '<button id="opposite">对侧牙 ' + paired.fdi + " ›</button>"
       : "") +
     "</div><p>" +
-    (s.schematic ? "本站教学示意，左右共用。 " : "") +
+    (s.schematic ? "教学示意 · 左右共用　" : "") +
     lesson(s) +
     (diagram && (id === "upperMolar" || id === "upperMolar2")
       ? " 此剖面经过两条颊根，腭根位于后方。旋转模型观察三根，根管数量仅作示意。"
@@ -563,9 +553,11 @@ function showDetails(id) {
   const note = diagram
     ? id === "incisor"
       ? "外形参考 21，内部组织为本站示意，左右共用。"
-      : "本站分层示意，" +
-        cards[index].fdi +
-        " 左右共用。牙根和根管形态经过简化。"
+      : s.schematic
+        ? "牙根和根管形态经过简化，不能推断个体内部结构。"
+        : "本站分层示意，" +
+          cards[index].fdi +
+          " 左右共用。牙根和根管形态经过简化。"
     : '<a target="_blank" rel="noopener" href="' +
       databaseURL +
       '">BodyParts3D 4.0 ↗</a> · ' +
@@ -576,9 +568,7 @@ function showDetails(id) {
             .map(([file, fma]) => fma + " · " + file)
             .join("、")
         : item.fma + " · " + item.file + "。表面网格已简化。");
-  $("#atlasDetail").textContent = item?.file
-    ? "牙冠负责切咬或咀嚼，牙根通过牙周组织获得支持。"
-    : "";
+  $("#layerTitle").textContent = item ? "模型配色" : "组织图层";
   $("#explanation").innerHTML =
     "<p>" +
     (s.topic === "咬合关系"
@@ -821,106 +811,14 @@ $("#scan").onclick = () => {
 function openReference(subject, preferred) {
   spin(false);
   dialog.classList.add("reference");
-  open(
-    subject.title + " · 联网参考",
-    '<div id="sourceTypes"></div><div id="resourceChoices"></div><div id="compareLocal"></div><div id="onlineView"></div>',
-  );
-  const choices = $("#resourceChoices");
-  function show(ref) {
-    const matches = preferred
-      ? subjects.filter((s) => s.refs.includes(ref))
-      : [subject];
-    // Direct matches come first when the online record also illustrates another side.
-    matches.sort(
-      (a, b) =>
-        Number(!ref.fdi.includes(a.fdi)) - Number(!ref.fdi.includes(b.fdi)),
-    );
-    const compare = $("#compareLocal");
-    const choice = document.createElement("select");
-    choice.setAttribute("aria-label", "本地对照模型");
-    for (const s of matches)
-      choice.add(new Option(s.title + (s.fdi ? " · " + s.fdi : ""), s.id));
-    const current = () => matches[choice.selectedIndex];
-    const label = document.createElement("small");
-    choice.onchange = () => {
-      label.textContent = scope(current(), ref);
-    };
-    compare.replaceChildren(label, choice);
-    choice.onchange();
-    for (const cut of [false, true]) {
-      const b = document.createElement("button");
-      b.textContent = cut ? "看剖面" : "看外形";
-      b.onclick = () => {
-        const s = current();
-        dialog.close();
-        library.setSource("local");
-        if (s.schematic || (s.diagram && cut)) setCut(cut);
-        select((cut && s.diagram ? s.diagram : s.local).i, s, !!s.parts && cut);
-        window.scrollTo(0, 0);
-      };
-      compare.append(b);
-    }
-    const page = "https://sketchfab.com/models/" + ref.uid;
-    const license = ref.license
-      ? '<a href="https://creativecommons.org/licenses/' +
-        ref.license +
-        '/4.0/" target="_blank" rel="noopener">CC ' +
-        ref.license.toUpperCase() +
-        " 4.0</a>"
-      : "仅在线嵌入，版权归原作者";
-    for (const btn of choices.children) press(btn, btn.dataset.uid === ref.uid);
-    $("#onlineView").innerHTML =
-      '<p class="onlineLesson"><b>观察要点　</b>' +
-      lesson(ref) +
-      '</p><iframe title="' +
-      ref.title +
-      '" src="' +
-      page +
-      '/embed?autostart=1" allow="autoplay; fullscreen; xr-spatial-tracking" allowfullscreen></iframe><p><a target="_blank" rel="noopener" href="' +
-      page +
-      '">' +
-      ref.original +
-      ' ↗</a><br><a href="' +
-      ref.profile +
-      '" target="_blank" rel="noopener">' +
-      authorName(ref) +
-      "</a> · " +
-      license +
-      "</p>";
-  }
-  function list(refs) {
-    choices.replaceChildren();
-    for (const ref of refs) {
-      const btn = document.createElement("button");
-      btn.textContent = ref.title + " · " + authorName(ref);
-      if (!preferred) {
-        const range = document.createElement("small");
-        range.textContent = scope(subject, ref);
-        btn.append(range);
-      }
-      btn.dataset.uid = ref.uid;
-      btn.onclick = () => show(ref);
-      choices.append(btn);
-    }
-    show(refs[0]);
-  }
-  const tabs = $("#sourceTypes");
-  if (preferred) list([preferred]);
-  else {
-    for (const academic of [true, false]) {
-      const refs = subject.refs.filter((r) => isAcademic(r) === academic);
-      if (!refs.length) continue;
-      const button = document.createElement("button");
-      button.textContent =
-        (academic ? "院校参考" : "其他来源") + "（" + refs.length + " 份）";
-      button.onclick = () => {
-        for (const b of tabs.children) press(b, b === button);
-        list(refs);
-      };
-      tabs.append(button);
-    }
-    tabs.firstElementChild.click();
-  }
+  open(subject.title + (subject.fdi ? " · FDI " + subject.fdi : ""), "");
+  renderReference(content, subject, preferred, subjects, (s, cut) => {
+    dialog.close();
+    library.setSource("local");
+    if (s.schematic || (s.diagram && cut)) setCut(cut);
+    select((cut && s.diagram ? s.diagram : s.local).i, s, !!s.parts && cut);
+    window.scrollTo(0, 0);
+  });
   dialog.scrollTop = 0;
 }
 function fromCard() {

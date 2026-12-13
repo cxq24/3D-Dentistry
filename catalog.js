@@ -35,6 +35,7 @@ function keywords(item) {
     title,
     title.replace(/[左右]/g, ""),
     item.original,
+    item.aliases,
     item.english,
     item.author,
     authorName(item),
@@ -60,6 +61,8 @@ function keywords(item) {
     if (jaw !== "上颌") tags.push("mandible 下颌骨");
     if (jaw !== "下颌") tags.push("maxilla 上颌骨");
   }
+  if (group === "窝洞分类") tags.push("Black 窝洞 洞形");
+  if (group === "活动义齿") tags.push("活动修复 可摘义齿");
   if (group === "分层示意") tags.push("纵剖面 牙釉质 牙本质 牙髓 牙骨质");
   if (fdi) {
     tags.push(+fdi[0] > 4 ? "乳牙 primary deciduous" : "恒牙 permanent");
@@ -170,6 +173,9 @@ export function createCatalog(
       "口底与舌",
       "舌骨上肌",
       "唾液腺",
+      "鼻腔与上颌",
+      "软腭与咽",
+      "舌骨与吞咽",
       "可分层",
     ],
     online: [
@@ -184,6 +190,13 @@ export function createCatalog(
       "口底与舌",
       "唾液腺",
       "发育与磨耗",
+      "牙体缺损",
+      "窝洞分类",
+      "固定修复",
+      "活动义齿",
+      "神经与血管",
+      "鼻腔与上颌",
+      "软腭与咽",
     ],
   };
   const fields = [

@@ -49,7 +49,7 @@ with sync_playwright() as p:
     t.locator('#gallery [data-id=fdi21]').tap()
     assert not any('sketchfab.com' in path for path in requests)
     t.route('https://sketchfab.com/**',lambda route:route.fulfill(status=200,body='test viewer'))
-    t.tap('#related button:text("院校参考")')
+    t.tap('#related button:text("教学参考")')
     t.wait_for_selector("iframe")
     assert t.locator('iframe').get_attribute('src').startswith('https://sketchfab.com/models/')
     t.tap('#close')

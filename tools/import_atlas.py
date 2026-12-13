@@ -104,6 +104,36 @@ structures = {
     'FJ1579': ('FMA46292','Right digastric'),
     'FJ1576': ('FMA45827','Left stylohyoid'),
     'FJ1598': ('FMA45826','Right stylohyoid'),
+    'FJ3395': ('FMA9710','Vomer'),
+    'FJ3199': ('FMA52740','Ethmoid'),
+    'FJ3378': ('FMA53647','Right nasal bone'),
+    'FJ3272': ('FMA53648','Left nasal bone'),
+    'FJ3369': ('FMA54737','Right inferior nasal concha'),
+    'FJ3263': ('FMA54738','Left inferior nasal concha'),
+    'FJ2741': ('FMA46729','Left levator veli palatini'),
+    'FJ2753': ('FMA46728','Right levator veli palatini'),
+    'FJ2760': ('FMA46731','Right tensor veli palatini'),
+    'FJ2748': ('FMA46732','Left tensor veli palatini'),
+    'FJ2762': ('FMA46733','Uvular muscle'),
+    'FJ2755': ('FMA46671','Right palatopharyngeus'),
+    'FJ2743': ('FMA46672','Left palatopharyngeus'),
+    'FJ2747': ('FMA46632','Left superior pharyngeal constrictor'),
+    'FJ2759': ('FMA46631','Right superior pharyngeal constrictor'),
+    'FJ2742': ('FMA46633','Right middle pharyngeal constrictor'),
+    'FJ2754': ('FMA46634','Left middle pharyngeal constrictor'),
+    'FJ2752': ('FMA46635','Right inferior pharyngeal constrictor'),
+    'FJ2740': ('FMA46636','Left inferior pharyngeal constrictor'),
+    'FJ2758': ('FMA46667','Right stylopharyngeus'),
+    'FJ2746': ('FMA46668','Left stylopharyngeus'),
+    'FJ2808': ('FMA55099','Thyroid cartilage'),
+    'FJ2769': ('FMA9615','Cricoid cartilage'),
+    'FJ2770': ('FMA55130','Epiglottis'),
+    'FJ2771': ('FMA55227','Hyo-epiglottic ligament'),
+    'FJ2807': ('FMA55230','Thyro-epiglottic ligament'),
+    'FJ2756': ('FMA55619','Right pterygomandibular raphe'),
+    'FJ2744': ('FMA55620','Left pterygomandibular raphe'),
+    'FJ2764': ('FMA72309','Right stylohyoid ligament'),
+    'FJ2763': ('FMA72311','Left stylohyoid ligament'),
 }
 for code,(fma,name) in structures.items():
     filename = code+'.obj'
@@ -112,6 +142,10 @@ for code,(fma,name) in structures.items():
     assert all('# '+key+' : '+value in header for key,value in [
         ('File ID',code), ('Concept ID',fma), ('English name',name)])
     meshes[code]=trimesh.load(BytesIO(raw),file_type='obj',process=False)
+
+    # Bound the size of the larger pharyngeal meshes for mobile downloads.
+    if len(meshes[code].faces)>30000 and 'FJ2740' <= code <= 'FJ2762':
+        meshes[code]=meshes[code].simplify_quadric_decimation(face_count=30000)
 
 def group(key,title,en,category,quadrants,positions='1234567',extras=(),yaw=0):
     ids=[q+n for q in quadrants for n in positions]
@@ -157,7 +191,7 @@ region('zygoma','颧骨与上颌骨','Zygomatic bones and maxillae','颌面骨',
 region('skullBase','蝶骨与颌面骨','Sphenoid and facial skeleton','颌面骨','蝶骨',[3394],upper+lower+temporal+zygomatic,
        '从后方辨认蝶骨翼突，比较翼突、上颌后缘和下颌支的位置。这里只展示部分颅骨。','1234')
 region('tmj','颞下颌关节 · 骨性关系','TMJ bony landmarks','颞下颌关节','颞骨',temporal,lower,
-       '转到侧面，找到下颌髁突、颞骨下颌窝和关节结节。本地仅展示骨性关系，关节盘、韧带见院校参考。',yaw=-68)
+       '转到侧面，找到下颌髁突、颞骨下颌窝和关节结节。本地仅展示骨性关系，关节盘、韧带见教学参考。',yaw=-68)
 region('tongue','舌与下牙弓','Tongue and mandibular arch','口底与舌','舌',[2761],lower,
        '从上方辨认舌尖、舌体和舌背，沿舌侧缘观察其与下颌牙弓的空间关系。')
 region('genioglossus','颏舌肌','Genioglossus','口底与舌','颏舌肌',[2738,2750],lower+hyoid,
@@ -185,4 +219,50 @@ for key,title,en,ids,note in [
     region(key,title,en,'唾液腺',title,ids,lower+mylo,note)
     catalog[-1]['muscles']=['FJ'+str(i) for i in mylo]
 
+# The selected dental arch is a spatial landmark, not an indication of muscle origin.
+palate=upper+[3273,3379]
+elevators=[2741,2753]
+tensors=[2748,2760]
+raphe=[2744,2756]
+larynx=[2808,2769]
+superior=[2747,2759]
+middle=[2754,2742]
+inferior=[2740,2752]
+def oral(key,title,en,topic,focus,ids,bones,note,yaw,qs='12',soft=(),color='#bf6364'):
+    region(key,title,en,topic,focus,ids,bones+list(soft),note,qs,yaw)
+    catalog[-1].update(tint=color,muscles=['FJ'+str(i) for i in soft])
+
+nose='鼻腔与上颌'
+oral('septum','骨性鼻中隔与硬腭','Bony nasal septum and hard palate',nose,'筛骨与犁骨',[3199,3395],palate,
+     '从后方辨认筛骨垂直板与犁骨，向下追踪到硬腭。着色包括整个筛骨，鼻中隔软骨未展示。',155,color='#cf925f')
+oral('nasalBones','鼻骨与上颌骨额突','Nasal bones and frontal processes of maxillae',nose,'鼻骨',[3272,3378],upper,
+     '从正面找到成对鼻骨，沿外侧缘辨认上颌骨额突，再向下定位梨状孔。',-20,color='#cc9856')
+oral('conchae','下鼻甲与鼻底','Inferior nasal conchae and nasal floor',nose,'下鼻甲',[3263,3369],palate+[3395],
+     '从前方看下鼻甲自鼻腔外侧壁向内卷曲的位置，对照鼻底与下鼻道的高度。',12,color='#d98758')
+velum='软腭与咽'
+oral('levator','腭帆提肌','Levator veli palatini',velum,'腭帆提肌',elevators,palate+temporal,
+     '从后方沿左右肌束向内下方追踪，辨认腭帆提肌在软腭处会合的方向。',160)
+oral('tensor','腭帆张肌','Tensor veli palatini',velum,'腭帆张肌',tensors,palate+[3394],
+     '从侧后方观察肌束与蝶骨翼突的关系，再转到下方寻找向内转折的区域。',128)
+oral('uvula','悬雍垂肌与腭帆肌','Musculus uvulae and soft palate muscles',velum,'悬雍垂肌',[2762],palate,
+     '辨认硬腭后方正中的小肌束，比较其与两侧腭帆提肌和腭帆张肌的走向。未展示黏膜外形。',165,soft=elevators+tensors,color='#e2a037')
+oral('palatopharyngeus','腭咽肌','Palatopharyngeus',velum,'腭咽肌',[2743,2755],palate+larynx,
+     '沿硬腭后方观察向下延伸的成对肌束，辨认软腭、咽壁与甲状软骨之间的关系。',135)
+oral('stylopharyngeus','茎突咽肌','Stylopharyngeus',velum,'茎突咽肌',[2746,2758],temporal+hyoid+larynx,
+     '从侧面追踪茎突附近向下延伸的肌束，比较其与舌骨和喉软骨的高度。',118,'34')
+oral('constrictors','咽缩肌群','Pharyngeal constrictors',velum,'咽缩肌群',superior+middle+inferior,hyoid+larynx,
+     '从后方由上至下寻找三对咽缩肌的重叠边缘，再从侧面辨认其与舌骨和喉软骨的关系。',148,'34')
+oral('raphe','翼下颌缝与咽上缩肌','Pterygomandibular raphe and superior constrictor',velum,'翼下颌缝',raphe,lower+[3394],
+     '转至后外侧，沿最后方磨牙后方寻找翼下颌缝及其与咽上缩肌的衔接。此处未显示颊肌。',-119,'34',superior,'#e6af43')
+swallow='舌骨与吞咽'
+oral('styloidLigament','茎突舌骨韧带','Stylohyoid ligament',swallow,'茎突舌骨韧带',[2763,2764],temporal+hyoid,
+     '沿细长的韧带追踪颞骨茎突与舌骨小角之间的连线，和茎突舌骨肌对比。',-68,'34',color='#cf9941')
+oral('epiglottis','舌根与会厌','Tongue base and epiglottis',swallow,'会厌',[2770],hyoid+larynx,
+     '从侧后方观察会厌与舌根、舌骨和甲状软骨的关系。模型只展示静态位置。',123,'34',[2761],'#e4a640')
+oral('epiglotticLigaments','会厌韧带','Hyoepiglottic and thyroepiglottic ligaments',swallow,'会厌韧带',[2771,2807],hyoid+[2808,2770],
+     '放大侧面，辨认会厌与舌骨、甲状软骨之间两处长短不同的韧带。',70,'34',color='#cf772c')
+oral('larynx','舌骨与喉软骨','Hyoid and laryngeal cartilages',swallow,'喉软骨',larynx,hyoid,
+     '自上而下定位舌骨、甲状软骨与环状软骨，转到后方对照环状软骨板和前方软骨弓。',-44,'34',color='#69b4ac')
+oral('middleConstrictor','舌骨与咽中缩肌','Middle pharyngeal constrictor and hyoid',swallow,'咽中缩肌',middle,hyoid+larynx,
+     '以舌骨大角为标志，观察咽中缩肌向后展开的位置及与上下两组咽缩肌的重叠。',109,'34',superior+inferior,'#d99a35')
 Path('atlas.json').write_text(json.dumps(catalog,ensure_ascii=False,indent=2)+'\n')

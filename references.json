@@ -26,7 +26,8 @@
       "upperArchRight",
       "lowerArchLeft",
       "lowerArchRight"
-    ]
+    ],
+    "note": "把上下切牙中线对齐，从侧面观察第一磨牙与对颌牙的相对位置。"
   },
   {
     "uid": "1cc71711c50d4d0bb89f3380bafe2d8c",
@@ -62,7 +63,8 @@
     "group": "恒牙",
     "fdi": "36",
     "jaw": "下颌",
-    "license": "by"
+    "license": "by",
+    "note": "从咬合面数出颊侧牙尖，找出远中尖与远中颊尖的分界。"
   },
   {
     "uid": "e719a474ef7e4bd7abec508f85f1e984",
@@ -73,7 +75,8 @@
     "group": "恒牙",
     "fdi": "26",
     "jaw": "上颌",
-    "license": "by"
+    "license": "by",
+    "note": "沿斜嵴由近中舌尖走向远中颊尖，辨认它分隔的窝。"
   },
   {
     "uid": "bd930c9b9da14f2a9a8c9b130b0e08a2",
@@ -84,7 +87,8 @@
     "group": "恒牙",
     "fdi": "13 / 23",
     "jaw": "上颌",
-    "license": "by"
+    "license": "by",
+    "note": "从舌面沿舌嵴追踪到舌隆突，比较嵴两侧的舌窝。"
   },
   {
     "uid": "c8a7c2d9280d4c92bc651cfa1459866a",
@@ -95,7 +99,8 @@
     "group": "恒牙",
     "fdi": "21",
     "jaw": "上颌",
-    "license": "by"
+    "license": "by",
+    "note": "先遮住牙根，仅凭两侧切角和牙冠轮廓判断近远中，再用牙根方向复核。"
   },
   {
     "uid": "f9b48a29d34f4923b683433f030c5c70",
@@ -106,7 +111,8 @@
     "group": "恒牙",
     "fdi": "24",
     "jaw": "上颌",
-    "license": "by"
+    "license": "by",
+    "note": "从近中面追踪边缘嵴附近的沟，观察它与牙颈部凹陷的位置。"
   },
   {
     "uid": "fe59fe04725446479bc1115bb12d0ad8",
@@ -117,7 +123,8 @@
     "group": "恒牙",
     "fdi": "35",
     "jaw": "下颌",
-    "license": "by"
+    "license": "by",
+    "note": "从舌侧数出牙尖，再回到咬合面判断沟的分支。"
   },
   {
     "uid": "5e89ddbfc6454e2e8e09c645574b8932",
@@ -128,7 +135,8 @@
     "group": "恒牙",
     "fdi": "22",
     "jaw": "上颌",
-    "license": "by"
+    "license": "by",
+    "note": "转向舌面，比较舌窝深浅和两侧边缘嵴的高度。"
   },
   {
     "uid": "90dcbf474e5a4d97b8783b7eb2b9c4b7",
@@ -139,7 +147,8 @@
     "group": "恒牙",
     "fdi": "31",
     "jaw": "下颌",
-    "license": "by"
+    "license": "by",
+    "note": "沿切缘向根尖观察，比较近远中两侧轮廓的对称性。"
   },
   {
     "uid": "00fa4f74e10b4769830bf60469c65e27",
@@ -150,7 +159,8 @@
     "group": "恒牙",
     "fdi": "32",
     "jaw": "下颌",
-    "license": "by"
+    "license": "by",
+    "note": "从切端看切缘远中段的转折，判断它相对舌隆突的位置。"
   },
   {
     "uid": "1082011ab5aa46bb96b2af6a02a4ec0c",
@@ -161,7 +171,8 @@
     "group": "恒牙",
     "fdi": "33",
     "jaw": "下颌",
-    "license": "by"
+    "license": "by",
+    "note": "从邻面观察牙尖顶相对牙根长轴的位置，再比较唇侧与舌侧的隆起。"
   },
   {
     "uid": "935637a703dc49eb9eeec9b15a8a5c4c",
@@ -172,7 +183,8 @@
     "group": "恒牙",
     "fdi": "34",
     "jaw": "下颌",
-    "license": "by"
+    "license": "by",
+    "note": "在舌侧寻找舌尖和近中舌沟，比较颊舌两尖的高度差。"
   },
   {
     "uid": "69f3142830064588b000b04bea0ee09f",
@@ -183,7 +195,8 @@
     "group": "恒牙",
     "fdi": "25",
     "jaw": "上颌",
-    "license": "by"
+    "license": "by",
+    "note": "找出近、远中两端的小窝，比较它们之间的中央沟与第一前磨牙的差别。"
   },
   {
     "uid": "e035713849d1438791306e25235ac452",
@@ -194,7 +207,8 @@
     "group": "恒牙",
     "fdi": "27",
     "jaw": "上颌",
-    "license": "by"
+    "license": "by",
+    "note": "从远中观察远中舌尖的发育程度，再转至根面辨认根分叉。"
   },
   {
     "uid": "1b3c50ded70c4b6297d4526a733a9cf1",
@@ -205,7 +219,8 @@
     "group": "恒牙",
     "fdi": "28",
     "jaw": "上颌",
-    "license": "by"
+    "license": "by",
+    "note": "先辨认咬合面的轮廓，再从根尖方向判断各根是否彼此分离。"
   },
   {
     "uid": "561bb06b3b084b84978163906de1c2b5",
@@ -216,7 +231,8 @@
     "group": "恒牙",
     "fdi": "38",
     "jaw": "下颌",
-    "license": "by"
+    "license": "by",
+    "note": "从颊侧追踪根分叉，比较根尖方向与第二磨牙的差异。"
   },
   {
     "uid": "9481d0b5150b44f2bfbbb53b688cdf87",
@@ -227,7 +243,8 @@
     "group": "形态变异",
     "fdi": "26",
     "jaw": "上颌",
-    "license": "by"
+    "license": "by",
+    "note": "对照原作标记，区分两条根管与外部牙根的轮廓。此例不代表常见根管数。"
   },
   {
     "uid": "608b92d539504e7c849b0bb5096301a1",
@@ -238,7 +255,8 @@
     "group": "乳牙",
     "fdi": "61",
     "jaw": "上颌",
-    "license": "by"
+    "license": "by",
+    "note": "观察牙冠的近远中宽度与冠高之比，与上颌恒中切牙对比。"
   },
   {
     "uid": "81ff650c0fe14c308c13fc3b4ffd7dc5",
@@ -249,7 +267,8 @@
     "group": "乳牙",
     "fdi": "62",
     "jaw": "上颌",
-    "license": "by"
+    "license": "by",
+    "note": "将乳侧切牙和乳中切牙的切缘对齐，比较牙冠宽度和远中切角。"
   },
   {
     "uid": "905b91b732504abc8e0923c70cbe7efa",
@@ -260,7 +279,8 @@
     "group": "乳牙",
     "fdi": "63",
     "jaw": "上颌",
-    "license": "by"
+    "license": "by",
+    "note": "从唇面比较近、远中牙尖嵴长度，再对照同侧恒尖牙。"
   },
   {
     "uid": "3a097dbbf59b45e380452cc473c1136f",
@@ -271,7 +291,8 @@
     "group": "乳牙",
     "fdi": "64",
     "jaw": "上颌",
-    "license": "by"
+    "license": "by",
+    "note": "从颊面寻找近中颈部隆起，转至根侧观察牙根分开的位置。"
   },
   {
     "uid": "2a1f94a0b3c14ffea25adba6c4ad0c21",
@@ -282,7 +303,8 @@
     "group": "乳牙",
     "fdi": "65",
     "jaw": "上颌",
-    "license": "by"
+    "license": "by",
+    "note": "在咬合面寻找斜嵴，比较第二乳磨牙与第一恒磨牙的相似之处。"
   },
   {
     "uid": "5db37732979d42858a63835c448ae938",
@@ -293,7 +315,8 @@
     "group": "乳牙",
     "fdi": "72",
     "jaw": "下颌",
-    "license": "by"
+    "license": "by",
+    "note": "沿切缘观察远中切角的圆钝程度，再比较根尖偏向。"
   },
   {
     "uid": "7af5b4caf60f4453a4142b6845b9d898",
@@ -304,7 +327,8 @@
     "group": "乳牙",
     "fdi": "73",
     "jaw": "下颌",
-    "license": "by"
+    "license": "by",
+    "note": "从舌面辨认舌隆突，观察牙尖与牙颈之间的距离。"
   },
   {
     "uid": "4b693b87f0504c5c8b507bf4b9360ad0",
@@ -315,7 +339,8 @@
     "group": "乳牙",
     "fdi": "74",
     "jaw": "下颌",
-    "license": "by"
+    "license": "by",
+    "note": "从近中侧观察颈部隆起和近中根的宽度，辨认牙冠最突出的部位。"
   },
   {
     "uid": "3499c29351e94e96b7b5983ab4bc1a23",
@@ -326,7 +351,8 @@
     "group": "乳牙",
     "fdi": "75",
     "jaw": "下颌",
-    "license": "by"
+    "license": "by",
+    "note": "比较颊侧和舌侧牙尖数，追踪颊沟与咬合面沟的连接。"
   },
   {
     "uid": "a2c3d9bd82274fa187ee482bbe750d78",
@@ -370,7 +396,8 @@
     "related": [
       "palateArch",
       "upperArchBone"
-    ]
+    ],
+    "note": "从鼻腔侧观察硬腭骨缝，辨认腭骨水平板与上颌骨腭突的分界。"
   },
   {
     "uid": "99a7eaceeb9448488901b2fb2af3a0c7",
@@ -381,7 +408,8 @@
     "group": "髓腔与根管",
     "fdi": "21",
     "jaw": "上颌",
-    "license": ""
+    "license": "",
+    "note": "从唇舌向和近远中向分别观察髓室，找出向切缘延伸的髓角。"
   },
   {
     "uid": "4779673ffd7343adba33558f793b2e7c",
@@ -392,7 +420,8 @@
     "group": "髓腔与根管",
     "fdi": "22",
     "jaw": "上颌",
-    "license": ""
+    "license": "",
+    "note": "从邻面追踪根管的末段，比较它与牙根外轮廓的弯曲方向。"
   },
   {
     "uid": "1d050e51478e4cae804ccbe51f3ae54f",
@@ -403,7 +432,8 @@
     "group": "髓腔与根管",
     "fdi": "23",
     "jaw": "上颌",
-    "license": ""
+    "license": "",
+    "note": "沿牙尖下方的髓角向根方追踪，观察髓室怎样过渡为根管。"
   },
   {
     "uid": "5acfc8caa2c846ce8aef51f0f3403665",
@@ -414,7 +444,8 @@
     "group": "髓腔与根管",
     "fdi": "24",
     "jaw": "上颌",
-    "license": ""
+    "license": "",
+    "note": "从咬合面辨认颊、腭向的髓角，再看根管从髓室底延伸的方向。"
   },
   {
     "uid": "b551fb116d374dc7bd6b9f5cc66bb462",
@@ -425,7 +456,8 @@
     "group": "髓腔与根管",
     "fdi": "25",
     "jaw": "上颌",
-    "license": ""
+    "license": "",
+    "note": "比较颊舌方向和近远中方向的髓室宽度，观察根管是否分开。"
   },
   {
     "uid": "efcb762c4fab4a9b806b4abaf33e10dc",
@@ -436,7 +468,8 @@
     "group": "髓腔与根管",
     "fdi": "26",
     "jaw": "上颌",
-    "license": ""
+    "license": "",
+    "note": "按颊侧与腭侧辨认髓室底的根管口，比较各开口间的位置关系。"
   },
   {
     "uid": "44d983cdd6e24ec6b3595e0dce691abc",
@@ -447,7 +480,8 @@
     "group": "髓腔与根管",
     "fdi": "27",
     "jaw": "上颌",
-    "license": ""
+    "license": "",
+    "note": "将髓室底朝向自己，对照第一磨牙观察根管口分布的差别。"
   },
   {
     "uid": "f50dea4112094c11a6d9e1de33ebe0e5",
@@ -458,7 +492,8 @@
     "group": "髓腔与根管",
     "fdi": "28",
     "jaw": "上颌",
-    "license": ""
+    "license": "",
+    "note": "辨认髓室底的轮廓，讨论牙根形态变化与根管口排列的关系。"
   },
   {
     "uid": "0367e516f77247da9d59788b3366907b",
@@ -469,7 +504,8 @@
     "group": "髓腔与根管",
     "fdi": "31 / 41",
     "jaw": "下颌",
-    "license": ""
+    "license": "",
+    "note": "从邻面观察髓腔的唇舌径，再转向唇面比较其近远中径。"
   },
   {
     "uid": "db1c8f60b4d6466ab6ab66f050a50209",
@@ -480,7 +516,8 @@
     "group": "髓腔与根管",
     "fdi": "32 / 42",
     "jaw": "下颌",
-    "license": ""
+    "license": "",
+    "note": "沿切缘至根尖观察髓腔中线的变化，留意舌侧的轮廓。"
   },
   {
     "uid": "fccd755e6ae0475cb862992f2c89dbc9",
@@ -491,7 +528,8 @@
     "group": "髓腔与根管",
     "fdi": "33",
     "jaw": "下颌",
-    "license": ""
+    "license": "",
+    "note": "从牙尖下方追踪至根尖，比较冠部髓角与根管最窄处的宽度。"
   },
   {
     "uid": "189fb79055074ee087faed715054580d",
@@ -502,7 +540,8 @@
     "group": "髓腔与根管",
     "fdi": "34",
     "jaw": "下颌",
-    "license": ""
+    "license": "",
+    "note": "将颊尖和舌尖分别与髓角对齐，辨认髓室向根管收窄的位置。"
   },
   {
     "uid": "63067111330b4ef18f1da968723af219",
@@ -513,7 +552,8 @@
     "group": "髓腔与根管",
     "fdi": "35",
     "jaw": "下颌",
-    "license": ""
+    "license": "",
+    "note": "从咬合面观察髓角的投影，比较髓室与舌侧牙尖的对应关系。"
   },
   {
     "uid": "c128349e00d94ed9a2acf1920e8aa231",
@@ -524,7 +564,8 @@
     "group": "髓腔与根管",
     "fdi": "36",
     "jaw": "下颌",
-    "license": ""
+    "license": "",
+    "note": "在髓室底区分近中和远中根管口，再沿各自走向观察是否汇合。"
   },
   {
     "uid": "d20f4049ed2243c4b538df572075aa2d",
@@ -535,7 +576,8 @@
     "group": "髓腔与根管",
     "fdi": "37 / 47",
     "jaw": "下颌",
-    "license": ""
+    "license": "",
+    "note": "比较近中与远中髓室壁的轮廓，沿根长轴追踪根管形态。"
   },
   {
     "uid": "083f7f88c5644a79aa13f1b193865b47",
@@ -546,7 +588,8 @@
     "group": "髓腔与根管",
     "fdi": "38",
     "jaw": "下颌",
-    "license": ""
+    "license": "",
+    "note": "旋转模型辨认根管弯曲的方向，讨论单一投影可能遮挡哪些分支。"
   },
   {
     "uid": "b88d6d2bb4954bef9fcba00bd5c6206c",
@@ -557,7 +600,8 @@
     "group": "形态变异",
     "fdi": "31",
     "jaw": "下颌",
-    "license": ""
+    "license": "",
+    "note": "从邻面观察唇、舌侧两条根管，在根尖附近判断是否汇合。"
   },
   {
     "uid": "4cffce2a3aee498db129890f8effe5ee",
@@ -568,7 +612,8 @@
     "group": "形态变异",
     "fdi": "32 / 42",
     "jaw": "下颌",
-    "license": ""
+    "license": "",
+    "note": "先在唇面寻找重叠的管影，再转向邻面区分两条根管。"
   },
   {
     "uid": "64c9d893d46c4a92a82051c0173c38c3",
@@ -794,7 +839,8 @@
     "group": "恒牙",
     "fdi": "11",
     "jaw": "上颌",
-    "license": "by-nc-sa"
+    "license": "by-nc-sa",
+    "note": "沿近中邻面从切缘向颈部观察牙颈线的弯曲程度。"
   },
   {
     "uid": "77bbbf07b9614799bf056a67eabd9872",
@@ -805,7 +851,8 @@
     "group": "恒牙",
     "fdi": "12",
     "jaw": "上颌",
-    "license": "by-nc-sa"
+    "license": "by-nc-sa",
+    "note": "从切端俯视舌面，比较舌隆突与切缘的相对位置。"
   },
   {
     "uid": "cdfddea4021c4ad6b9099df52035b8fd",
@@ -816,7 +863,8 @@
     "group": "恒牙",
     "fdi": "15",
     "jaw": "上颌",
-    "license": "by-nc-sa"
+    "license": "by-nc-sa",
+    "note": "从颊面比较两侧牙尖嵴斜度，再看牙冠向颈部收窄的幅度。"
   },
   {
     "uid": "31a5122c067a4db6823d4568feb0c90e",
@@ -827,7 +875,8 @@
     "group": "恒牙",
     "fdi": "16",
     "jaw": "上颌",
-    "license": "by-nc-sa"
+    "license": "by-nc-sa",
+    "note": "从腭面观察两舌尖的大小差异，寻找舌沟延伸的终点。"
   },
   {
     "uid": "6eb5d2dbc27c403d8badee545bc7d8bb",
@@ -838,7 +887,8 @@
     "group": "恒牙",
     "fdi": "17",
     "jaw": "上颌",
-    "license": "by-nc-sa"
+    "license": "by-nc-sa",
+    "note": "把第一、第二磨牙都转到颊侧，比较远中颊尖的相对大小。"
   },
   {
     "uid": "4076a1647c1a4c16bef8ad626209b60f",
@@ -849,7 +899,8 @@
     "group": "恒牙",
     "fdi": "18",
     "jaw": "上颌",
-    "license": "by-nc-sa"
+    "license": "by-nc-sa",
+    "note": "转至根面，观察根尖是否聚拢，并比较根部与冠部的宽度。"
   },
   {
     "uid": "d3e679468c3240f8bd2fd43620af51f9",
@@ -860,7 +911,8 @@
     "group": "恒牙",
     "fdi": "21",
     "jaw": "上颌",
-    "license": "by-nc-sa"
+    "license": "by-nc-sa",
+    "note": "沿唇面自切缘向颈部移动，比较不同高度的近远中宽度。"
   },
   {
     "uid": "4e820ed5bf9b43a1bc0bbcc36bfe4c20",
@@ -871,7 +923,8 @@
     "group": "恒牙",
     "fdi": "22",
     "jaw": "上颌",
-    "license": "by-nc-sa"
+    "license": "by-nc-sa",
+    "note": "对比两侧切角，沿远中缘追踪至牙颈部，辨认可见的弧度变化。"
   },
   {
     "uid": "a2a40fcbe4f54be6b0ec147a74ebb895",
@@ -882,7 +935,8 @@
     "group": "恒牙",
     "fdi": "23",
     "jaw": "上颌",
-    "license": "by-nc-sa"
+    "license": "by-nc-sa",
+    "note": "找到牙尖顶与唇轴嵴，观察它们是否与牙根长轴一致。"
   },
   {
     "uid": "026eb9d797e34cc9a838f579b812cf7b",
@@ -893,7 +947,8 @@
     "group": "恒牙",
     "fdi": "24",
     "jaw": "上颌",
-    "license": "by-nc-sa"
+    "license": "by-nc-sa",
+    "note": "沿中央沟观察近、远中窝，比较两侧边缘嵴的连续性。"
   },
   {
     "uid": "c2337a6bb1004b93a566ce5236b977d6",
@@ -904,7 +959,8 @@
     "group": "恒牙",
     "fdi": "25",
     "jaw": "上颌",
-    "license": "by-nc-sa"
+    "license": "by-nc-sa",
+    "note": "将观察方向对准牙长轴，比较颊尖与腭尖的相对位置。"
   },
   {
     "uid": "a12cba63edb945aeb40903f431c4951c",
@@ -915,7 +971,8 @@
     "group": "恒牙",
     "fdi": "28",
     "jaw": "上颌",
-    "license": "by-nc-sa"
+    "license": "by-nc-sa",
+    "note": "从咬合面判断牙冠最窄的一侧，寻找牙尖和沟的分界。"
   },
   {
     "uid": "df317708efc94d8094c62c886e2b6ada",
@@ -926,7 +983,8 @@
     "group": "恒牙",
     "fdi": "31",
     "jaw": "下颌",
-    "license": "by-nc-sa"
+    "license": "by-nc-sa",
+    "note": "从根面观察牙根近远中向的扁平程度，再比较邻面凹陷。"
   },
   {
     "uid": "7d7dd80860914c1792ac46f2b89e16ea",
@@ -937,7 +995,8 @@
     "group": "恒牙",
     "fdi": "32",
     "jaw": "下颌",
-    "license": "by-nc-sa"
+    "license": "by-nc-sa",
+    "note": "转到舌面观察边缘嵴形态，寻找舌隆突相对牙冠中线的位置。"
   },
   {
     "uid": "31715afe8243419aa484e8623a581860",
@@ -948,7 +1007,8 @@
     "group": "恒牙",
     "fdi": "34",
     "jaw": "下颌",
-    "license": "by-nc-sa"
+    "license": "by-nc-sa",
+    "note": "沿颊尖三角嵴向舌侧追踪，辨认横嵴与近远中窝。"
   },
   {
     "uid": "da1099893ab7492c9f8257cb882a5887",
@@ -959,7 +1019,8 @@
     "group": "恒牙",
     "fdi": "36",
     "jaw": "下颌",
-    "license": "by-nc-sa"
+    "license": "by-nc-sa",
+    "note": "沿颊侧自近中数牙尖，再将颊沟与咬合面沟对应。"
   },
   {
     "uid": "85a242d1f63b4c2785647ecd043f8ebe",
@@ -970,7 +1031,8 @@
     "group": "恒牙",
     "fdi": "37",
     "jaw": "下颌",
-    "license": "by-nc-sa"
+    "license": "by-nc-sa",
+    "note": "先看咬合面中央沟，再观察向颊舌两侧分出的沟。"
   },
   {
     "uid": "35f412aacaba46d5a169144144d54cb7",
@@ -981,7 +1043,8 @@
     "group": "恒牙",
     "fdi": "38",
     "jaw": "下颌",
-    "license": "by-nc-sa"
+    "license": "by-nc-sa",
+    "note": "比较近远中根的分离程度，观察牙根走向与冠部中线的夹角。"
   },
   {
     "uid": "1e5721c3ac684b108573d6dff97c9b2a",
@@ -992,7 +1055,8 @@
     "group": "恒牙",
     "fdi": "42",
     "jaw": "下颌",
-    "license": "by-nc-sa"
+    "license": "by-nc-sa",
+    "note": "由唇面转向远中面，比较远中切角与近中切角的形态。"
   },
   {
     "uid": "a74048f57ee343478b43288084718064",
@@ -1003,7 +1067,8 @@
     "group": "恒牙",
     "fdi": "43",
     "jaw": "下颌",
-    "license": "by-nc-sa"
+    "license": "by-nc-sa",
+    "note": "沿近中缘由牙冠向牙根追踪，判断轮廓过渡是否平直。"
   },
   {
     "uid": "f510b5e6f64d490a8e8349cd58974582",
@@ -1014,7 +1079,8 @@
     "group": "恒牙",
     "fdi": "44",
     "jaw": "下颌",
-    "license": "by-nc-sa"
+    "license": "by-nc-sa",
+    "note": "从邻面比较颊舌两尖的高度，判断咬合面倾斜方向。"
   },
   {
     "uid": "79757ad2ef354483ade6d11eb5947dd0",
@@ -1025,7 +1091,8 @@
     "group": "恒牙",
     "fdi": "46",
     "jaw": "下颌",
-    "license": "by-nc-sa"
+    "license": "by-nc-sa",
+    "note": "以两条颊沟为定位点，找出颊面和咬合面的对应区域。"
   },
   {
     "uid": "6ab34e265b73467a94be29b3887a1c64",
@@ -1036,7 +1103,8 @@
     "group": "恒牙",
     "fdi": "48",
     "jaw": "下颌",
-    "license": "by-nc-sa"
+    "license": "by-nc-sa",
+    "note": "从远中面观察末端牙尖的轮廓，比较两侧冠缘的汇聚程度。"
   },
   {
     "uid": "9af06a1f6c864987946198ae5152143f",
@@ -1047,7 +1115,8 @@
     "group": "乳牙",
     "fdi": "54",
     "jaw": "上颌",
-    "license": "by-nc-sa"
+    "license": "by-nc-sa",
+    "note": "从近中面辨认颊侧颈嵴，沿牙颈向根方观察根分叉起点。"
   },
   {
     "uid": "87c6083d4753417389b0162cae1e3784",
@@ -1058,7 +1127,8 @@
     "group": "乳牙",
     "fdi": "64",
     "jaw": "上颌",
-    "license": "by"
+    "license": "by",
+    "note": "先看近中颊尖，再沿颊面向远中比较两侧牙尖发育程度。"
   },
   {
     "uid": "b949cb209115423d8ef85036b3f2f00d",
@@ -1069,7 +1139,8 @@
     "group": "乳牙",
     "fdi": "85",
     "jaw": "下颌",
-    "license": "by-nc-sa"
+    "license": "by-nc-sa",
+    "note": "从根尖方向观察两根之间的间隙，并与牙冠宽度比较。"
   },
   {
     "uid": "275b1c512ceb41c48bc24f30e82a90fc",
@@ -1080,7 +1151,8 @@
     "group": "恒牙",
     "fdi": "11",
     "jaw": "上颌",
-    "license": ""
+    "license": "",
+    "note": "在唇面标出近中切角、远中切角与牙颈线最高点。"
   },
   {
     "uid": "abea6daa62524d379cc4842b6f1d725c",
@@ -1091,7 +1163,8 @@
     "group": "恒牙",
     "fdi": "12",
     "jaw": "上颌",
-    "license": ""
+    "license": "",
+    "note": "从邻面辨认舌隆突和切缘，观察舌窝向切缘过渡的弧度。"
   },
   {
     "uid": "803333494caa434fb06da662356d0bd0",
@@ -1102,7 +1175,8 @@
     "group": "恒牙",
     "fdi": "13",
     "jaw": "上颌",
-    "license": ""
+    "license": "",
+    "note": "对照同侧侧切牙和第一前磨牙，判断尖牙在牙弓转角处的形态特点。"
   },
   {
     "uid": "8876a8495c2c4e208f92027054d65b7c",
@@ -1113,7 +1187,8 @@
     "group": "恒牙",
     "fdi": "14",
     "jaw": "上颌",
-    "license": ""
+    "license": "",
+    "note": "从咬合面找出两条三角嵴，比较颊舌方向与近远中方向的宽度。"
   },
   {
     "uid": "e13212bcf85c41ee96839305acc51d69",
@@ -1124,7 +1199,8 @@
     "group": "恒牙",
     "fdi": "15",
     "jaw": "上颌",
-    "license": ""
+    "license": "",
+    "note": "观察颊舌两尖之间的沟纹，比较其与第一前磨牙的复杂程度。"
   },
   {
     "uid": "f9a26e43f96e4798a63763ed326cb6ee",
@@ -1135,7 +1211,8 @@
     "group": "恒牙",
     "fdi": "17",
     "jaw": "上颌",
-    "license": ""
+    "license": "",
+    "note": "比较近中缘与远中缘的宽度，判断牙冠向远中收窄的程度。"
   },
   {
     "uid": "f2727135ffc74dfea198b02651139b19",
@@ -1146,7 +1223,8 @@
     "group": "恒牙",
     "fdi": "22",
     "jaw": "上颌",
-    "license": ""
+    "license": "",
+    "note": "将舌窝朝向自己，辨认近中和远中边缘嵴在颈部的会合位置。"
   },
   {
     "uid": "2e17266af40e4ab09fb78361d1d9e2e6",
@@ -1157,7 +1235,8 @@
     "group": "恒牙",
     "fdi": "23",
     "jaw": "上颌",
-    "license": ""
+    "license": "",
+    "note": "从切端方向观察唇面隆起，再找出牙尖相对冠中心的位置。"
   },
   {
     "uid": "3fb934f3b21d4a14b42895fbb515458a",
@@ -1168,7 +1247,8 @@
     "group": "恒牙",
     "fdi": "24",
     "jaw": "上颌",
-    "license": ""
+    "license": "",
+    "note": "辨认颊面轴嵴，转向邻面比较颊侧和腭侧的冠部突度。"
   },
   {
     "uid": "53c983edd612483c9af7873ef0076a99",
@@ -1179,7 +1259,8 @@
     "group": "恒牙",
     "fdi": "26",
     "jaw": "上颌",
-    "license": ""
+    "license": "",
+    "note": "由近中舌尖向颊侧追踪斜嵴，并在根面辨认腭根。"
   },
   {
     "uid": "b2603507b12145f59f9f09110d207c98",
@@ -1190,7 +1271,8 @@
     "group": "恒牙",
     "fdi": "27",
     "jaw": "上颌",
-    "license": ""
+    "license": "",
+    "note": "寻找远中舌尖，再对照第一磨牙判断牙冠远中轮廓的变化。"
   },
   {
     "uid": "b2b21b751c074001befc29b08dfc4366",
@@ -1201,7 +1283,8 @@
     "group": "恒牙",
     "fdi": "31",
     "jaw": "下颌",
-    "license": ""
+    "license": "",
+    "note": "沿牙冠中线比较两侧接触区到切缘的距离。"
   },
   {
     "uid": "8feec8ceaf2243b3add1a9281ceb1b56",
@@ -1212,7 +1295,8 @@
     "group": "恒牙",
     "fdi": "32",
     "jaw": "下颌",
-    "license": ""
+    "license": "",
+    "note": "观察牙冠切缘的倾斜方向，与下颌中切牙比较近远中对称性。"
   },
   {
     "uid": "707e83f19df8411c90dd3ec59aaba56e",
@@ -1223,7 +1307,8 @@
     "group": "恒牙",
     "fdi": "33",
     "jaw": "下颌",
-    "license": ""
+    "license": "",
+    "note": "从切端方向观察唇面和舌面，比较两侧牙尖嵴在牙弓方向上的延伸。"
   },
   {
     "uid": "67a56cfc0a634e459542f72e38e2fbdd",
@@ -1234,7 +1319,8 @@
     "group": "恒牙",
     "fdi": "34",
     "jaw": "下颌",
-    "license": ""
+    "license": "",
+    "note": "从颊侧观察高耸的颊尖，再转至咬合面辨认较小的舌尖。"
   },
   {
     "uid": "37ce5b7f2e2b45258cc9ac3fe94db7d7",
@@ -1245,7 +1331,8 @@
     "group": "恒牙",
     "fdi": "35",
     "jaw": "下颌",
-    "license": ""
+    "license": "",
+    "note": "按沟的走向划分咬合面，判断各个牙尖所占的面积。"
   },
   {
     "uid": "386e5b5e106048fca0c506644f9f40c3",
@@ -1256,7 +1343,8 @@
     "group": "恒牙",
     "fdi": "36",
     "jaw": "下颌",
-    "license": ""
+    "license": "",
+    "note": "在咬合面定位中央窝和远中尖，比较近、远中两半的形态。"
   },
   {
     "uid": "a135a48addef4bccbf3bea392e9c73f5",
@@ -1267,7 +1355,8 @@
     "group": "恒牙",
     "fdi": "41",
     "jaw": "下颌",
-    "license": ""
+    "license": "",
+    "note": "从切端向根方看切缘与舌隆突的对齐关系。"
   },
   {
     "uid": "c3f5ed5b353640649da45c2a7496c6b6",
@@ -1278,7 +1367,8 @@
     "group": "恒牙",
     "fdi": "42",
     "jaw": "下颌",
-    "license": ""
+    "license": "",
+    "note": "将唇面转至正前方，比较切缘两端的高度和冠缘角度。"
   },
   {
     "uid": "b8ea41820ac74e59b2e77dbc57bf210a",
@@ -1289,7 +1379,8 @@
     "group": "恒牙",
     "fdi": "43",
     "jaw": "下颌",
-    "license": ""
+    "license": "",
+    "note": "比较近远中牙尖嵴，再看远中缘向牙颈收窄的趋势。"
   },
   {
     "uid": "daaa4cf0788748598c307436dbd29a12",
@@ -1300,7 +1391,8 @@
     "group": "恒牙",
     "fdi": "44",
     "jaw": "下颌",
-    "license": ""
+    "license": "",
+    "note": "从舌面寻找近中边缘嵴和近中舌沟之间的关系。"
   },
   {
     "uid": "61f86db6fd134a88b1ca9479631376ac",
@@ -1311,7 +1403,8 @@
     "group": "恒牙",
     "fdi": "46",
     "jaw": "下颌",
-    "license": ""
+    "license": "",
+    "note": "沿远中颊沟向咬合面追踪，辨认远中尖的位置。"
   },
   {
     "uid": "7300a420bc4d4ef397bfff72acd31073",
@@ -1322,7 +1415,8 @@
     "group": "恒牙",
     "fdi": "47",
     "jaw": "下颌",
-    "license": ""
+    "license": "",
+    "note": "对照第一磨牙，比较咬合面外轮廓及颊侧牙尖数量。"
   },
   {
     "uid": "8e8b1efe1c1042e184c9d4f47eb7550f",
@@ -1333,7 +1427,8 @@
     "group": "乳牙",
     "fdi": "51",
     "jaw": "上颌",
-    "license": ""
+    "license": "",
+    "note": "从邻面观察颈部突度，比较切缘厚度和牙颈宽度。"
   },
   {
     "uid": "d06ca4701d77440aa9a3909758d87ed6",
@@ -1344,7 +1439,8 @@
     "group": "乳牙",
     "fdi": "52",
     "jaw": "上颌",
-    "license": ""
+    "license": "",
+    "note": "比较乳侧切牙的冠高与冠宽，观察它和乳中切牙的比例差异。"
   },
   {
     "uid": "0870fea605eb4830979f1511c9523bd8",
@@ -1355,7 +1451,8 @@
     "group": "乳牙",
     "fdi": "53",
     "jaw": "上颌",
-    "license": ""
+    "license": "",
+    "note": "将唇面朝前，比较牙尖顶到近中角和远中角的距离。"
   },
   {
     "uid": "13a845b99852468a82e6c8b3b1bbd606",
@@ -1366,7 +1463,8 @@
     "group": "乳牙",
     "fdi": "55",
     "jaw": "上颌",
-    "license": ""
+    "license": "",
+    "note": "从根面辨认颊根与腭根的分散程度，寻找根分叉的位置。"
   },
   {
     "uid": "968e21909a584485b8fa801358538662",
@@ -1377,7 +1475,8 @@
     "group": "乳牙",
     "fdi": "61",
     "jaw": "上颌",
-    "license": ""
+    "license": "",
+    "note": "沿唇面从牙颈向切缘观察宽度变化，辨认最宽处。"
   },
   {
     "uid": "2357a3068cd2478d90b22d69cb1592a2",
@@ -1388,7 +1487,8 @@
     "group": "乳牙",
     "fdi": "62",
     "jaw": "上颌",
-    "license": ""
+    "license": "",
+    "note": "观察舌面边缘嵴与舌隆突的连续性，比较近远中切角。"
   },
   {
     "uid": "94d21c600c234e25b0fc36a9a428e9b2",
@@ -1399,7 +1499,8 @@
     "group": "乳牙",
     "fdi": "63",
     "jaw": "上颌",
-    "license": ""
+    "license": "",
+    "note": "看牙冠从牙尖向两侧展开的幅度，比较近远中斜面的长度。"
   },
   {
     "uid": "5fca3027076a4323a207ddedc4c6170b",
@@ -1410,7 +1511,8 @@
     "group": "乳牙",
     "fdi": "64",
     "jaw": "上颌",
-    "license": ""
+    "license": "",
+    "note": "将咬合面朝上，辨认近中颊尖与颈部隆起的相对位置。"
   },
   {
     "uid": "e7efd02d620642608896fd890c3d28e5",
@@ -1421,7 +1523,8 @@
     "group": "乳牙",
     "fdi": "65",
     "jaw": "上颌",
-    "license": ""
+    "license": "",
+    "note": "从颊面比较近远中两尖的高度，再沿颊沟观察冠面的分区。"
   },
   {
     "uid": "c0aa1781fcc54c72a1ecd0971c2a69ba",
@@ -1432,7 +1535,8 @@
     "group": "乳牙",
     "fdi": "71",
     "jaw": "下颌",
-    "license": ""
+    "license": "",
+    "note": "从唇面比较两侧冠缘，观察切缘是否接近水平。"
   },
   {
     "uid": "bb80c999e41c4e919dd09774e3f9c4e7",
@@ -1443,7 +1547,8 @@
     "group": "乳牙",
     "fdi": "72",
     "jaw": "下颌",
-    "license": ""
+    "license": "",
+    "note": "比较近远中缘的弧度，寻找牙冠向远中倾斜的线索。"
   },
   {
     "uid": "ebe2705336004c6e8241ee1f6aec45b0",
@@ -1454,7 +1559,8 @@
     "group": "乳牙",
     "fdi": "73",
     "jaw": "下颌",
-    "license": ""
+    "license": "",
+    "note": "从邻面观察唇侧颈部突度，再沿舌面找到舌隆突。"
   },
   {
     "uid": "a29f83c2744e406c90fab884ee782743",
@@ -1465,7 +1571,8 @@
     "group": "乳牙",
     "fdi": "74",
     "jaw": "下颌",
-    "license": ""
+    "license": "",
+    "note": "比较近中与远中半的宽度，观察近中颊侧冠面的突度。"
   },
   {
     "uid": "3da359ca795b41a681d76f43ae1dc4fb",
@@ -1476,7 +1583,8 @@
     "group": "乳牙",
     "fdi": "75",
     "jaw": "下颌",
-    "license": ""
+    "license": "",
+    "note": "从咬合面辨认远中尖，比较乳磨牙与同侧第一恒磨牙的沟纹。"
   },
   {
     "uid": "0b18dee5b6454eb7a138e1c41a9ad72e",
@@ -1487,7 +1595,8 @@
     "group": "乳牙",
     "fdi": "81",
     "jaw": "下颌",
-    "license": ""
+    "license": "",
+    "note": "从切端观察冠的唇舌厚度，比较切缘与牙根中线的位置。"
   },
   {
     "uid": "2ec14017c55548f99ac5e7a6a1ad2bbe",
@@ -1498,7 +1607,8 @@
     "group": "乳牙",
     "fdi": "83",
     "jaw": "下颌",
-    "license": ""
+    "license": "",
+    "note": "沿唇轴嵴向颈部追踪，观察牙尖顶与颈部中心是否对齐。"
   },
   {
     "uid": "8c17abe84ff34721be1f4734de5d92f6",
@@ -1509,7 +1619,8 @@
     "group": "乳牙",
     "fdi": "84",
     "jaw": "下颌",
-    "license": ""
+    "license": "",
+    "note": "从舌面辨认近远中两根，比较牙根的分叉角度及根干长度。"
   },
   {
     "uid": "a2eaea5440f64df5bdee24e17312efc1",
@@ -1520,7 +1631,8 @@
     "group": "恒牙",
     "fdi": "45",
     "jaw": "下颌",
-    "license": ""
+    "license": "",
+    "note": "在舌侧辨认牙尖数目，沿舌侧沟观察它与中央沟的连接。"
   },
   {
     "uid": "bc021ebb51724735a032775fee2ff999",
@@ -1544,7 +1656,8 @@
     "group": "恒牙",
     "fdi": "16",
     "jaw": "上颌",
-    "license": ""
+    "license": "",
+    "note": "将根尖朝向自己，观察三根围成的区域与牙冠投影的关系。"
   },
   {
     "uid": "7e325316ef424bc6b71ee680528b6eeb",
@@ -1555,7 +1668,8 @@
     "group": "恒牙",
     "fdi": "34",
     "jaw": "下颌",
-    "license": "by"
+    "license": "by",
+    "note": "比较颊面轴嵴与舌尖的高度，寻找冠部向舌侧倾斜的迹象。"
   },
   {
     "uid": "510a9bc3597b4a9296efa0ad7b29b248",
@@ -1566,7 +1680,8 @@
     "group": "乳牙",
     "fdi": "63",
     "jaw": "上颌",
-    "license": ""
+    "license": "",
+    "note": "沿牙颈线追踪冠根交界，再与该标本的纵剖资料对照。"
   },
   {
     "uid": "d7bb9a833d62474cb539cfd3b884f02f",
@@ -1577,7 +1692,8 @@
     "group": "恒牙",
     "fdi": "26",
     "jaw": "上颌",
-    "license": ""
+    "license": "",
+    "note": "由腭侧转向近中面，观察近中舌尖表面的起伏和牙根轮廓。"
   },
   {
     "uid": "c9a960f1c79240d19f3b5693052157d5",
@@ -1588,7 +1704,8 @@
     "group": "恒牙",
     "fdi": "32",
     "jaw": "下颌",
-    "license": ""
+    "license": "",
+    "note": "以切缘为标志，观察邻面轮廓与根面纵向凹陷的连续性。"
   },
   {
     "uid": "f49a6d2574fe472b9e1a16dbda6f8cc1",
@@ -1599,7 +1716,8 @@
     "group": "恒牙",
     "fdi": "11",
     "jaw": "上颌",
-    "license": ""
+    "license": "",
+    "note": "对照同牙位的理想形态，找出实际标本切缘和唇面轮廓的差异。"
   },
   {
     "uid": "297c4ad67fe649dfa23a5cd6d4395498",
@@ -1634,7 +1752,8 @@
     "group": "乳牙",
     "fdi": "74 / 84",
     "jaw": "下颌",
-    "license": ""
+    "license": "",
+    "note": "先辨认颊侧颈部隆起，然后转至根侧观察近远中根的分离。"
   },
   {
     "uid": "cb5f3a27ba924a26b86a073178179fa8",
@@ -1686,7 +1805,7 @@
       "fdi11",
       "fdi21"
     ],
-    "note": "从舌侧观察边缘嵴与舌窝深度。原资料未注明侧别。"
+    "note": "从舌侧观察边缘嵴与舌窝深度。"
   },
   {
     "uid": "348f5c0721d848379eacb560ebf88169",
@@ -1702,7 +1821,7 @@
       "fdi11",
       "fdi21"
     ],
-    "note": "沿纵剖面观察髓室向根管的过渡。原题名未注明侧别。"
+    "note": "沿纵剖面观察髓室向根管的过渡。"
   },
   {
     "uid": "30d05c80954540409b8d27a7af4b39b1",
@@ -1720,7 +1839,7 @@
       "fdi38",
       "fdi48"
     ],
-    "note": "观察发育中的第三磨牙根部，原题名未区分上下颌和侧别。"
+    "note": "观察发育中的第三磨牙根部。"
   },
   {
     "uid": "daa374b3d2bd4a8ab18336267816b1df",
@@ -1742,7 +1861,7 @@
       "fdi84",
       "fdi85"
     ],
-    "note": "观察乳磨牙牙根吸收的形态。原题名未指定具体牙位。"
+    "note": "观察乳磨牙牙根吸收的形态。"
   },
   {
     "uid": "256df768ee9c4b06b9e8b2edde403fcb",
@@ -1760,7 +1879,7 @@
       "fdi46",
       "fdi47"
     ],
-    "note": "观察牙尖磨耗和咬合面轮廓的变化，未指定具体牙位。"
+    "note": "观察牙尖磨耗和咬合面轮廓的变化。"
   },
   {
     "uid": "9bc7fc66ef834ad5827beb29be83cc20",
@@ -1777,7 +1896,7 @@
       "lowerArchBone",
       "bothArchBone"
     ],
-    "note": "观察残留牙槽骨与牙根表面的相对位置。原题名未指定颌位。"
+    "note": "观察残留牙槽骨与牙根表面的相对位置。"
   },
   {
     "uid": "86568ac08ba1416f9517476dd6000e17",
@@ -1795,7 +1914,7 @@
       "fdi24",
       "fdi25"
     ],
-    "note": "比较两牙尖的高度，观察根部轮廓。未指定具体牙位。"
+    "note": "比较两牙尖的高度，观察根部轮廓。"
   },
   {
     "uid": "defa5a2dbfad4435bcadfbd249bc3fa6",
@@ -1958,7 +2077,12 @@
       "digastricArch",
       "stylohyoidArch",
       "hyoglossusArch",
-      "genioglossusArch"
+      "genioglossusArch",
+      "larynxArch",
+      "epiglottisArch",
+      "epiglotticLigamentsArch",
+      "middleConstrictorArch",
+      "constrictorsArch"
     ],
     "note": "由上向下辨认舌骨和两块喉软骨。"
   },
@@ -1979,7 +2103,9 @@
       "digastricArch",
       "stylohyoidArch",
       "hyoglossusArch",
-      "genioglossusArch"
+      "genioglossusArch",
+      "styloidLigamentArch",
+      "larynxArch"
     ],
     "note": "沿舌骨体向后外侧寻找舌骨大角。"
   },
@@ -2279,7 +2405,14 @@
       "salivaryArch",
       "sublingualArch",
       "submandibularArch",
-      "tongueArch"
+      "tongueArch",
+      "palatopharyngeusArch",
+      "stylopharyngeusArch",
+      "rapheArch",
+      "constrictorsArch",
+      "middleConstrictorArch",
+      "epiglottisArch",
+      "uvulaArch"
     ],
     "note": "对照口底肌性支架与咽部的层次。"
   },
@@ -2351,5 +2484,1055 @@
       "submandibularArch"
     ],
     "note": "对照颈深筋膜与下颌下腺周围组织的位置。"
+  },
+  {
+    "uid": "f29d2a1276b4437998456d35f221b9b2",
+    "title": "上颌第一磨牙 · Ⅰ类洞",
+    "original": "Cavidade de Black - Classe I Ocusal",
+    "author": "Ricardo Armini Caldas",
+    "profile": "https://sketchfab.com/opendentistry",
+    "group": "窝洞分类",
+    "fdi": "",
+    "jaw": "上颌",
+    "license": "by-nc-sa",
+    "note": "沿咬合面窝沟追踪洞形边缘，观察它与牙尖和边缘嵴的距离。",
+    "related": [
+      "fdi16",
+      "fdi26"
+    ],
+    "aliases": "Black 1类洞"
+  },
+  {
+    "uid": "6d4f4ee53be342efabc59a4c8f3fe130",
+    "title": "上颌右第一磨牙 · Ⅱ类洞 OD",
+    "original": "Cavidade Classe II – OD – Dente 16",
+    "author": "Ricardo Armini Caldas",
+    "profile": "https://sketchfab.com/opendentistry",
+    "group": "窝洞分类",
+    "fdi": "16",
+    "jaw": "上颌",
+    "license": "by-nc-sa",
+    "note": "由咬合面向远中邻面追踪洞形，辨认远中边缘嵴的变化。",
+    "aliases": "Black 2类洞"
+  },
+  {
+    "uid": "a01973c87e0f42e88ce3c2f7a35aa155",
+    "title": "上颌右第一磨牙 · Ⅱ类洞 MO",
+    "original": "Cavidade Classe II – MO – Dente 16",
+    "author": "Ricardo Armini Caldas",
+    "profile": "https://sketchfab.com/opendentistry",
+    "group": "窝洞分类",
+    "fdi": "16",
+    "jaw": "上颌",
+    "license": "by-nc-sa",
+    "note": "对比近中与远中边缘嵴，指出邻面洞所在的一侧。",
+    "aliases": "Black 2类洞"
+  },
+  {
+    "uid": "013cedf5e34144bca29a98d1a5ecef9f",
+    "title": "上颌右第一磨牙 · Ⅱ类洞 MOD",
+    "original": "Cavidade Classe II – MOD – Dente 16",
+    "author": "Ricardo Armini Caldas",
+    "profile": "https://sketchfab.com/opendentistry",
+    "group": "窝洞分类",
+    "fdi": "16",
+    "jaw": "上颌",
+    "license": "by-nc-sa",
+    "note": "从近中面经咬合面转到远中面，比较两处邻面洞的轮廓。",
+    "aliases": "Black 2类洞"
+  },
+  {
+    "uid": "5d82ec2de9b24bbf86e4c46f6c487528",
+    "title": "上颌左中切牙 · Ⅲ类洞",
+    "original": "Cavidade Classe III – Dente 21",
+    "author": "Ricardo Armini Caldas",
+    "profile": "https://sketchfab.com/opendentistry",
+    "group": "窝洞分类",
+    "fdi": "21",
+    "jaw": "上颌",
+    "license": "by-nc-sa",
+    "note": "从近中面看缺损上缘与切角的关系，和Ⅳ类洞对照。",
+    "aliases": "Black 3类洞"
+  },
+  {
+    "uid": "07d3db0d0cf84c2bb4e0302fc7949ff8",
+    "title": "上颌左中切牙 · Ⅳ类洞",
+    "original": "Cavidade Classe IV – Dente 21",
+    "author": "Ricardo Armini Caldas",
+    "profile": "https://sketchfab.com/opendentistry",
+    "group": "窝洞分类",
+    "fdi": "21",
+    "jaw": "上颌",
+    "license": "by-nc-sa",
+    "note": "观察近中缺损如何延伸至切角，比较余留切缘与Ⅲ类洞的区别。",
+    "aliases": "Black 4类洞"
+  },
+  {
+    "uid": "062a07f4a21145c3b48eb77bab611bf2",
+    "title": "上颌右第一磨牙 · Ⅴ类洞",
+    "original": "Cavidade Classe V – Dente 16",
+    "author": "Ricardo Armini Caldas",
+    "profile": "https://sketchfab.com/opendentistry",
+    "group": "窝洞分类",
+    "fdi": "16",
+    "jaw": "上颌",
+    "license": "by-nc-sa",
+    "note": "在颊面和腭面分别定位颈部洞形，比较其与牙颈线的关系。",
+    "aliases": "Black 5类洞"
+  },
+  {
+    "uid": "087260f9ec344336adb382f951e7d1b8",
+    "title": "上颌无牙颌 · 义齿分区",
+    "original": "Zonas De Pendleton - Superior",
+    "author": "Ricardo Armini Caldas",
+    "profile": "https://sketchfab.com/opendentistry",
+    "group": "活动义齿",
+    "fdi": "",
+    "jaw": "上颌",
+    "license": "by-sa",
+    "note": "沿牙槽嵴转向硬腭，对照承托区与边缘区。",
+    "related": [
+      "upperArchBone",
+      "palateArch"
+    ]
+  },
+  {
+    "uid": "6a5c957c179b43398e563be6c917ee06",
+    "title": "下颌无牙颌 · 义齿分区",
+    "original": "Zonas De Pendleton - Inferior",
+    "author": "Ricardo Armini Caldas",
+    "profile": "https://sketchfab.com/opendentistry",
+    "group": "活动义齿",
+    "fdi": "",
+    "jaw": "下颌",
+    "license": "by-sa",
+    "note": "沿下颌牙槽嵴向远中寻找磨牙后垫区域。",
+    "related": [
+      "lowerArchBone"
+    ]
+  },
+  {
+    "uid": "2351c51c7ebb4a3ba36a2898b9f9ca15",
+    "title": "上颌中切牙 · 牙根弯曲",
+    "original": "Dilacerated Incisor",
+    "author": "Melbourne Dental School",
+    "profile": "https://sketchfab.com/Ritasodontology",
+    "group": "形态变异",
+    "fdi": "",
+    "jaw": "上颌",
+    "license": "",
+    "note": "从两个相互垂直的方向比较牙冠和牙根的长轴，定位弯折处。",
+    "related": [
+      "fdi11",
+      "fdi21"
+    ]
+  },
+  {
+    "uid": "1ef2e67160b046bd9847918e58b24bee",
+    "title": "磨牙 · 牛牙样变",
+    "original": "taurodont molar",
+    "author": "Melbourne Dental School",
+    "profile": "https://sketchfab.com/Ritasodontology",
+    "group": "形态变异",
+    "fdi": "",
+    "jaw": "",
+    "license": "",
+    "note": "从根侧辨认根分叉的高度，观察原作者指出的分叉区釉珠。",
+    "related": [
+      "upperArchLeft",
+      "upperArchRight",
+      "lowerArchLeft",
+      "lowerArchRight"
+    ]
+  },
+  {
+    "uid": "b4310c8a094d4f1584b249f234bdfce2",
+    "title": "牙内陷 · 断层对照",
+    "original": "Dens Invaginatus",
+    "author": "Melbourne Dental School",
+    "profile": "https://sketchfab.com/Ritasodontology",
+    "group": "形态变异",
+    "fdi": "",
+    "jaw": "",
+    "license": "",
+    "note": "结合原作的横断图，追踪牙冠表面向深部凹入的轮廓。",
+    "related": [
+      "upperArchFront",
+      "lowerArchFront"
+    ]
+  },
+  {
+    "uid": "e091b81e085f499796e6c03ad560a4ed",
+    "title": "釉质发育异常 · 表面缺损",
+    "original": "Amelogenesis Imperfecta",
+    "author": "Melbourne Dental School",
+    "profile": "https://sketchfab.com/Ritasodontology",
+    "group": "牙体缺损",
+    "fdi": "",
+    "jaw": "",
+    "license": "",
+    "note": "比较不同冠面的釉质缺损范围。原作者提出发育异常的可能，不能单凭外形确诊。",
+    "related": [
+      "bothArches"
+    ]
+  },
+  {
+    "uid": "2b1352afd8984716bf06497058e0846d",
+    "title": "磨牙 · 牙冠大范围缺损",
+    "original": "Human molar with large cavity",
+    "author": "Melbourne Dental School",
+    "profile": "https://sketchfab.com/Ritasodontology",
+    "group": "牙体缺损",
+    "fdi": "",
+    "jaw": "",
+    "license": "by",
+    "note": "对照背景中的断层图，寻找冠部缺损与髓室相通的位置。",
+    "related": [
+      "lowerArchLeft",
+      "lowerArchRight",
+      "upperArchLeft",
+      "upperArchRight"
+    ]
+  },
+  {
+    "uid": "842ccabc17cc4969b07809fc3a032d8c",
+    "title": "釉质缺陷 · 断层观察",
+    "original": "Enamel Defects 1",
+    "author": "Melbourne Dental School",
+    "profile": "https://sketchfab.com/Ritasodontology",
+    "group": "牙体缺损",
+    "fdi": "",
+    "jaw": "",
+    "license": "",
+    "note": "从冠面凹陷移向断层图，比较釉质和牙本质对应区域。",
+    "related": [
+      "bothArches"
+    ]
+  },
+  {
+    "uid": "0e7c7bc4efe145a59fb6d3269233f620",
+    "title": "上颌中切牙 · 点状釉质缺陷",
+    "original": "Enamel Defect Central Upper",
+    "author": "Melbourne Dental School",
+    "profile": "https://sketchfab.com/Ritasodontology",
+    "group": "牙体缺损",
+    "fdi": "",
+    "jaw": "上颌",
+    "license": "",
+    "note": "由切缘向牙颈追踪表面小凹点，辨认缺陷逐渐减少的区域。",
+    "related": [
+      "fdi11",
+      "fdi21"
+    ]
+  },
+  {
+    "uid": "a349e7c3cdaa4f7299b755ff68a57dd4",
+    "title": "恒磨牙 · 牙尖磨耗",
+    "original": "Molar with attrition",
+    "author": "Melbourne Dental School",
+    "profile": "https://sketchfab.com/Ritasodontology",
+    "group": "发育与磨耗",
+    "fdi": "",
+    "jaw": "",
+    "license": "by",
+    "note": "用斜视角比较不同牙尖上的磨耗平面与未磨耗嵴线。",
+    "related": [
+      "upperArchLeft",
+      "upperArchRight",
+      "lowerArchLeft",
+      "lowerArchRight"
+    ]
+  },
+  {
+    "uid": "f3c69e0469ac4221be74988650f585e4",
+    "title": "印模模型 · 树脂材料",
+    "original": "Dental impression model 6",
+    "author": "Melbourne Dental School",
+    "profile": "https://sketchfab.com/Ritasodontology",
+    "group": "牙列与印模",
+    "fdi": "",
+    "jaw": "",
+    "license": "",
+    "note": "先判断所见轮廓是凸起还是凹陷，再尝试按牙弓顺序辨认相邻牙。",
+    "related": [
+      "upperArch",
+      "lowerArch"
+    ]
+  },
+  {
+    "uid": "5d550260bf874fe5a6e99c9c72e96156",
+    "title": "下颌骨 · CT 重建",
+    "original": "2859mandible",
+    "author": "Melbourne Dental School",
+    "profile": "https://sketchfab.com/Ritasodontology",
+    "group": "颌面骨与口腔",
+    "fdi": "",
+    "jaw": "下颌",
+    "license": "",
+    "note": "沿下颌体后缘向上追踪至下颌支，比较骨性轮廓和牙弓形态。",
+    "related": [
+      "lowerArchBone"
+    ]
+  },
+  {
+    "uid": "254294c1ffa046dab2a4b7f2334929e9",
+    "title": "下颌恒切牙 · 微型 CT",
+    "original": "Lower permanent incisor",
+    "author": "Melbourne Dental School",
+    "profile": "https://sketchfab.com/Ritasodontology",
+    "group": "恒牙",
+    "fdi": "",
+    "jaw": "下颌",
+    "license": "",
+    "note": "比较唇舌径和近远中径。此扫描分辨率较低，适合观察整体轮廓。",
+    "related": [
+      "fdi31",
+      "fdi32",
+      "fdi41",
+      "fdi42"
+    ]
+  },
+  {
+    "uid": "ecf429df147447a8bfb785a7d7dabe46",
+    "title": "上颌切牙 · 微型 CT",
+    "original": "human upper incisor",
+    "author": "Melbourne Dental School",
+    "profile": "https://sketchfab.com/Ritasodontology",
+    "group": "恒牙",
+    "fdi": "",
+    "jaw": "上颌",
+    "license": "",
+    "note": "从邻面判断切缘与牙根长轴的相对位置，再转到舌面确认舌隆突。",
+    "related": [
+      "fdi11",
+      "fdi12",
+      "fdi21",
+      "fdi22"
+    ]
+  },
+  {
+    "uid": "76e6bdbfd39f40dbab847ba7c382ad60",
+    "title": "口腔医学头颈解剖",
+    "original": "Head and Neck Anatomy for Dentistry",
+    "author": "University of Dundee, CAHID",
+    "profile": "https://sketchfab.com/anatomy_dundee",
+    "group": "颌面骨与口腔",
+    "fdi": "",
+    "jaw": "",
+    "license": "by",
+    "note": "以下颌支和颅底为标志，寻找口腔向深部延续的区域。",
+    "related": [
+      "skullBaseArch",
+      "rapheArch",
+      "styloidLigamentArch"
+    ]
+  },
+  {
+    "uid": "0181816173b2499e9701399581001c19",
+    "title": "牙体损伤类型",
+    "original": "Dental Damage",
+    "author": "University of Dundee, CAHID",
+    "profile": "https://sketchfab.com/anatomy_dundee",
+    "group": "牙体缺损",
+    "fdi": "",
+    "jaw": "",
+    "license": "",
+    "note": "逐一比较受损部位，区分切缘、牙尖及冠面轮廓的变化。",
+    "related": [
+      "bothArches",
+      "frontArchPair"
+    ]
+  },
+  {
+    "uid": "4258fc90db4e4fec9e2372e1acdb0268",
+    "title": "下颌骨与牙外伤",
+    "original": "Dental and Mandibular Trauma",
+    "author": "University of Dundee, CAHID",
+    "profile": "https://sketchfab.com/anatomy_dundee",
+    "group": "牙体缺损",
+    "fdi": "",
+    "jaw": "",
+    "license": "",
+    "note": "沿下颌骨边缘与下牙弓分别追踪连续性，观察两处损伤的关系。",
+    "related": [
+      "lowerArchBone",
+      "lowerArch"
+    ]
+  },
+  {
+    "uid": "bd32199eed714d4ab2791f5ef9169ba5",
+    "title": "颞肌与冠突",
+    "original": "Temporalis muscles",
+    "author": "University of Dundee, CAHID",
+    "profile": "https://sketchfab.com/anatomy_dundee",
+    "group": "肌肉",
+    "fdi": "",
+    "jaw": "",
+    "license": "",
+    "note": "将扇形肌束追踪到下颌冠突，区分颞肌与邻近颧弓。",
+    "related": [
+      "tmjArch",
+      "lowerArchBone"
+    ]
+  },
+  {
+    "uid": "8b65a390c09b46548c69296109bf2790",
+    "title": "右颞骨 · 骨学标本",
+    "original": "Temporal",
+    "author": "University of Dundee, CAHID",
+    "profile": "https://sketchfab.com/anatomy_dundee",
+    "group": "颌面骨与口腔",
+    "fdi": "",
+    "jaw": "",
+    "license": "",
+    "note": "翻到下方，辨认下颌窝和茎突相对于外耳门的位置。",
+    "related": [
+      "tmjArch",
+      "styloidLigamentArch",
+      "stylopharyngeusArch"
+    ]
+  },
+  {
+    "uid": "7428c34d3935403b8bcfc165831aa742",
+    "title": "右腭骨 · 骨学标本",
+    "original": "Palatine",
+    "author": "University of Dundee, CAHID",
+    "profile": "https://sketchfab.com/anatomy_dundee",
+    "group": "颌面骨与口腔",
+    "fdi": "",
+    "jaw": "",
+    "license": "",
+    "note": "分别指出水平板与垂直板，判断它们在鼻底和鼻腔侧壁中的位置。",
+    "related": [
+      "palateArch",
+      "septumArch"
+    ]
+  },
+  {
+    "uid": "c4988e22ecb74e00bc9592f514d15392",
+    "title": "左颧骨 · 骨学标本",
+    "original": "Zygomatic",
+    "author": "University of Dundee, CAHID",
+    "profile": "https://sketchfab.com/anatomy_dundee",
+    "group": "颌面骨与口腔",
+    "fdi": "",
+    "jaw": "",
+    "license": "",
+    "note": "区分颧骨的颞突和额突，沿眶缘辨认眶面。",
+    "related": [
+      "zygomaArch"
+    ]
+  },
+  {
+    "uid": "0d2b490022bb4314b5b265b6d92fd467",
+    "title": "蝶骨 · 骨学标本",
+    "original": "Sphenoid",
+    "author": "University of Dundee, CAHID",
+    "profile": "https://sketchfab.com/anatomy_dundee",
+    "group": "颌面骨与口腔",
+    "fdi": "",
+    "jaw": "",
+    "license": "",
+    "note": "找到翼突内侧板下端的翼钩，再对照腭帆张肌的转折位置。",
+    "related": [
+      "skullBaseArch",
+      "tensorArch",
+      "rapheArch"
+    ]
+  },
+  {
+    "uid": "8dfc677c0a254efe9ad491486799baf2",
+    "title": "下颌脱位 · 关节位置",
+    "original": "Dislocation of the mandible.",
+    "author": "University of Dundee, CAHID",
+    "profile": "https://sketchfab.com/anatomy_dundee",
+    "group": "颞下颌关节",
+    "fdi": "",
+    "jaw": "",
+    "license": "",
+    "note": "从侧面判断髁突与关节盘相对关节结节的位置。",
+    "related": [
+      "tmjArch"
+    ]
+  },
+  {
+    "uid": "b9f9b6d4857442f89fdffba26a46cd1e",
+    "title": "左上颌骨 · 骨学标本",
+    "original": "Maxilla",
+    "author": "University of Dundee, CAHID",
+    "profile": "https://sketchfab.com/anatomy_dundee",
+    "group": "颌面骨与口腔",
+    "fdi": "",
+    "jaw": "",
+    "license": "",
+    "note": "在鼻面辨认上颌窦裂孔，转向下方观察腭突和牙槽突。",
+    "related": [
+      "upperArchBone",
+      "palateArch",
+      "nasalBonesArch",
+      "conchaeArch"
+    ]
+  },
+  {
+    "uid": "d421d2450bdd48aeb7776b5bbf00232a",
+    "title": "开口时下颌中线偏斜",
+    "original": "Mandibular Midline Deflection",
+    "author": "University of Dundee, CAHID",
+    "profile": "https://sketchfab.com/anatomy_dundee",
+    "group": "颞下颌关节",
+    "fdi": "",
+    "jaw": "",
+    "license": "",
+    "note": "对照左右髁突运动，观察开口时下切牙中线向哪侧偏移。",
+    "related": [
+      "tmjArch",
+      "frontArchPair"
+    ]
+  },
+  {
+    "uid": "cd0529d9151849f19f990aef1f53a3c8",
+    "title": "面神经走行",
+    "original": "Facial Nerve Course (CN VII)",
+    "author": "University of Dundee, CAHID",
+    "profile": "https://sketchfab.com/anatomy_dundee",
+    "group": "神经与血管",
+    "fdi": "",
+    "jaw": "",
+    "license": "",
+    "note": "沿面神经走向辨认腮腺区的分支，区别穿行腺体与支配腺体。",
+    "related": [
+      "styloidLigamentArch",
+      "salivaryArch"
+    ]
+  },
+  {
+    "uid": "4d76805781d34070926dd9797a4e5013",
+    "title": "眶壁与腭骨眶突",
+    "original": "Bones of the orbit including palatine bones",
+    "author": "University of Dundee, CAHID",
+    "profile": "https://sketchfab.com/anatomy_dundee",
+    "group": "颌面骨与口腔",
+    "fdi": "",
+    "jaw": "",
+    "license": "",
+    "note": "沿眶底由前向后追踪，辨认腭骨参与构成的小块骨面。",
+    "related": [
+      "zygomaArch",
+      "palateArch",
+      "septumArch"
+    ]
+  },
+  {
+    "uid": "25ffdebc8e664b99bd75aa2be66f324f",
+    "title": "鼻旁窦与上颌窦",
+    "original": "Paranasal sinuses",
+    "author": "John A Burns School of Medicine",
+    "profile": "https://sketchfab.com/jabsom",
+    "group": "鼻腔与上颌",
+    "fdi": "",
+    "jaw": "",
+    "license": "",
+    "note": "找到上颌窦底，比较其与鼻底及上颌后牙区的空间关系。",
+    "related": [
+      "upperArchBone",
+      "conchaeArch",
+      "septumArch"
+    ]
+  },
+  {
+    "uid": "608a1eb07a3647fbab75233162f81fa7",
+    "title": "头颈部皮肤感觉神经",
+    "original": "Cutaneous innervation of the head and neck",
+    "author": "John A Burns School of Medicine",
+    "profile": "https://sketchfab.com/jabsom",
+    "group": "神经与血管",
+    "fdi": "",
+    "jaw": "",
+    "license": "",
+    "note": "从眶下区向颏部移动，比较上唇和下唇周围的感觉分布。",
+    "related": [
+      "lowerArchBone",
+      "upperArchBone"
+    ]
+  },
+  {
+    "uid": "635e18b8674546c9833dd97f67c15d1f",
+    "title": "腭帆提肌 · 横断面",
+    "original": "Levator veli palatini in cross section",
+    "author": "John A Burns School of Medicine",
+    "profile": "https://sketchfab.com/jabsom",
+    "group": "软腭与咽",
+    "fdi": "",
+    "jaw": "",
+    "license": "",
+    "note": "在横断面中寻找成对肌束和正中线，再用本地模型确认肌束汇合方向。",
+    "related": [
+      "levatorArch",
+      "tensorArch",
+      "uvulaArch",
+      "palatopharyngeusArch"
+    ]
+  },
+  {
+    "uid": "4e6118f8103e46f6836aa864602e435d",
+    "title": "腭隆突",
+    "original": "Cranium, Palatine Torus",
+    "author": "John A Burns School of Medicine",
+    "profile": "https://sketchfab.com/jabsom",
+    "group": "颌面骨与口腔",
+    "fdi": "",
+    "jaw": "",
+    "license": "",
+    "note": "从下方观察硬腭正中骨性隆起的形状，比较其与两侧牙弓的距离。",
+    "related": [
+      "palateArch"
+    ]
+  },
+  {
+    "uid": "32d0d783adb34fd18e03102df3e25df0",
+    "title": "面颅骨 · 结构辨认",
+    "original": "Facial Skeleton Questions",
+    "author": "John A Burns School of Medicine",
+    "profile": "https://sketchfab.com/jabsom",
+    "group": "颌面骨与口腔",
+    "fdi": "",
+    "jaw": "",
+    "license": "",
+    "note": "以梨状孔、眶缘和颧弓为起点，练习识别相邻骨的分界。",
+    "related": [
+      "nasalBonesArch",
+      "zygomaArch",
+      "skullBaseArch"
+    ]
+  },
+  {
+    "uid": "73502881b243442ab4c91a3416b88ce5",
+    "title": "鼻旁窦引流开口",
+    "original": "Paranasal Sinuses Drainage Sites",
+    "author": "John A Burns School of Medicine",
+    "profile": "https://sketchfab.com/jabsom",
+    "group": "鼻腔与上颌",
+    "fdi": "",
+    "jaw": "",
+    "license": "",
+    "note": "从鼻腔外侧壁辨认鼻道，比较各鼻旁窦开口的相对高度。",
+    "related": [
+      "conchaeArch",
+      "septumArch"
+    ]
+  },
+  {
+    "uid": "990543050fe040e9b64af6d8a1758c2e",
+    "title": "腮腺",
+    "original": "Parotid Gland",
+    "author": "John A Burns School of Medicine",
+    "profile": "https://sketchfab.com/jabsom",
+    "group": "唾液腺",
+    "fdi": "",
+    "jaw": "",
+    "license": "",
+    "note": "辨认腮腺与下颌支后缘的关系，与口底两对唾液腺的位置对照。",
+    "related": [
+      "lowerArchBone",
+      "salivaryArch"
+    ]
+  },
+  {
+    "uid": "e5f7e2a471f1490a970f803636964735",
+    "title": "第三磨牙阻生与下牙槽神经",
+    "original": "Third Molar Impaction Nerve Variation",
+    "author": "John A Burns School of Medicine",
+    "profile": "https://sketchfab.com/jabsom",
+    "group": "神经与血管",
+    "fdi": "",
+    "jaw": "",
+    "license": "",
+    "note": "观察阻生牙牙根和下牙槽神经走行的相对位置，留意个体变异。",
+    "related": [
+      "fdi38",
+      "fdi48",
+      "lowerArchBone"
+    ]
+  },
+  {
+    "uid": "96338c735c6242bb824066fb06200b67",
+    "title": "成人腭裂 · CBCT",
+    "original": "Case 1978 Adult Cleft Palate",
+    "author": "John A Burns School of Medicine",
+    "profile": "https://sketchfab.com/jabsom",
+    "group": "软腭与咽",
+    "fdi": "",
+    "jaw": "",
+    "license": "",
+    "note": "从口腔面和鼻腔面分别观察腭部连续性，追踪裂隙边缘。",
+    "related": [
+      "palateArch",
+      "septumArch",
+      "uvulaArch"
+    ]
+  },
+  {
+    "uid": "34feca0d8a38487fb47bd948f084e49d",
+    "title": "颅面感觉分区",
+    "original": "Craniofacial dermatomes",
+    "author": "John A Burns School of Medicine",
+    "profile": "https://sketchfab.com/jabsom",
+    "group": "神经与血管",
+    "fdi": "",
+    "jaw": "",
+    "license": "",
+    "note": "以眶下缘、口角及下颌角为标志比较面部感觉区域的边界。",
+    "related": [
+      "nasalBonesArch",
+      "upperArchBone",
+      "lowerArchBone"
+    ]
+  },
+  {
+    "uid": "c559688fcb504712a909a5ffb66b0295",
+    "title": "颈动脉系统与上颌动脉",
+    "original": "Carotid System with Maxillary Artery",
+    "author": "John A Burns School of Medicine",
+    "profile": "https://sketchfab.com/jabsom",
+    "group": "神经与血管",
+    "fdi": "",
+    "jaw": "",
+    "license": "",
+    "note": "追踪上颌动脉进入深面的方向，比较其与下颌髁突颈的位置。",
+    "related": [
+      "skullBaseArch",
+      "tmjArch"
+    ]
+  },
+  {
+    "uid": "eb6218d9a535490eafe279203a7fa128",
+    "title": "鼻甲与鼻旁窦",
+    "original": "Nasal Conchae & Sinuses",
+    "author": "John A Burns School of Medicine",
+    "profile": "https://sketchfab.com/jabsom",
+    "group": "鼻腔与上颌",
+    "fdi": "",
+    "jaw": "",
+    "license": "",
+    "note": "辨认下鼻甲和上方鼻甲，比较各鼻道与鼻底的位置。",
+    "related": [
+      "nasalBonesArch",
+      "septumArch",
+      "conchaeArch"
+    ]
+  },
+  {
+    "uid": "e68d8c7da1a0481a82c504eb5041e492",
+    "title": "颈深部与咽",
+    "original": "Deep Neck and Pharynx",
+    "author": "UBC Faculty of Medicine",
+    "profile": "https://sketchfab.com/ubcmedvid",
+    "group": "软腭与咽",
+    "fdi": "",
+    "jaw": "",
+    "license": "",
+    "note": "从侧后方辨认咽壁与喉的层次，沿咽壁向上追踪至软腭。",
+    "related": [
+      "constrictorsArch",
+      "middleConstrictorArch",
+      "palatopharyngeusArch",
+      "stylopharyngeusArch",
+      "epiglottisArch",
+      "epiglotticLigamentsArch",
+      "larynxArch",
+      "styloidLigamentArch",
+      "levatorArch",
+      "tensorArch",
+      "uvulaArch",
+      "rapheArch"
+    ]
+  },
+  {
+    "uid": "06f5860c617d445d97cbd4aa5374cae8",
+    "title": "颞下窝 · 局部解剖",
+    "original": "Infratemporal Fossa",
+    "author": "UBC Faculty of Medicine",
+    "profile": "https://sketchfab.com/ubcmedvid",
+    "group": "颌面骨与口腔",
+    "fdi": "",
+    "jaw": "",
+    "license": "",
+    "note": "以下颌支和翼突为界，观察颞下窝内各结构的深浅关系。",
+    "related": [
+      "skullBaseArch",
+      "tmjArch",
+      "rapheArch"
+    ]
+  },
+  {
+    "uid": "69cd9aa81a2d41ddb06dab79b3949191",
+    "title": "右侧颞下窝 · 半剖",
+    "original": "Infratemporal Fossa 4",
+    "author": "UBC Faculty of Medicine",
+    "profile": "https://sketchfab.com/ubcmedvid",
+    "group": "颌面骨与口腔",
+    "fdi": "",
+    "jaw": "",
+    "license": "",
+    "note": "从剖面定位翼突和上颌骨后方的间隙，与侧面观对照。",
+    "related": [
+      "skullBaseArch",
+      "tensorArch"
+    ]
+  },
+  {
+    "uid": "5abcaca1574248c0860ae1d81b06998d",
+    "title": "头颈部淋巴回流",
+    "original": "Lymphatics of head and neck",
+    "author": "University of Dundee, School of Dentistry",
+    "profile": "https://sketchfab.com/DundeeDental",
+    "group": "神经与血管",
+    "fdi": "",
+    "jaw": "",
+    "license": "by-nc-sa",
+    "note": "区分颏下、下颌下和颈深部淋巴结区，比较其相对高度。",
+    "related": [
+      "lowerArchBone",
+      "submandibularArch",
+      "tongueArch"
+    ]
+  },
+  {
+    "uid": "f69b8c78e4ad4e699a4e8afb2f15a133",
+    "title": "下牙槽神经与下颌孔",
+    "original": "Inferior Alveolar Nerve Block",
+    "author": "University of Dundee, School of Dentistry",
+    "profile": "https://sketchfab.com/DundeeDental",
+    "group": "神经与血管",
+    "fdi": "",
+    "jaw": "",
+    "license": "",
+    "note": "定位下颌支内侧的下颌孔，辨认下牙槽神经进入骨内前的走行。",
+    "related": [
+      "lowerArchBone",
+      "rapheArch"
+    ]
+  },
+  {
+    "uid": "78b1b626e388426a9c7f6ba099ea930b",
+    "title": "上前牙金瓷固定桥 · 就位方向",
+    "original": "9 - 11 PFM Fixed Partial Denture - Path of Draw",
+    "author": "ramiammoun",
+    "profile": "https://sketchfab.com/ramiammoun",
+    "group": "固定修复",
+    "fdi": "",
+    "jaw": "上颌",
+    "license": "",
+    "note": "原作采用美国通用编号。对照两侧基牙的轴面，观察共同就位方向。",
+    "related": [
+      "upperArchFront"
+    ]
+  },
+  {
+    "uid": "07c0fc01aa3147a593a001f9b8cb4e66",
+    "title": "下颌左后牙 · 金属固定桥基牙",
+    "original": "All metal FPD on #18 to 20 - VCU",
+    "author": "ramiammoun",
+    "profile": "https://sketchfab.com/ramiammoun",
+    "group": "固定修复",
+    "fdi": "",
+    "jaw": "下颌",
+    "license": "",
+    "note": "比较缺牙间隙两端的基牙，识别近中和远中侧的轴面。",
+    "related": [
+      "lowerArchLeft"
+    ]
+  },
+  {
+    "uid": "22c6561b30314a8cb4a7dffae6e9e854",
+    "title": "下颌第三磨牙 · 动态示意",
+    "original": "Mandibular 3rd Molar Animated",
+    "author": "ramiammoun",
+    "profile": "https://sketchfab.com/ramiammoun",
+    "group": "恒牙",
+    "fdi": "",
+    "jaw": "下颌",
+    "license": "",
+    "note": "切换不同视角观察第三磨牙的冠根轮廓。",
+    "related": [
+      "fdi38",
+      "fdi48"
+    ]
+  },
+  {
+    "uid": "f4670d6eb87a422a81028f966bbf3526",
+    "title": "Kennedy Ⅰ类 · 双侧游离端缺失",
+    "original": "Class I Kennedy RPD Cast",
+    "author": "ramiammoun",
+    "profile": "https://sketchfab.com/ramiammoun",
+    "group": "活动义齿",
+    "fdi": "",
+    "jaw": "",
+    "license": "",
+    "note": "沿两侧牙弓向后寻找最后一颗余留牙，判断缺牙区是否有远中基牙。",
+    "related": [
+      "bothArches"
+    ]
+  },
+  {
+    "uid": "dc81257316984f158a161f3caa57d27e",
+    "title": "下颌义齿 · 基托外形",
+    "original": "mandibular denture",
+    "author": "ramiammoun",
+    "profile": "https://sketchfab.com/ramiammoun",
+    "group": "活动义齿",
+    "fdi": "",
+    "jaw": "下颌",
+    "license": "",
+    "note": "从舌侧观察基托为舌预留的空间，比较两侧后缘形态。",
+    "related": [
+      "lowerArch",
+      "lowerArchBone"
+    ]
+  },
+  {
+    "uid": "d0926b097e7343059cfb7110ccef49b4",
+    "title": "上颌左第一前磨牙 · 金瓷冠",
+    "original": "#12 PFM Tooth Preparation",
+    "author": "ramiammoun",
+    "profile": "https://sketchfab.com/ramiammoun",
+    "group": "固定修复",
+    "fdi": "24",
+    "jaw": "上颌",
+    "license": "",
+    "note": "观察颊侧与腭侧预备面的轮廓及其交界。"
+  },
+  {
+    "uid": "fa2bd0a5084d4b0dafb4e4095a570456",
+    "title": "下颌左第二磨牙 · 氧化锆冠",
+    "original": "#18 All Ceramic Zirconia Prep",
+    "author": "ramiammoun",
+    "profile": "https://sketchfab.com/ramiammoun",
+    "group": "固定修复",
+    "fdi": "37",
+    "jaw": "下颌",
+    "license": "",
+    "note": "从咬合面转至邻面，比较牙尖斜面和轴面的过渡。"
+  },
+  {
+    "uid": "52881eb5d5e84b9b9daa5daaf601145b",
+    "title": "下颌右第一磨牙 · 金属全冠",
+    "original": "#30 CVC Tooth preparation",
+    "author": "ramiammoun",
+    "profile": "https://sketchfab.com/ramiammoun",
+    "group": "固定修复",
+    "fdi": "46",
+    "jaw": "下颌",
+    "license": "",
+    "note": "沿颈部追踪预备体边缘，观察轴面向咬合面汇聚的趋势。"
+  },
+  {
+    "uid": "1377e992966443ff93c2d7f42b1a5094",
+    "title": "上颌右中切牙 · 全瓷冠",
+    "original": "All Ceramic Crown Preparation Tooth #8",
+    "author": "ramiammoun",
+    "profile": "https://sketchfab.com/ramiammoun",
+    "group": "固定修复",
+    "fdi": "11",
+    "jaw": "上颌",
+    "license": "",
+    "note": "从邻面观察唇面两个平面的转折与切缘方向。"
+  },
+  {
+    "uid": "571b306244f9460985401ecbb1d0096f",
+    "title": "下颌右第二前磨牙 · 支托凹与导平面",
+    "original": "Rest Seat 29 Distal Occlusal with Guide Plane",
+    "author": "ramiammoun",
+    "profile": "https://sketchfab.com/ramiammoun",
+    "group": "活动义齿",
+    "fdi": "45",
+    "jaw": "下颌",
+    "license": "",
+    "note": "分别从咬合面和远中面辨认支托凹与导平面的相接区域。"
+  },
+  {
+    "uid": "cc299ce163274947a686b3e630e5a22b",
+    "title": "Kennedy Ⅰ类 · 局部义齿设计",
+    "original": "Kennedy Class I RPD Design - VCU",
+    "author": "ramiammoun",
+    "profile": "https://sketchfab.com/ramiammoun",
+    "group": "活动义齿",
+    "fdi": "",
+    "jaw": "",
+    "license": "",
+    "note": "沿双侧游离端基托向前，观察卡环与余留牙的相对位置。",
+    "related": [
+      "bothArches"
+    ]
+  },
+  {
+    "uid": "769661aa40154ba78c64b1228f5f154b",
+    "title": "下颌右第一磨牙 · 修整后代型",
+    "original": "Properly Trimmed Die for CVC #30",
+    "author": "ramiammoun",
+    "profile": "https://sketchfab.com/ramiammoun",
+    "group": "固定修复",
+    "fdi": "46",
+    "jaw": "下颌",
+    "license": "",
+    "note": "沿代型颈部追踪边缘线，比较边缘上方与下方的外形。"
+  },
+  {
+    "uid": "2e6f7a394bf74491abf5306f14be9312",
+    "title": "上颌全口义齿 · 磨光面",
+    "original": "Maxillary Complete Denture - Ernie Wolfe, CDT",
+    "author": "ramiammoun",
+    "profile": "https://sketchfab.com/ramiammoun",
+    "group": "活动义齿",
+    "fdi": "",
+    "jaw": "上颌",
+    "license": "",
+    "note": "观察人工牙颈部与基托磨光面的过渡。原作署名 Ernie Wolfe，VCU 牙科学院。",
+    "related": [
+      "upperArch",
+      "palateArch"
+    ]
+  },
+  {
+    "uid": "437d4b8c809249a1bd99fe38696917e5",
+    "title": "上前牙 · 临时固定桥",
+    "original": "Provisional FPD on Teeth #9 to 11",
+    "author": "ramiammoun",
+    "profile": "https://sketchfab.com/ramiammoun",
+    "group": "固定修复",
+    "fdi": "",
+    "jaw": "上颌",
+    "license": "",
+    "note": "辨认桥体和两侧固位体，观察临时修复体的切缘连续性。",
+    "related": [
+      "upperArchFront"
+    ]
+  },
+  {
+    "uid": "0a1fb83b600749039a628f16931964e9",
+    "title": "上颌右中切牙 · 硅橡胶导板",
+    "original": "#8 All Ceramic Preparation with Putty Matrix",
+    "author": "ramiammoun",
+    "profile": "https://sketchfab.com/ramiammoun",
+    "group": "固定修复",
+    "fdi": "11",
+    "jaw": "上颌",
+    "license": "",
+    "note": "沿剖开的硅橡胶导板观察唇面间隙，与预备体轮廓对照。"
+  },
+  {
+    "uid": "14d647b51a4048898fa0b14b8e30b343",
+    "title": "下颌无牙颌 · 石膏模型",
+    "original": "Mandibular (Lower) Cast for a Complete Denture",
+    "author": "ramiammoun",
+    "profile": "https://sketchfab.com/ramiammoun",
+    "group": "活动义齿",
+    "fdi": "",
+    "jaw": "下颌",
+    "license": "",
+    "note": "沿牙槽嵴追踪到磨牙后区，比较唇颊侧与舌侧沟的轮廓。",
+    "related": [
+      "lowerArchBone"
+    ]
   }
 ]

@@ -1,5 +1,6 @@
 // Rebuild the teacher-facing index from the same resolver used by the application.
 import { readFileSync, writeFileSync, existsSync } from "node:fs";
+import { lesson } from "../teaching.js";
 import assert from "node:assert/strict";
 import { buildSubjects, authorName, isAcademic, scope } from "../catalog.js";
 const read = (file) =>
@@ -12,6 +13,11 @@ const diagrams = read("diagrams.json").map(([id, title, english, fdi]) => ({
   fdi,
   jaw: title.slice(0, 2),
 }));
+assert.equal(
+  new Set(references.map(lesson)).size,
+  references.length,
+  "重复的观察要点",
+);
 const cards = [...read("atlas.json"), ...diagrams];
 const subjects = buildSubjects(cards, references);
 const allCodes = Array.from({ length: 8 }, (_, q) =>
@@ -59,7 +65,7 @@ let out = `# 牙位、模型与资料对照表
 
 单牙剖面为左右共享的教学示意。组合剖切只截断网格。区域对照有助于定位邻近结构，外站展示的组织未必包含在本地模型中。镜像作品不计为独立标本。
 
-| 本地主题 | 外形与剖面 | 院校参考 | 其他来源 |
+| 本地主题 | 外形与剖面 | 院校发布 | 其他来源 |
 | --- | --- | --- | --- |
 `;
 for (const s of subjects) {
@@ -75,6 +81,7 @@ for (const s of subjects) {
     );
   }
   assert.equal(new Set(s.refs).size, s.refs.length);
+  for (const r of s.refs) assert.notEqual(lesson(s), lesson(r), s.title);
   const list = (rs) =>
     rs
       .map(

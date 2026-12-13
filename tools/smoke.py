@@ -96,11 +96,18 @@ with sync_playwright() as p:
     t = browser.new_page(viewport={"width":1180,"height":830})
     t.on("pageerror",lambda e:errors.append(str(e)))
     t.context.set_offline(True)
-    t.set_content(Path("artifacts/dentistry-offline.html").read_text())
+    # Keep the large inline HTML below the browser protocol limit per message.
+    # Stream one document with the network disabled, including the inline module.
+    t.evaluate("() => { document.open() }")
+    with Path("artifacts/dentistry-offline.html").open(encoding="utf-8") as offline:
+        while chunk := offline.read(2 * 1024 * 1024):
+            t.evaluate("chunk => document.write(chunk)", chunk)
+    t.evaluate("() => document.close()")
+    t.wait_for_function("typeof document.querySelector('#scan')?.onclick === 'function'", timeout=45000)
     loaded()
-    assert t.locator("#gallery button").count()==85
+    assert t.locator("#gallery button").count()==100
     models=list(Path('public/models').glob('*.glb'))
-    assert len(models)==87
+    assert len(models)==102
     for file in models:
         t.evaluate("id=>{history.replaceState(null,'','#tooth='+id);window.dispatchEvent(new Event('hashchange'))}", file.stem)
         loaded()
@@ -108,5 +115,5 @@ with sync_playwright() as p:
         if file.stem.startswith('fdi') or 'Arch' in file.stem:
             assert t.is_visible('#related button:text("看剖面")'),file.stem
     assert not errors,errors
-    print("All 87 offline models loaded")
+    print("All 102 offline models loaded")
     browser.close()

@@ -69,7 +69,13 @@ export function createViewer(host, onChange) {
         ? [1, 0.05, 0]
         : surface
           ? arch
-            ? surface.topic === "颌骨" || surface.topic === "分区观察"
+            ? [
+                "颌骨",
+                "分区观察",
+                "鼻腔与上颌",
+                "软腭与咽",
+                "舌骨与吞咽",
+              ].includes(surface.topic)
               ? [0.27, upper ? -0.28 : 0.28, 1]
               : [0.18, !surface.jaw ? -0.03 : upper ? -1.05 : 1.05, 1]
             : [0.15, upper ? -0.09 : 0.09, 1]
